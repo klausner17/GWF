@@ -101,7 +101,7 @@ Também dá para escolher pelo app **Galaxy Wearable** no celular, em *Mostrador
 | --- | --- |
 | `adb pair` ou `adb connect` não responde | Confira se os dois estão no mesmo Wi‑Fi. Redes de empresa e de hotel costumam bloquear; use o roteador do celular. |
 | `failed to connect` depois de funcionar | Desligue e ligue a Depuração por Wi‑Fi no relógio e rode `adb connect` com a porta nova. |
-| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Desinstale a versão antiga: `adb uninstall io.github.gwf.orbita` e instale de novo. |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | A face instalada foi assinada com outra chave (APKs de antes de 18/12/2026). Desinstale uma vez: `adb uninstall io.github.gwf.orbita` e instale de novo. Daí em diante as atualizações instalam por cima. |
 | A face não aparece na lista | Rode `adb shell pm list packages gwf` para ver se instalou. Reinicie o relógio se precisar. |
 | A face aparece preta ou com erro | Rode `adb logcat --pid=$(adb shell pidof -s com.google.wear.watchface.runtime)` e mande a saída para o Claude. |
 
