@@ -3,7 +3,7 @@
 
 Uso:  python3 tools/build_approval.py
 """
-import json, shutil
+import json, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +20,12 @@ for d in sorted((ROOT / "faces").iterdir()):
     shutil.copy(res / "raw/watchface.xml", dest / "watchface.xml")
     for png in (res / "drawable-nodpi").glob("*.png"):
         shutil.copy(png, dest / png.name)
-    faces.append({"id": d.name, **json.loads(meta.read_text())})
+    entry = {"id": d.name, **json.loads(meta.read_text())}
+    # nomes das opções de cor, vindos de strings.xml
+    strings = dict(re.findall(r'<string name="([^"]+)">([^<]*)</string>', (res / "values/strings.xml").read_text()))
+    names = {k: v for k, v in strings.items() if k.startswith("cor_")}
+    if names:
+        entry["colorNames"] = names
+    faces.append(entry)
 (ROOT / "approval/faces.json").write_text(json.dumps(faces, ensure_ascii=False, indent=2) + "\n")
 print(len(faces), "faces ->", OUT.relative_to(ROOT))

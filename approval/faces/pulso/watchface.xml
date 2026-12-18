@@ -3,17 +3,26 @@
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_limao" colors="#ffc6f432 #ff1d2410"/>
+      <ColorOption id="1" displayName="cor_laranja" colors="#ffff6a3d #ff2a140c"/>
+      <ColorOption id="2" displayName="cor_ciano" colors="#ff32d4f4 #ff0c2229"/>
+      <ColorOption id="3" displayName="cor_rosa" colors="#ffff4fa3 #ff2a0c1a"/>
+      <ColorOption id="4" displayName="cor_roxo" colors="#ffa46bff #ff1a1029"/>
+    </ColorConfiguration>
+  </UserConfigurations>
   <Scene backgroundColor="#ff000000">
     <Group name="info" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <!-- Anel de passos: trilho + progresso até a meta -->
       <PartDraw x="0" y="0" width="450" height="450">
         <Arc centerX="225" centerY="225" width="412" height="412" startAngle="0" endAngle="360">
-          <Stroke color="#ff1d2410" thickness="14"/>
+          <Stroke color="[CONFIGURATION.accent.1]" thickness="14"/>
         </Arc>
         <Arc centerX="225" centerY="225" width="412" height="412" startAngle="0" endAngle="0">
           <Transform target="endAngle" value="[STEP_PERCENT] * 3.6"/>
-          <Stroke color="#ffc6f432" thickness="14" cap="ROUND"/>
+          <Stroke color="[CONFIGURATION.accent.0]" thickness="14" cap="ROUND"/>
         </Arc>
       </PartDraw>
       <!-- Data -->
@@ -27,7 +36,7 @@
       <!-- Passos -->
       <PartText x="0" y="292" width="450" height="44">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="34" weight="BOLD" color="#ffc6f432">
+          <Font family="SYNC_TO_DEVICE" size="34" weight="BOLD" color="[CONFIGURATION.accent.0]">
             <Template>%s<Parameter expression="[STEP_COUNT]"/></Template>
           </Font>
         </Text>

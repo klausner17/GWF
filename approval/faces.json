@@ -9,7 +9,15 @@
     "id": "codigo",
     "name": "Código",
     "style": "Digital, chuva de código",
-    "description": "Inspirada em Matrix: símbolos verdes espelhados caindo pela tela, com rastros que descem sem parar, hora em fonte de terminal com brilho verde, data em cima e passos no estilo de linha de comando."
+    "description": "Inspirada em Matrix: símbolos verdes espelhados caindo pela tela, com rastros que descem sem parar, hora em fonte de terminal com brilho verde, data em cima e passos no estilo de linha de comando. A cor da chuva dá para trocar: verde, ciano, vermelho, âmbar ou roxo.",
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_verde": "Verde",
+      "cor_ciano": "Ciano",
+      "cor_vermelho": "Vermelho",
+      "cor_ambar": "Âmbar",
+      "cor_roxo": "Roxo"
+    }
   },
   {
     "id": "costa",
@@ -27,19 +35,43 @@
     "id": "orbita",
     "name": "Órbita",
     "style": "Analógico minimalista",
-    "description": "Fundo preto puro, marcadores brancos finos e um ponteiro de segundos laranja que gira suave. Data discreta às 3 horas. No Always On fica só o essencial."
+    "description": "Fundo preto puro, marcadores brancos finos e um ponteiro de segundos laranja que gira suave. Data discreta às 3 horas. No Always On fica só o essencial. A cor de destaque dá para trocar: laranja, vermelho, ciano, verde-limão ou amarelo.",
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_laranja": "Laranja",
+      "cor_vermelho": "Vermelho",
+      "cor_ciano": "Ciano",
+      "cor_limao": "Verde-limão",
+      "cor_amarelo": "Amarelo"
+    }
   },
   {
     "id": "pista",
     "name": "Pista",
     "style": "Digital, painel esportivo",
-    "description": "Fundo de fibra de carbono com escala de cronógrafo na borda e um arco laranja que corre com os segundos. Hora grande em itálico com listra de corrida, e dois mostradores: passos até a meta em verde-limão e bateria em ciano."
+    "description": "Fundo de fibra de carbono com escala de cronógrafo na borda e um arco laranja que corre com os segundos. Hora grande em itálico com listra de corrida, e dois mostradores: passos até a meta em verde-limão e bateria em ciano. A cor de destaque dá para trocar: laranja, vermelho, amarelo, ciano ou verde-limão.",
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_laranja": "Laranja",
+      "cor_vermelho": "Vermelho",
+      "cor_amarelo": "Amarelo",
+      "cor_ciano": "Ciano",
+      "cor_limao": "Verde-limão"
+    }
   },
   {
     "id": "pulso",
     "name": "Pulso",
     "style": "Digital esportivo",
-    "description": "Hora grande e forte no centro, anel verde-limão que enche conforme você chega na meta de passos, data em cima, passos e bateria embaixo."
+    "description": "Hora grande e forte no centro, anel verde-limão que enche conforme você chega na meta de passos, data em cima, passos e bateria embaixo. A cor do anel dá para trocar: verde-limão, laranja, ciano, rosa ou roxo.",
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_limao": "Verde-limão",
+      "cor_laranja": "Laranja",
+      "cor_ciano": "Ciano",
+      "cor_rosa": "Rosa",
+      "cor_roxo": "Roxo"
+    }
   },
   {
     "id": "vidro",

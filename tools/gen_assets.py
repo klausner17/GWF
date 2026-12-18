@@ -72,9 +72,6 @@ def orbita():
                 tick(d, 190, 214, deg, 5, (245, 245, 245, 255))
         else:
             tick(d, 205, 214, deg, 2, (110, 110, 110, 255))
-    # ponto laranja na órbita, às 12
-    x, y = polar(150, 0)
-    d.ellipse([x - 5 * S, y - 5 * S, x + 5 * S, y + 5 * S], fill=accent)
     save(img, face, "dial")
 
     # versão Always On: só os marcadores de hora, finos
@@ -85,7 +82,8 @@ def orbita():
 
     save(round_hand(24, 160, 148, 148, (245, 245, 245, 255)), face, "hour")
     save(round_hand(16, 214, 202, 202, (245, 245, 245, 255)), face, "minute")
-    # segundos: haste laranja fina com contrapeso
+    # segundos: haste fina com contrapeso, em branco (a cor vem da configuração)
+    accent = (255, 255, 255, 255)
     img, d = canvas(14, 240)
     cx = 7 * S
     d.rounded_rectangle([cx - 1.5 * S, 0, cx + 1.5 * S, 240 * S - 1], radius=1.5 * S, fill=accent)
@@ -172,10 +170,10 @@ def glyph_column(d, f, x, y0, n, step, rnd, head=True, base=1.0):
         t = i / max(1, n - 1)                # 0 = topo (cauda), 1 = cabeça
         ch = rnd.choice(KATA)
         if head and i == n - 1:
-            col = (220, 255, 230, int(255 * base))
+            col = (255, 255, 255, int(255 * base))
         else:
-            g = int(90 + 165 * t)
-            col = (0, g, int(g * 0.35), int(255 * base * (0.15 + 0.85 * t)))
+            g = int(70 + 150 * t)
+            col = (g, g, g, int(255 * base * (0.15 + 0.85 * t)))
         tmp = Image.new("RGBA", (int(step * S * 1.4), int(step * S * 1.4)), (0, 0, 0, 0))
         ImageDraw.Draw(tmp).text((tmp.width / 2, tmp.height / 2), ch, font=f, fill=col, anchor="mm")
         tmp = tmp.transpose(Image.FLIP_LEFT_RIGHT)
@@ -235,7 +233,7 @@ def codigo():
         col, dd = canvas(24, 14 * 19 + 10)
         glyph_column(col, f, 12, 10, n if n <= 14 else 14, 19, random.Random(k + 40), head=True)
         save(col, face, f"streak{k}")
-    glow_text("0123456789:", MONO, 100, (200, 255, 215, 255), (0, 255, 110, 230),
+    glow_text("0123456789:", MONO, 100, (255, 255, 255, 255), (255, 255, 255, 200),
               face, "d_", 130, pad=6, blur=7)
 
 
@@ -489,7 +487,7 @@ def pista():
             tick(d, 188, 196, deg, 1.6, (110, 110, 120, 255))
     # triângulo laranja no 12
     x, y = polar(170, 0)
-    d.polygon([(x - 8 * S, y - 8 * S), (x + 8 * S, y - 8 * S), (x, y + 6 * S)], fill=orange)
+    d.polygon([(x - 8 * S, y - 8 * S), (x + 8 * S, y - 8 * S), (x, y + 6 * S)], fill=(255, 255, 255, 255))
     # dois mostradores pequenos
     for cx, cy in [(154, 306), (296, 306)]:
         d.ellipse([(cx - 50) * S, (cy - 50) * S, (cx + 50) * S, (cy + 50) * S], fill=(14, 14, 18, 255), outline=(60, 60, 68, 255), width=2 * S)
@@ -503,10 +501,6 @@ def pista():
             d.line([((cx + 33 * math.cos(a)) * S, (cy + 33 * math.sin(a)) * S),
                     ((cx + 38 * math.cos(a)) * S, (cy + 38 * math.sin(a)) * S)], fill=(120, 120, 130, 255), width=int(1.6 * S))
     # faixa laranja inclinada atrás da hora (listra de corrida)
-    st = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    sd = ImageDraw.Draw(st)
-    sd.polygon([(118 * S, 216 * S), (342 * S, 216 * S), (336 * S, 222 * S), (112 * S, 222 * S)], fill=orange)
-    img.alpha_composite(st)
     out = Image.new("RGBA", img.size, (0, 0, 0, 255))
     mk = Image.new("L", img.size, 0)
     ImageDraw.Draw(mk).ellipse([0, 0, W * S - 1, W * S - 1], fill=255)
