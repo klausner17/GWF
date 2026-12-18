@@ -10,6 +10,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Pulso** | Digital esportivo, hora grande e anel de passos |
 | **Código** | Digital, chuva de código verde (inspirada em Matrix) |
 | **Costa Neon** | Digital, pôr do sol neon na praia (inspirada em GTA 6) |
+| **Bloco** | Digital, neobrutalismo: amarelo, bordas pretas e sombras duras |
 
 ![Prévias](approval/faces/orbita/preview.png)
 

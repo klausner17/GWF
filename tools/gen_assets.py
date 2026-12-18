@@ -339,8 +339,54 @@ def costa():
               (255, 40, 150, 255), face, "d_", 120, pad=5, blur=8, shadow=(4, (40, 230, 255, 255)), italic_shift=8)
 
 
+# ---------------------------------------------------------------- Bloco (neobrutalismo)
+def brutal_box(d, x0, y0, x1, y1, fill, r=14, border=6, shadow=8):
+    k = lambda v: v * S
+    d.rounded_rectangle([k(x0 + shadow), k(y0 + shadow), k(x1 + shadow), k(y1 + shadow)], radius=k(r), fill=(0, 0, 0, 255))
+    d.rounded_rectangle([k(x0), k(y0), k(x1), k(y1)], radius=k(r), fill=fill, outline=(0, 0, 0, 255), width=k(border))
+
+
+def bloco():
+    face = "bloco"
+    img, d = canvas(bg=(255, 225, 77, 255))
+    # pontilhado de fundo
+    for y in range(12, W, 22):
+        for x in range(12 + (y // 22 % 2) * 11, W, 22):
+            d.ellipse([(x - 1.6) * S, (y - 1.6) * S, (x + 1.6) * S, (y + 1.6) * S], fill=(0, 0, 0, 40))
+    brutal_box(d, 128, 64, 322, 116, (255, 111, 181, 255), r=26)        # data
+    brutal_box(d, 42, 132, 400, 276, (255, 255, 255, 255), r=18)       # hora
+    brutal_box(d, 62, 294, 236, 362, (92, 225, 230, 255), r=16)        # passos
+    brutal_box(d, 252, 294, 382, 362, (163, 230, 53, 255), r=16)       # bateria
+    # trilho da barra de passos
+    d.rounded_rectangle([78 * S, 340 * S, 220 * S, 350 * S], radius=5 * S, fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=int(2.5 * S))
+    # estrela adesivo
+    cx, cy, R, r = 84, 100, 28, 12
+    pts = []
+    for i in range(10):
+        a = math.radians(i * 36 - 90 - 14)
+        rr = R if i % 2 == 0 else r
+        pts.append(((cx + rr * math.cos(a)) * S, (cy + rr * math.sin(a)) * S))
+    d.polygon([(x + 5 * S, y + 5 * S) for x, y in pts], fill=(0, 0, 0, 255))
+    d.polygon(pts, fill=(255, 255, 255, 255))
+    d.line(pts + [pts[0]], fill=(0, 0, 0, 255), width=5 * S, joint="curve")
+    out = Image.new("RGBA", img.size, (0, 0, 0, 255))
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).ellipse([0, 0, W * S - 1, W * S - 1], fill=255)
+    out.paste(img, (0, 0), m)
+    save(out, face, "board")
+
+    # Always On: só o contorno do cartão da hora
+    amb, ad = canvas()
+    ad.rounded_rectangle([42 * S, 132 * S, 400 * S, 276 * S], radius=18 * S, outline=(200, 200, 200, 255), width=3 * S)
+    save(amb, face, "board_ambient")
+
+    glow_text("0123456789:", str(FONT_DIR / "InterDisplay-Black.otf"), 112, (0, 0, 0, 255),
+              (0, 0, 0, 0), face, "d_", 124, pad=2, blur=1)
+
+
 if __name__ == "__main__":
     orbita()
     mare()
     codigo()
     costa()
+    bloco()
