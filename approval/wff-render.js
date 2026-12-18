@@ -139,11 +139,14 @@
     node(ctx, el) {
       const t = el.tagName;
       if (['Variant', 'Transform', 'Metadata', 'Gyro'].includes(t)) return;
-      const alpha = this.attr(el, 'alpha', 255) / 255;
+      const gyroEl = [...el.children].find(c => c.tagName === 'Gyro');
+      const gv = n => gyroEl && gyroEl.getAttribute(n) && !this.ambient ? Number(evalExpr(gyroEl.getAttribute(n), this.src)) : null;
+      const ga = gv('alpha');
+      const alpha = (ga != null ? ga : this.attr(el, 'alpha', 255)) / 255;
       if (alpha <= 0) return;
       ctx.save();
       ctx.globalAlpha *= alpha;
-      const x = this.attr(el, 'x', 0), y = this.attr(el, 'y', 0);
+      const x = this.attr(el, 'x', 0) + (t === 'Group' ? 0 : gv('x') || 0), y = this.attr(el, 'y', 0) + (t === 'Group' ? 0 : gv('y') || 0);
       const w = this.attr(el, 'width', W), h = this.attr(el, 'height', W);
       switch (t) {
         case 'Group': case 'DigitalClock': {
