@@ -8,10 +8,28 @@ Watch Face Format, o formato oficial do Wear OS.
 
 ## 1. Baixe o APK da face
 
-1. Abra a aba **Actions** do repositório no GitHub.
-2. Clique na execução mais recente de **Gerar APKs das faces** que estiver com ✓ verde.
-3. Em **Artifacts**, baixe `faces-apk` (é um .zip) e descompacte. Dentro tem um APK
-   por face: `orbita-debug.apk`, `mare-debug.apk`, `pulso-debug.apk`.
+Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main`.
+
+| Face | APK |
+| --- | --- |
+| Bloco | [bloco-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/bloco-debug.apk) |
+| Bolhas | [bolhas-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/bolhas-debug.apk) |
+| Código | [codigo-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/codigo-debug.apk) |
+| Costa Neon | [costa-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/costa-debug.apk) |
+| Maré | [mare-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/mare-debug.apk) |
+| Órbita | [orbita-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/orbita-debug.apk) |
+| Pista | [pista-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/pista-debug.apk) |
+| Pulso | [pulso-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/pulso-debug.apk) |
+| Tazo | [tazo-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/tazo-debug.apk) |
+| Vidro | [vidro-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/vidro-debug.apk) |
+
+Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
+
+Pelo terminal também dá, sem abrir o navegador:
+
+```sh
+curl -LO https://github.com/klausner17/GWF/releases/latest/download/orbita-debug.apk
+```
 
 ## 2. Instale o ADB no computador
 

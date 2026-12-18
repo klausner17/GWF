@@ -33,7 +33,9 @@ docs/testar-no-relogio.md     passo a passo para instalar no relógio
 1. **Aprovar:** a página `approval/` desenha cada face ao vivo a partir do mesmo
    `watchface.xml`, com modo normal e Always On, e guarda sua decisão.
 2. **Gerar APK:** a cada push, o GitHub Actions valida os XML contra o esquema oficial e
-   gera um APK por face (aba *Actions* › *Artifacts* › `faces-apk`).
+   gera um APK por face. Na `main`, os APKs vão para a
+   [Release fixa](https://github.com/klausner17/GWF/releases/latest), com links que não mudam:
+   `https://github.com/klausner17/GWF/releases/latest/download/<face>-debug.apk`.
 3. **Trocar a cor:** Órbita, Pulso, Código e Pista têm opções de cor. No relógio, toque e segure no mostrador e toque em *Personalizar*.
 4. **Testar no pulso:** siga [docs/testar-no-relogio.md](docs/testar-no-relogio.md).
 
