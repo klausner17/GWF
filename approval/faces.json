@@ -30,6 +30,12 @@
     "description": "Fundo preto puro, marcadores brancos finos e um ponteiro de segundos laranja que gira suave. Data discreta às 3 horas. No Always On fica só o essencial."
   },
   {
+    "id": "pista",
+    "name": "Pista",
+    "style": "Digital, painel esportivo",
+    "description": "Fundo de fibra de carbono com escala de cronógrafo na borda e um arco laranja que corre com os segundos. Hora grande em itálico com listra de corrida, e dois mostradores: passos até a meta em verde-limão e bateria em ciano."
+  },
+  {
     "id": "pulso",
     "name": "Pulso",
     "style": "Digital esportivo",

@@ -457,6 +457,73 @@ def vidro():
     save(amb, face, "glass_ambient")
 
 
+# ---------------------------------------------------------------- Pista (painel esportivo)
+def pista():
+    face = "pista"
+    orange = (255, 90, 31, 255)
+    img, d = canvas(bg=(8, 8, 10, 255))
+    # textura de fibra de carbono
+    for y in range(0, W, 6):
+        for x in range(0, W, 6):
+            if (x // 6 + y // 6) % 2:
+                d.rectangle([x * S, y * S, (x + 3) * S, (y + 6) * S], fill=(22, 22, 26, 255))
+            else:
+                d.rectangle([x * S, y * S, (x + 6) * S, (y + 3) * S], fill=(22, 22, 26, 255))
+    # vinheta para escurecer as bordas
+    vg = Image.radial_gradient("L").resize(img.size).point(lambda v: min(255, max(0, int((v - 90) * 1.6))))
+    dark = Image.new("RGBA", img.size, (0, 0, 0, 255)); dark.putalpha(vg)
+    img.alpha_composite(dark)
+    d = ImageDraw.Draw(img)
+    # trilho dos segundos
+    d.ellipse([(C - 209) * S, (C - 209) * S, (C + 209) * S, (C + 209) * S], outline=(40, 40, 46, 255), width=8 * S)
+    # escala do bisel
+    f = font("InterDisplay-BoldItalic.otf", 15)
+    for m in range(60):
+        deg = m * 6
+        if m % 5 == 0:
+            tick(d, 180, 196, deg, 3, (235, 235, 240, 255))
+            if m:
+                x, y = polar(166, deg)
+                d.text((x, y), str(m), font=f, fill=(150, 150, 160, 255), anchor="mm")
+        else:
+            tick(d, 188, 196, deg, 1.6, (110, 110, 120, 255))
+    # triângulo laranja no 12
+    x, y = polar(170, 0)
+    d.polygon([(x - 8 * S, y - 8 * S), (x + 8 * S, y - 8 * S), (x, y + 6 * S)], fill=orange)
+    # dois mostradores pequenos
+    for cx, cy in [(154, 306), (296, 306)]:
+        d.ellipse([(cx - 50) * S, (cy - 50) * S, (cx + 50) * S, (cy + 50) * S], fill=(14, 14, 18, 255), outline=(60, 60, 68, 255), width=2 * S)
+        for k in range(10):
+            a = math.radians(-135 + k * 30 - 90)
+            # marcações ao longo de 270 graus
+        for k in range(11):
+            deg = -135 + k * 27
+            tick(d, 36, 42, deg, 1.6, (120, 120, 130, 255)) if False else None
+            a = math.radians(deg - 90)
+            d.line([((cx + 33 * math.cos(a)) * S, (cy + 33 * math.sin(a)) * S),
+                    ((cx + 38 * math.cos(a)) * S, (cy + 38 * math.sin(a)) * S)], fill=(120, 120, 130, 255), width=int(1.6 * S))
+    # faixa laranja inclinada atrás da hora (listra de corrida)
+    st = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(st)
+    sd.polygon([(118 * S, 216 * S), (342 * S, 216 * S), (336 * S, 222 * S), (112 * S, 222 * S)], fill=orange)
+    img.alpha_composite(st)
+    out = Image.new("RGBA", img.size, (0, 0, 0, 255))
+    mk = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mk).ellipse([0, 0, W * S - 1, W * S - 1], fill=255)
+    out.paste(img, (0, 0), mk)
+    save(out, face, "dash")
+
+    amb, ad = canvas()
+    for m in range(12):
+        tick(ad, 184, 196, m * 30, 2, (130, 130, 140, 255))
+    for cx, cy in [(154, 306), (296, 306)]:
+        ad.ellipse([(cx - 50) * S, (cy - 50) * S, (cx + 50) * S, (cy + 50) * S], outline=(80, 80, 90, 255), width=2 * S)
+    save(amb, face, "dash_ambient")
+
+    glow_text("0123456789:", str(FONT_DIR / "InterDisplay-BlackItalic.otf"), 96, (255, 255, 255, 255),
+              (0, 0, 0, 0), face, "d_", 112, pad=3, blur=1, italic_shift=10)
+
+
 if __name__ == "__main__":
     orbita()
     mare()
@@ -464,3 +531,4 @@ if __name__ == "__main__":
     costa()
     bloco()
     vidro()
+    pista()

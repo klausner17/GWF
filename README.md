@@ -12,6 +12,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Costa Neon** | Digital, pôr do sol neon na praia (inspirada em GTA 6) |
 | **Bloco** | Digital, neobrutalismo: amarelo, bordas pretas e sombras duras |
 | **Vidro** | Digital, liquid glass: lente de vidro sobre fundo colorido |
+| **Pista** | Digital esportivo: fibra de carbono, segundos na borda, mostradores de passos e bateria |
 
 ![Prévias](approval/faces/orbita/preview.png)
 
