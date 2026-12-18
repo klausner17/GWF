@@ -7,7 +7,7 @@ Tudo é desenhado em 4x e reduzido, para bordas suaves.
 """
 import math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 S = 4            # supersampling
@@ -384,9 +384,83 @@ def bloco():
               (0, 0, 0, 0), face, "d_", 124, pad=2, blur=1)
 
 
+# ---------------------------------------------------------------- Vidro (liquid glass)
+def glass(base, shape_mask, bbox, magnify=1.12, blur=10, tint=(255, 255, 255, 46)):
+    """Aplica uma peça de vidro: lente que amplia e desfoca o fundo, tinta clara, borda com reflexo."""
+    x0, y0, x1, y1 = [int(v * S) for v in bbox]
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    # sombra suave embaixo
+    sh = shape_mask.filter(ImageFilter.GaussianBlur(14 * S)).point(lambda v: int(v * 0.45))
+    shadow = Image.new("RGBA", base.size, (10, 0, 30, 255)); shadow.putalpha(sh)
+    shadow = shadow.transform(base.size, Image.AFFINE, (1, 0, 0, 0, 1, -8 * S))
+    base.alpha_composite(shadow)
+    # lente: amplia o fundo em torno do centro e desfoca
+    w, h = base.size
+    a = 1 / magnify
+    lens = base.transform((w, h), Image.AFFINE, (a, 0, cx - a * cx, 0, a, cy - a * cy), resample=Image.BICUBIC)
+    lens = lens.filter(ImageFilter.GaussianBlur(blur * S))
+    tint_l = Image.new("RGBA", base.size, tint)
+    lens.alpha_composite(tint_l)
+    base.paste(lens, (0, 0), shape_mask)
+    # borda: anel claro em cima/esquerda, escuro embaixo/direita
+    edge = ImageChops.subtract(shape_mask, shape_mask.filter(ImageFilter.MinFilter(9)))
+    grad = Image.linear_gradient("L").rotate(45, expand=False).resize(base.size)
+    hi = Image.new("RGBA", base.size, (255, 255, 255, 255))
+    hi.putalpha(ImageChops.multiply(edge, grad.point(lambda v: 255 - v)))
+    lo = Image.new("RGBA", base.size, (255, 255, 255, 255))
+    lo.putalpha(ImageChops.multiply(edge, grad.point(lambda v: int(v * 0.45))))
+    base.alpha_composite(hi)
+    base.alpha_composite(lo)
+    # brilho interno de cima
+    gl = Image.new("L", base.size, 0)
+    ImageDraw.Draw(gl).ellipse([x0 + (x1 - x0) * 0.08, y0 - (y1 - y0) * 0.25, x1 - (x1 - x0) * 0.08, y0 + (y1 - y0) * 0.45], fill=60)
+    gl = ImageChops.multiply(gl.filter(ImageFilter.GaussianBlur(10 * S)), shape_mask)
+    shine = Image.new("RGBA", base.size, (255, 255, 255, 255)); shine.putalpha(gl)
+    base.alpha_composite(shine)
+
+
+def vidro():
+    face = "vidro"
+    base = Image.new("RGBA", (W * S, W * S), (30, 12, 70, 255))
+    blobs = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    bd = ImageDraw.Draw(blobs)
+    for (x, y, r, c) in [(110, 120, 150, (120, 60, 255)), (360, 110, 130, (255, 80, 160)),
+                         (330, 360, 160, (255, 150, 50)), (90, 370, 130, (40, 190, 255)),
+                         (225, 240, 90, (255, 220, 120))]:
+        bd.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=c + (255,))
+    blobs = blobs.filter(ImageFilter.GaussianBlur(50 * S))
+    base.alpha_composite(blobs)
+    # bolhinhas soltas, para o vidro ter o que distorcer
+    bub = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    rd = ImageDraw.Draw(bub)
+    for (x, y, r) in [(62, 200, 10), (392, 236, 8), (300, 52, 6), (160, 422, 7), (410, 300, 5), (40, 280, 4)]:
+        rd.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(255, 255, 255, 120),
+                   outline=(255, 255, 255, 230), width=int(1.5 * S))
+    base.alpha_composite(bub)
+    # lente redonda da hora
+    m = Image.new("L", base.size, 0)
+    ImageDraw.Draw(m).ellipse([95 * S, 88 * S, 355 * S, 348 * S], fill=255)
+    glass(base, m, (95, 88, 355, 348), magnify=1.18, blur=8, tint=(255, 255, 255, 30))
+    # pílulas de passos e bateria
+    for bb in [(98, 362, 218, 410), (232, 362, 352, 410)]:
+        m = Image.new("L", base.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle([v * S for v in bb], radius=26 * S, fill=255)
+        glass(base, m, bb, magnify=1.08, blur=6)
+    out = Image.new("RGBA", base.size, (0, 0, 0, 255))
+    mk = Image.new("L", base.size, 0)
+    ImageDraw.Draw(mk).ellipse([0, 0, W * S - 1, W * S - 1], fill=255)
+    out.paste(base, (0, 0), mk)
+    save(out, face, "glass")
+
+    amb, ad = canvas()
+    ad.ellipse([95 * S, 88 * S, 355 * S, 348 * S], outline=(150, 150, 170, 255), width=2 * S)
+    save(amb, face, "glass_ambient")
+
+
 if __name__ == "__main__":
     orbita()
     mare()
     codigo()
     costa()
     bloco()
+    vidro()

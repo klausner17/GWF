@@ -34,5 +34,11 @@
     "name": "Pulso",
     "style": "Digital esportivo",
     "description": "Hora grande e forte no centro, anel verde-limão que enche conforme você chega na meta de passos, data em cima, passos e bateria embaixo."
+  },
+  {
+    "id": "vidro",
+    "name": "Vidro",
+    "style": "Digital, liquid glass",
+    "description": "Fundo de cores vivas desfocadas com uma lente de vidro translúcido no centro, que amplia e embaça o que está atrás, com reflexo branco na borda. Hora em branco dentro da lente e duas pílulas de vidro para passos e bateria."
   }
 ]
