@@ -15,6 +15,16 @@ android {
         versionName = "0.1.0"
     }
 
+    // Chave de debug fixa (no repositório), para que cada build novo instale por cima do anterior.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("keystore/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = true
