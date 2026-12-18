@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Breu: full dark. Fundo preto puro, quase nada aceso (ótimo para tela AMOLED e bateria). -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_cinza" colors="#ffb4b4b4 #ff8a8a8a #ff333333"/>
+      <ColorOption id="1" displayName="cor_noturno" colors="#ffc42020 #ff961a1a #ff460c0c"/>
+      <ColorOption id="2" displayName="cor_azul" colors="#ff6f9cff #ff5677c4 #ff1f2d52"/>
+      <ColorOption id="3" displayName="cor_verde" colors="#ff5fd68a #ff46a067 #ff173d26"/>
+      <ColorOption id="4" displayName="cor_ambar" colors="#ffe0a040 #ffa87830 #ff4a3312"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#ff000000">
+    <Group name="ativo" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <!-- Marcas das horas, bem apagadas -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Ellipse x="221.5" y="13.5" width="7" height="7"><Fill color="#ff3a3a3a"/></Ellipse>
+        <Ellipse x="327.0" y="42.9" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="403.1" y="119.0" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="429.5" y="221.5" width="7" height="7"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="403.1" y="327.0" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="327.0" y="403.1" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="221.5" y="429.5" width="7" height="7"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="119.0" y="403.1" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="42.9" y="327.0" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="13.5" y="221.5" width="7" height="7"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="42.9" y="119.0" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+        <Ellipse x="119.0" y="42.9" width="4" height="4"><Fill color="#ff1f1f1f"/></Ellipse>
+      </PartDraw>
+      <!-- Segundos: um fio fino pela borda -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Arc centerX="225" centerY="225" width="436" height="436" startAngle="0" endAngle="0">
+          <Transform target="endAngle" value="[SECOND_MILLISECOND] * 6"/>
+          <Stroke color="[CONFIGURATION.accent.2]" thickness="3" cap="ROUND"/>
+        </Arc>
+      </PartDraw>
+      <PartText x="0" y="112" width="450" height="32">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ff555555">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="148" width="450" height="130">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Font family="SYNC_TO_DEVICE" size="112" weight="THIN" color="[CONFIGURATION.accent.0]"/>
+      </TimeText>
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="148" width="450" height="130" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Font family="SYNC_TO_DEVICE" size="112" weight="THIN" color="#ff5c5c5c"/>
+      </TimeText>
+    </DigitalClock>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="116" y="296" width="106" height="84" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="106" height="84" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="42" y="10" width="22" height="22" tintColor="#ff4a4a4a">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="106" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="106" height="68">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="70" width="85" height="8">
+          <RoundRectangle x="0" y="0" width="85" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff141414"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="85" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 85, 8, 85)"/>
+            <Fill color="[CONFIGURATION.accent.2]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="32" y="21" width="42" height="42" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="32" y="21" width="42" height="42">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="228" y="296" width="106" height="84" slotId="1" displayName="espaco_1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="106" height="84" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="42" y="10" width="22" height="22" tintColor="#ff4a4a4a">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="106" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="106" height="68">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="70" width="85" height="8">
+          <RoundRectangle x="0" y="0" width="85" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff141414"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="85" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 85, 8, 85)"/>
+            <Fill color="[CONFIGURATION.accent.2]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="32" y="21" width="42" height="42" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="32" y="21" width="42" height="42">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>

@@ -16,6 +16,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Bolhas** | Digital, bolhas de tamanhos diferentes que se espremem e deslizam quando você inclina o braço |
 | **Tazo** | Digital, imagem lenticular: inclinando o braço o robô troca de desenho |
 | **Alien** | Digital, criatura viva: olho que segue o pulso e pisca, veias no ritmo do coração, gosma escorrendo |
+| **Breu** | Digital, full dark: fundo preto puro, quase nada aceso, 2 widgets |
 
 ![Prévias](approval/faces/orbita/preview.png)
 

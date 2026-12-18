@@ -32,6 +32,24 @@
     "tilt": true
   },
   {
+    "id": "breu",
+    "name": "Breu",
+    "style": "Digital, full dark",
+    "description": "Tudo preto: fundo preto puro, marcas das horas quase invisíveis, um fio fino que corre os segundos pela borda e a hora em traço fino. Quase nenhum pixel aceso, ótimo para a tela AMOLED e para a bateria. Tem 2 widgets que você escolhe e 5 cores apagadas, incluindo um vermelho noturno que não ofusca no escuro.",
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_cinza": "Cinza",
+      "cor_noturno": "Vermelho noturno",
+      "cor_azul": "Azul",
+      "cor_verde": "Verde",
+      "cor_ambar": "Âmbar"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Direita"
+    }
+  },
+  {
     "id": "codigo",
     "name": "Código",
     "style": "Digital, chuva de código",
