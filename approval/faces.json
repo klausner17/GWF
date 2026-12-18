@@ -81,6 +81,13 @@
     }
   },
   {
+    "id": "tazo",
+    "name": "Tazo",
+    "style": "Digital, imagem lenticular",
+    "description": "Como um tazo de duas imagens: parado, mostra um robô num fundo amarelo de raios de sol. Ao inclinar o braço para qualquer lado, o desenho passa por listras e vira o robô acenando num fundo rosa com estrelas, com um brilho holográfico que corre pela tela. Na prévia, passe o mouse ou o dedo pelos lados do relógio.",
+    "tilt": true
+  },
+  {
     "id": "vidro",
     "name": "Vidro",
     "style": "Digital, liquid glass",
