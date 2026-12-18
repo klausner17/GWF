@@ -1,0 +1,45 @@
+# GWF: faces para Galaxy Watch
+
+Mostradores para Galaxy Watch (Wear OS 4+) feitos no **Watch Face Format**, o formato
+oficial do Wear OS: cada face é um XML com imagens, sem código.
+
+| Face | Estilo |
+| --- | --- |
+| **Órbita** | Analógico minimalista, preto com segundos laranja |
+| **Maré** | Analógico clássico, azul-oceano com ponteiros cor de areia |
+| **Pulso** | Digital esportivo, hora grande e anel de passos |
+
+![Prévias](approval/faces/orbita/preview.png)
+
+## Como funciona
+
+```
+faces/<face>/                 uma face = um APK
+  face.json                   nome e descrição (para a página de aprovação)
+  src/main/res/raw/watchface.xml   o desenho da face
+  src/main/res/drawable-nodpi/     mostrador, ponteiros e prévia (PNG)
+approval/                     página de aprovação (prévia ao vivo de cada face)
+tools/                        scripts para gerar imagens, prévias e validar
+docs/testar-no-relogio.md     passo a passo para instalar no relógio
+```
+
+1. **Aprovar:** a página `approval/` desenha cada face ao vivo a partir do mesmo
+   `watchface.xml`, com modo normal e Always On, e guarda sua decisão.
+2. **Gerar APK:** a cada push, o GitHub Actions valida os XML contra o esquema oficial e
+   gera um APK por face (aba *Actions* › *Artifacts* › `faces-apk`).
+3. **Testar no pulso:** siga [docs/testar-no-relogio.md](docs/testar-no-relogio.md).
+
+## Mexendo nas faces
+
+```sh
+python3 tools/gen_assets.py      # redesenha mostradores e ponteiros (Pillow)
+python3 tools/build_approval.py  # copia as faces para a página de aprovação
+node tools/previews.js           # gera preview.png de cada face (Playwright)
+python3 tools/validate.py        # valida os XML (pip install xmlschema)
+gradle assembleDebug             # gera os APKs (Android SDK, Gradle 9.2+, JDK 17+)
+```
+
+Para criar uma face nova, copie uma pasta de `faces/`, troque o nome do pacote em
+`build.gradle.kts`, o nome em `strings.xml` e `face.json`, e edite o `watchface.xml`.
+
+Referência do formato: <https://developer.android.com/training/wearables/wff>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Órbita: analógico minimalista, preto, com ponteiro de segundos laranja. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <Scene backgroundColor="#ff000000">
+    <!-- Mostrador (modo normal) -->
+    <Group name="dial" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="dial"/>
+      </PartImage>
+      <!-- Data às 3 horas -->
+      <PartText x="290" y="210" width="110" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ffff6a3d">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- Mostrador Always On: só marcadores finos -->
+    <Group name="dial_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="dial_ambient"/>
+      </PartImage>
+    </Group>
+    <AnalogClock x="0" y="0" width="450" height="450">
+      <HourHand resource="hour" x="213" y="77" width="24" height="160" pivotX="0.5" pivotY="0.925">
+        <Variant mode="AMBIENT" target="alpha" value="170"/>
+      </HourHand>
+      <MinuteHand resource="minute" x="217" y="23" width="16" height="214" pivotX="0.5" pivotY="0.943925">
+        <Variant mode="AMBIENT" target="alpha" value="170"/>
+      </MinuteHand>
+      <SecondHand resource="second" x="218" y="21" width="14" height="240" pivotX="0.5" pivotY="0.85">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Sweep frequency="15"/>
+      </SecondHand>
+    </AnalogClock>
+    <!-- Eixo central -->
+    <PartDraw x="215" y="215" width="20" height="20">
+      <Ellipse x="0" y="0" width="20" height="20">
+        <Fill color="#ffff6a3d"/>
+      </Ellipse>
+      <Ellipse x="6" y="6" width="8" height="8">
+        <Fill color="#ff000000"/>
+      </Ellipse>
+    </PartDraw>
+  </Scene>
+</WatchFace>

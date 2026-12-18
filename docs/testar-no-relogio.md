@@ -1,0 +1,99 @@
+# Testar uma face no seu Galaxy Watch
+
+Este guia leva uma face deste repositório até o seu pulso, pelo Wi‑Fi, sem cabo.
+Você faz isso uma vez; depois, instalar uma face nova é um comando só.
+
+**Funciona em:** Galaxy Watch 4 ou mais novo (Wear OS 4 ou superior). As faces usam o
+Watch Face Format, o formato oficial do Wear OS.
+
+## 1. Baixe o APK da face
+
+1. Abra a aba **Actions** do repositório no GitHub.
+2. Clique na execução mais recente de **Gerar APKs das faces** que estiver com ✓ verde.
+3. Em **Artifacts**, baixe `faces-apk` (é um .zip) e descompacte. Dentro tem um APK
+   por face: `orbita-debug.apk`, `mare-debug.apk`, `pulso-debug.apk`.
+
+## 2. Instale o ADB no computador
+
+O ADB é a ferramenta do Android que manda o APK para o relógio.
+
+- **Windows:** baixe as *SDK Platform-Tools* em
+  <https://developer.android.com/tools/releases/platform-tools>, descompacte em
+  `C:\platform-tools` e abra o *Prompt de Comando* nessa pasta.
+- **Mac:** `brew install android-platform-tools` (ou baixe pelo mesmo link).
+- **Linux:** `sudo apt install adb` (ou baixe pelo mesmo link).
+
+Teste com `adb version`. Precisa ser a versão 30 ou mais nova.
+
+## 3. Ative o modo desenvolvedor no relógio
+
+1. No relógio: **Configurações › Sobre o relógio › Software**.
+2. Toque **5 vezes** em **Versão do software**, até aparecer "Modo desenvolvedor ativado".
+3. Volte para **Configurações**: no fim da lista apareceu **Opções do desenvolvedor**.
+
+## 4. Ligue a depuração por Wi‑Fi
+
+O relógio e o computador precisam estar **na mesma rede Wi‑Fi**.
+
+1. Em **Opções do desenvolvedor**, ative **Depuração ADB**.
+2. Ative **Depuração por Wi‑Fi** (às vezes aparece como *Depuração sem fio*) e
+   toque em **Permitir** (ou *Sempre permitir nesta rede*).
+
+## 5. Pareie (só na primeira vez)
+
+1. No relógio: **Opções do desenvolvedor › Depuração por Wi‑Fi › Parear novo dispositivo**.
+2. O relógio mostra um **código**, um **IP** e uma **porta**. No computador:
+
+   ```sh
+   adb pair 192.168.0.23:41234     # use o IP:porta que aparece no relógio
+   ```
+
+3. Digite o código de pareamento quando o terminal pedir.
+
+## 6. Conecte
+
+Na tela **Depuração por Wi‑Fi** (fora de "Parear"), aparece outro IP:porta. Use esse:
+
+```sh
+adb connect 192.168.0.23:37555
+adb devices                      # o relógio tem que aparecer na lista
+```
+
+A porta de conexão muda quando o relógio reinicia ou troca de rede: é só repetir este passo.
+
+## 7. Instale a face
+
+```sh
+adb install orbita-debug.apk
+```
+
+Para atualizar uma face que já está instalada, use `adb install -r orbita-debug.apk`.
+
+## 8. Escolha a face no relógio
+
+1. Toque e segure no mostrador atual.
+2. Deslize até o fim e toque em **+ Adicionar mostrador**.
+3. Procure a face (Órbita, Maré ou Pulso) e toque nela.
+
+Também dá para escolher pelo app **Galaxy Wearable** no celular, em *Mostradores*.
+
+## Problemas comuns
+
+| O que acontece | O que fazer |
+| --- | --- |
+| `adb pair` ou `adb connect` não responde | Confira se os dois estão no mesmo Wi‑Fi. Redes de empresa e de hotel costumam bloquear; use o roteador do celular. |
+| `failed to connect` depois de funcionar | Desligue e ligue a Depuração por Wi‑Fi no relógio e rode `adb connect` com a porta nova. |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Desinstale a versão antiga: `adb uninstall io.github.gwf.orbita` e instale de novo. |
+| A face não aparece na lista | Rode `adb shell pm list packages gwf` para ver se instalou. Reinicie o relógio se precisar. |
+| A face aparece preta ou com erro | Rode `adb logcat --pid=$(adb shell pidof -s com.google.wear.watchface.runtime)` e mande a saída para o Claude. |
+
+## Desligue quando terminar
+
+A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuração ADB** em
+*Opções do desenvolvedor*.
+
+## Remover uma face
+
+```sh
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso
+```

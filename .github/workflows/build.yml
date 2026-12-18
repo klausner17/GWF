@@ -1,0 +1,43 @@
+name: Gerar APKs das faces
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar XML (Watch Face Format v1)
+        run: |
+          pip install xmlschema
+          python3 tools/validate.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+
+      - name: Compilar APKs
+        run: gradle assembleDebug --no-daemon
+
+      - name: Juntar APKs
+        run: |
+          mkdir -p apks
+          for d in faces/*/; do
+            f=$(basename "$d")
+            cp "$d/build/outputs/apk/debug/$f-debug.apk" "apks/$f-debug.apk"
+          done
+          ls -l apks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faces-apk
+          path: apks/*.apk

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mare",
+    "name": "Maré",
+    "style": "Analógico clássico",
+    "description": "Mostrador azul-oceano com anéis de onda, ponteiros em forma de folha cor de areia, segundos em coral, janela de data às 6 e um arco curto que mostra a bateria."
+  },
+  {
+    "id": "orbita",
+    "name": "Órbita",
+    "style": "Analógico minimalista",
+    "description": "Fundo preto puro, marcadores brancos finos e um ponteiro de segundos laranja que gira suave. Data discreta às 3 horas. No Always On fica só o essencial."
+  },
+  {
+    "id": "pulso",
+    "name": "Pulso",
+    "style": "Digital esportivo",
+    "description": "Hora grande e forte no centro, anel verde-limão que enche conforme você chega na meta de passos, data em cima, passos e bateria embaixo."
+  }
+]

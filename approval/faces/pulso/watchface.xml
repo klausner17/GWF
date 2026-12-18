@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulso: digital grande, com anel de passos verde-limão e bateria. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <Scene backgroundColor="#ff000000">
+    <Group name="info" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <!-- Anel de passos: trilho + progresso até a meta -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Arc centerX="225" centerY="225" width="412" height="412" startAngle="0" endAngle="360">
+          <Stroke color="#ff1d2410" thickness="14"/>
+        </Arc>
+        <Arc centerX="225" centerY="225" width="412" height="412" startAngle="0" endAngle="0">
+          <Transform target="endAngle" value="[STEP_PERCENT] * 3.6"/>
+          <Stroke color="#ffc6f432" thickness="14" cap="ROUND"/>
+        </Arc>
+      </PartDraw>
+      <!-- Data -->
+      <PartText x="0" y="108" width="450" height="40">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="28" weight="MEDIUM" color="#ffa2a8b0">
+            <Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <!-- Passos -->
+      <PartText x="0" y="292" width="450" height="44">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="34" weight="BOLD" color="#ffc6f432">
+            <Template>%s<Parameter expression="[STEP_COUNT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <!-- Bateria: ícone desenhado + número -->
+      <PartDraw x="183" y="347" width="30" height="16">
+        <RoundRectangle x="1" y="1" width="25" height="14" cornerRadiusX="3" cornerRadiusY="3">
+          <Stroke color="#ff8a9099" thickness="2"/>
+        </RoundRectangle>
+        <Rectangle x="27" y="5" width="3" height="6">
+          <Fill color="#ff8a9099"/>
+        </Rectangle>
+        <Rectangle x="4" y="4" width="19" height="8">
+          <Transform target="width" value="[BATTERY_PERCENT] * 0.19"/>
+          <Fill color="#ff8a9099"/>
+        </Rectangle>
+      </PartDraw>
+      <PartText x="220" y="338" width="90" height="34">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="24" weight="NORMAL" color="#ff8a9099">
+            <Template>%s<Parameter expression="[BATTERY_PERCENT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <!-- Hora no modo normal: pesada -->
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="150" width="450" height="140">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Font family="SYNC_TO_DEVICE" size="128" weight="BOLD" color="#ffffffff"/>
+      </TimeText>
+      <!-- Hora no Always On: fina, gasta menos bateria -->
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="150" width="450" height="140" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Font family="SYNC_TO_DEVICE" size="128" weight="THIN" color="#ffd0d0d0"/>
+      </TimeText>
+    </DigitalClock>
+  </Scene>
+</WatchFace>

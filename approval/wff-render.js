@@ -1,0 +1,206 @@
+// Renderizador simplificado de Watch Face Format (WFF) para prévia no navegador.
+// Lê o mesmo watchface.xml que vai para o relógio e desenha num <canvas>.
+// Cobre o subconjunto usado pelas faces deste repositório.
+(function (global) {
+  const W = 450;
+  const WEIGHTS = { THIN: 100, ULTRA_LIGHT: 200, EXTRA_LIGHT: 200, LIGHT: 300, NORMAL: 400, MEDIUM: 500,
+    SEMI_BOLD: 600, BOLD: 700, ULTRA_BOLD: 800, EXTRA_BOLD: 800, BLACK: 900, EXTRA_BLACK: 900 };
+  const cap = s => s.replace('.', '').replace(/^./, c => c.toUpperCase());
+
+  function color(c) {
+    if (!c) return '#fff';
+    c = c.replace('#', '');
+    if (c.length === 6) return '#' + c;
+    const a = parseInt(c.slice(0, 2), 16) / 255;
+    const [r, g, b] = [2, 4, 6].map(i => parseInt(c.slice(i, i + 2), 16));
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  function sources(now, data) {
+    const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds() + now.getMilliseconds() / 1000;
+    return Object.assign({
+      HOUR_0_23: h, MINUTE: m, SECOND: Math.floor(s), DAY: now.getDate(), MONTH: now.getMonth() + 1,
+      DAY_OF_WEEK_S: cap(now.toLocaleDateString('pt-BR', { weekday: 'short' })),
+      MONTH_S: cap(now.toLocaleDateString('pt-BR', { month: 'short' })),
+      HOUR_0_11_MINUTE: (h % 12) + m / 60, MINUTE_SECOND: m + s / 60,
+      STEP_COUNT: 6842, STEP_GOAL: 10000, STEP_PERCENT: 68, BATTERY_PERCENT: 76
+    }, data || {});
+  }
+
+  function evalExpr(expr, src) {
+    let out = expr.replace(/\[([A-Z0-9_]+)\]/g, (_, k) => {
+      const v = src[k];
+      return typeof v === 'number' ? String(v) : JSON.stringify(v ?? '');
+    });
+    if (/^[\d\s+\-*/().%]+$/.test(out)) {
+      try { return Function('"use strict";return (' + out + ')')(); } catch (e) { return 0; }
+    }
+    try { return JSON.parse(out); } catch (e) { return out; }
+  }
+
+  class Face {
+    constructor(xmlText, images) {
+      this.doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+      this.images = images; // { resourceName: HTMLImageElement }
+    }
+
+    static async load(baseUrl) {
+      const xml = await (await fetch(baseUrl + 'watchface.xml')).text();
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      const names = new Set([...doc.querySelectorAll('[resource]')].map(e => e.getAttribute('resource')));
+      const images = {};
+      await Promise.all([...names].map(n => new Promise(res => {
+        const img = new Image();
+        img.onload = img.onerror = () => res();
+        img.src = baseUrl + n + '.png';
+        images[n] = img;
+      })));
+      return new Face(xml, images);
+    }
+
+    // Lê um atributo, aplicando Variant (Always On) e Transform.
+    attr(el, name, def) {
+      let v = el.getAttribute(name);
+      for (const c of el.children) {
+        if (c.tagName === 'Variant' && this.ambient && c.getAttribute('mode') === 'AMBIENT' && c.getAttribute('target') === name) v = c.getAttribute('value');
+        if (c.tagName === 'Transform' && c.getAttribute('target') === name) v = evalExpr(c.getAttribute('value'), this.src);
+      }
+      if (v === null || v === undefined) return def;
+      const n = Number(v);
+      return Number.isNaN(n) ? v : n;
+    }
+
+    draw(ctx, size, now, opts = {}) {
+      this.ambient = !!opts.ambient;
+      this.now = now;
+      this.src = sources(now, opts.data);
+      const k = size / W;
+      ctx.save();
+      ctx.clearRect(0, 0, size, size);
+      ctx.scale(k, k);
+      ctx.beginPath(); ctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2); ctx.clip();
+      const scene = this.doc.querySelector('Scene');
+      ctx.fillStyle = color(scene.getAttribute('backgroundColor') || '#ff000000');
+      ctx.fillRect(0, 0, W, W);
+      this.children(ctx, scene);
+      ctx.restore();
+    }
+
+    children(ctx, el) { for (const c of el.children) this.node(ctx, c); }
+
+    node(ctx, el) {
+      const t = el.tagName;
+      if (['Variant', 'Transform', 'Metadata'].includes(t)) return;
+      const alpha = this.attr(el, 'alpha', 255) / 255;
+      if (alpha <= 0) return;
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      const x = this.attr(el, 'x', 0), y = this.attr(el, 'y', 0);
+      const w = this.attr(el, 'width', W), h = this.attr(el, 'height', W);
+      switch (t) {
+        case 'Group': case 'DigitalClock':
+          ctx.translate(x, y); this.children(ctx, el); break;
+        case 'AnalogClock':
+          ctx.translate(x, y); this.children(ctx, el); break;
+        case 'PartImage': {
+          const img = this.images[el.querySelector('Image').getAttribute('resource')];
+          if (img && img.complete && img.naturalWidth) ctx.drawImage(img, x, y, w, h);
+          break;
+        }
+        case 'HourHand': case 'MinuteHand': case 'SecondHand': {
+          const s = this.src, now = this.now;
+          const sec = now.getSeconds() + (el.querySelector('Sweep') ? now.getMilliseconds() / 1000 : 0);
+          const deg = t === 'HourHand' ? s.HOUR_0_11_MINUTE * 30 : t === 'MinuteHand' ? (s.MINUTE + sec / 60) * 6 : sec * 6;
+          const px = x + w * this.attr(el, 'pivotX', 0.5), py = y + h * this.attr(el, 'pivotY', 0.5);
+          ctx.translate(px, py); ctx.rotate(deg * Math.PI / 180); ctx.translate(-px, -py);
+          const img = this.images[el.getAttribute('resource')];
+          if (img && img.complete && img.naturalWidth) ctx.drawImage(img, x, y, w, h);
+          break;
+        }
+        case 'PartDraw':
+          ctx.translate(x, y);
+          for (const s of el.children) this.shape(ctx, s);
+          break;
+        case 'PartText': this.text(ctx, el, x, y, w, h); break;
+        case 'TimeText': this.time(ctx, el, x, y, w, h); break;
+      }
+      ctx.restore();
+    }
+
+    paint(ctx, el, path) {
+      const fill = el.querySelector(':scope > Fill'), stroke = el.querySelector(':scope > Stroke');
+      if (fill) { ctx.fillStyle = color(fill.getAttribute('color')); path(); ctx.fill(); }
+      if (stroke) {
+        ctx.strokeStyle = color(stroke.getAttribute('color'));
+        ctx.lineWidth = Number(stroke.getAttribute('thickness'));
+        ctx.lineCap = (stroke.getAttribute('cap') || 'BUTT').toLowerCase();
+        path(); ctx.stroke();
+      }
+    }
+
+    shape(ctx, el) {
+      const a = n => this.attr(el, n, 0);
+      switch (el.tagName) {
+        case 'Ellipse':
+          this.paint(ctx, el, () => { ctx.beginPath(); ctx.ellipse(a('x') + a('width') / 2, a('y') + a('height') / 2, a('width') / 2, a('height') / 2, 0, 0, Math.PI * 2); });
+          break;
+        case 'Rectangle':
+          this.paint(ctx, el, () => { ctx.beginPath(); ctx.rect(a('x'), a('y'), a('width'), a('height')); });
+          break;
+        case 'RoundRectangle':
+          this.paint(ctx, el, () => { ctx.beginPath(); ctx.roundRect(a('x'), a('y'), a('width'), a('height'), a('cornerRadiusX')); });
+          break;
+        case 'Line':
+          this.paint(ctx, el, () => { ctx.beginPath(); ctx.moveTo(a('startX'), a('startY')); ctx.lineTo(a('endX'), a('endY')); });
+          break;
+        case 'Arc': {
+          const s = a('startAngle'), e = a('endAngle');
+          if (Math.abs(e - s) < 0.01) return;
+          const ccw = el.getAttribute('direction') === 'COUNTER_CLOCKWISE';
+          const rad = d => (d - 90) * Math.PI / 180;
+          this.paint(ctx, el, () => { ctx.beginPath(); ctx.ellipse(a('centerX'), a('centerY'), a('width') / 2, a('height') / 2, 0, rad(s), rad(e), ccw); });
+          break;
+        }
+      }
+    }
+
+    fontOf(f) {
+      const fam = f.getAttribute('family');
+      const family = fam === 'SYNC_TO_DEVICE' ? 'Inter, system-ui, sans-serif' : fam;
+      return `${WEIGHTS[f.getAttribute('weight') || 'NORMAL']} ${f.getAttribute('size')}px ${family}`;
+    }
+
+    write(ctx, str, f, align, x, y, w, h) {
+      ctx.font = this.fontOf(f);
+      ctx.fillStyle = color(f.getAttribute('color'));
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = align === 'START' ? 'left' : align === 'END' ? 'right' : 'center';
+      const tx = align === 'START' ? x : align === 'END' ? x + w : x + w / 2;
+      ctx.fillText(str, tx, y + h / 2);
+    }
+
+    text(ctx, el, x, y, w, h) {
+      const text = el.querySelector('Text'), f = text.querySelector('Font'), tpl = f.querySelector('Template');
+      let str = tpl ? tpl.firstChild.nodeValue : f.textContent;
+      if (tpl) {
+        const params = [...tpl.querySelectorAll('Parameter')].map(p => String(evalExpr(p.getAttribute('expression'), this.src)));
+        let i = 0;
+        str = str.replace(/%%|%s/g, m => m === '%%' ? '%' : (params[i++] ?? ''));
+      }
+      this.write(ctx, str.trim(), f, text.getAttribute('align') || 'CENTER', x, y, w, h);
+    }
+
+    time(ctx, el, x, y, w, h) {
+      const fmt = el.getAttribute('format'), hf = el.getAttribute('hourFormat') || 'SYNC_TO_DEVICE';
+      let hh = this.now.getHours();
+      if (hf === '12') hh = hh % 12 || 12;
+      const p2 = n => String(n).padStart(2, '0');
+      const str = fmt.replace(/h{1,2}/, m => m.length === 2 ? p2(hh) : hh)
+        .replace(/m{1,2}/, m => m.length === 2 ? p2(this.now.getMinutes()) : this.now.getMinutes())
+        .replace(/s{1,2}/, m => m.length === 2 ? p2(this.now.getSeconds()) : this.now.getSeconds());
+      this.write(ctx, str, el.querySelector('Font'), el.getAttribute('align') || 'CENTER', x, y, w, h);
+    }
+  }
+
+  global.WFF = { Face };
+})(window);

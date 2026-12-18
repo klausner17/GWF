@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprovação de faces</title>
+<meta name="claude:search" content="Página para revisar e aprovar mostradores (watch faces) criados para um Galaxy Watch. Cada face aparece funcionando ao vivo num relógio redondo, com troca para o modo Always On, botões de aprovar, pedir ajustes ou recusar e um campo de observações. Parece uma vitrine de mostradores com fundo escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;700&family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ef,#0c0c0e);--card:light-dark(#ffffff,#17171a);--ink:light-dark(#121214,#f1f1f3);--mute:light-dark(#5d5d66,#a0a0aa);--line:light-dark(#e2dfda,#2a2a30);--acc:#ff4a1c;--ok:#1f9d55;--warn:#d98a00;--no:#c9372c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{background:#0c0c0e;color:#f1f1f3;padding:40px 16px 34px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(38px,6vw,56px)/1.02 "Sofia Sans Condensed",sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:#b9b9c2;font-size:17px}
+.tally{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600}
+.tally span b{font:800 30px/1 "Sofia Sans Condensed",sans-serif;margin-right:6px}
+.tally .a b{color:#4ade80}.tally .j b{color:#fbbf24}.tally .r b{color:#f87171}.tally .p b{color:#c8c8d0}
+#notice{display:none;margin-top:16px;padding:10px 14px;border-radius:10px;background:#3a2410;color:#ffd7a8;font-size:15px}
+main{padding:28px 16px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.watch{position:relative;width:min(100%,300px);aspect-ratio:1;margin:4px auto 6px;border-radius:50%;padding:14px;background:radial-gradient(circle at 30% 25%,#5a5a62,#1d1d21 60%,#0a0a0b);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px #2c2c31}
+.watch canvas{display:block;width:100%;height:100%;border-radius:50%;background:#000}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2{font:800 34px/1 "Sofia Sans Condensed",sans-serif;margin:0}
+.style{color:var(--mute);font-size:14px}
+.desc{margin:0;color:var(--mute);font-size:15.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start}
+.seg button{border:0;background:none;color:var(--mute);font:600 14px "Instrument Sans",sans-serif;padding:8px 14px;border-radius:999px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--mute);white-space:nowrap}
+.chip[data-s=aprovada]{background:var(--ok);color:#fff}.chip[data-s=ajustes]{background:var(--warn);color:#fff}.chip[data-s=recusada]{background:var(--no);color:#fff}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acts button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer;padding:6px}
+.acts button:hover{border-color:var(--ink)}
+.acts .ap[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.acts .aj[aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+.acts .re[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+label{font-size:14px;font-weight:600}
+textarea{width:100%;min-height:74px;font:16px/1.45 "Instrument Sans",sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.save{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.saved{font-size:13px;color:var(--mute)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.test{padding:34px 16px 50px}
+section.test h3{font:800 32px/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 6px}
+section.test>.wrap>p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;position:relative;font-size:15px}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px/30px "Sofia Sans Condensed",sans-serif;text-align:center}
+ol.steps b{display:block;font-size:16px;margin-bottom:2px}
+code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Faces para aprovar</h1>
+    <p>Cada face abaixo está rodando ao vivo, a partir do mesmo arquivo que vai para o relógio. Troque para Always On para ver a tela apagada, depois aprove, peça ajustes ou recuse. Sua escolha fica salva, e eu leio daqui para fazer os ajustes.</p>
+    <div class="tally" id="tally"></div>
+    <div id="notice"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="fine">Passos (6842), meta (68%) e bateria (76%) são valores de exemplo na prévia. No relógio aparecem os seus dados reais.</p>
+  </div>
+</main>
+
+<section class="test">
+  <div class="wrap">
+    <h3>Testar no seu relógio</h3>
+    <p>Quando aprovar uma face, instale no pulso pelo computador, pelo Wi‑Fi. O guia completo, com cada tela, está no repositório: <a href="https://github.com/klausner17/GWF/blob/HEAD/docs/testar-no-relogio.md">testar-no-relogio.md</a>.</p>
+    <ol class="steps">
+      <li><b>Instale o ADB</b>Baixe as Platform Tools do Android no computador (Windows, Mac ou Linux).</li>
+      <li><b>Ative o modo desenvolvedor</b>No relógio: Configurações › Sobre o relógio › Software, toque 5 vezes em Versão do software.</li>
+      <li><b>Ligue a depuração por Wi‑Fi</b>Em Opções do desenvolvedor, ative Depuração ADB e Depuração por Wi‑Fi, e pareie com <code>adb pair</code>.</li>
+      <li><b>Instale o APK</b>Baixe o APK da face nas Actions do GitHub e rode <code>adb install orbita-debug.apk</code>. Depois toque e segure no mostrador para escolher.</li>
+    </ol>
+  </div>
+</section>
+
+<script src="wff-render.js"></script>
+<script>
+{
+  const LABEL = { aprovada: 'Aprovada', ajustes: 'Pedir ajustes', recusada: 'Recusada', '': 'Pendente' };
+  const grid = document.getElementById('grid');
+  const notice = document.getElementById('notice');
+  const reviews = {};
+  const faces = [];
+  let db = null;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function card(f) {
+    return `<article class="card" id="card-${esc(f.id)}">
+      <div class="watch"><canvas width="600" height="600" aria-label="Prévia ao vivo da face ${esc(f.name)}"></canvas></div>
+      <div class="top"><h2>${esc(f.name)}</h2><span class="chip" data-s="">Pendente</span></div>
+      <span class="style">${esc(f.style)}</span>
+      <p class="desc">${esc(f.description)}</p>
+      <div class="seg" role="group" aria-label="Modo da tela">
+        <button type="button" data-mode="normal" aria-pressed="true">Normal</button>
+        <button type="button" data-mode="ambient" aria-pressed="false">Always On</button>
+      </div>
+      <div class="acts">
+        <button type="button" class="ap" data-s="aprovada" aria-pressed="false">Aprovar</button>
+        <button type="button" class="aj" data-s="ajustes" aria-pressed="false">Ajustes</button>
+        <button type="button" class="re" data-s="recusada" aria-pressed="false">Recusar</button>
+      </div>
+      <label for="note-${esc(f.id)}">O que mudar ou o que gostou</label>
+      <textarea id="note-${esc(f.id)}" placeholder="Ex.: ponteiro de segundos em azul, data maior…"></textarea>
+      <div class="row"><span class="saved" id="saved-${esc(f.id)}"></span><button type="button" class="save">Salvar observação</button></div>
+    </article>`;
+  }
+
+  function tally() {
+    const c = { aprovada: 0, ajustes: 0, recusada: 0, '': 0 };
+    faces.forEach(f => c[reviews[f.id]?.status || '']++);
+    document.getElementById('tally').innerHTML =
+      `<span class="a"><b>${c.aprovada}</b>aprovadas</span><span class="j"><b>${c.ajustes}</b>com ajustes</span>` +
+      `<span class="r"><b>${c.recusada}</b>recusadas</span><span class="p"><b>${c['']}</b>pendentes</span>`;
+  }
+
+  function show(id) {
+    const el = document.getElementById('card-' + id);
+    if (!el) return;
+    const r = reviews[id] || {};
+    const s = r.status || '';
+    const chip = el.querySelector('.chip');
+    chip.dataset.s = s; chip.textContent = LABEL[s];
+    el.querySelectorAll('.acts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+    const ta = el.querySelector('textarea');
+    if (document.activeElement !== ta && typeof r.note === 'string' && !ta.dataset.dirty) ta.value = r.note;
+    document.getElementById('saved-' + id).textContent = r.at ? 'Salvo em ' + new Date(r.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    tally();
+  }
+
+  async function save(id, patch) {
+    reviews[id] = Object.assign({}, reviews[id], patch, { at: Date.now() });
+    show(id);
+    if (!db) { notice.style.display = 'block'; return; }
+    try {
+      await db.doc('reviews/' + id).set({ status: reviews[id].status || '', note: reviews[id].note || '', at: reviews[id].at });
+    } catch (e) {
+      notice.textContent = 'Não consegui salvar agora. Tente de novo em instantes.';
+      notice.style.display = 'block';
+    }
+  }
+
+  function bind(f, face) {
+    const el = document.getElementById('card-' + f.id);
+    const cv = el.querySelector('canvas');
+    const ctx = cv.getContext('2d');
+    let ambient = false;
+    const loop = () => {
+      face.draw(ctx, cv.width, new Date(), { ambient });
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    el.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+      ambient = b.dataset.mode === 'ambient';
+      el.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    el.querySelectorAll('.acts button').forEach(b => b.addEventListener('click', () => {
+      const cur = reviews[f.id]?.status || '';
+      save(f.id, { status: cur === b.dataset.s ? '' : b.dataset.s, note: el.querySelector('textarea').value });
+    }));
+    const ta = el.querySelector('textarea');
+    ta.addEventListener('input', () => { ta.dataset.dirty = '1'; });
+    el.querySelector('.save').addEventListener('click', () => {
+      delete ta.dataset.dirty;
+      save(f.id, { note: ta.value });
+    });
+  }
+
+  async function start() {
+    const list = await (await fetch('faces.json')).json();
+    faces.push(...list);
+    grid.innerHTML = faces.map(card).join('');
+    tally();
+    await document.fonts.ready;
+    for (const f of faces) WFF.Face.load(`faces/${encodeURIComponent(f.id)}/`).then(face => bind(f, face));
+  }
+
+  async function connect() {
+    notice.textContent = 'Suas escolhas não estão sendo salvas nesta visualização. Abra a página no claude.ai, com sua conta, para salvar.';
+    const timer = setTimeout(() => { notice.style.display = 'block'; }, 10000);
+    try {
+      db = window.claude ? await window.claude.use('db') : null;
+    } catch (e) { db = null; }
+    if (!db) { clearTimeout(timer); notice.style.display = 'block'; return; }
+    db.collection('reviews').onSnapshot(snap => {
+      clearTimeout(timer);
+      notice.style.display = 'none';
+      snap.docs.forEach(d => { reviews[d.id] = d.data(); show(d.id); });
+    }, () => { clearTimeout(timer); notice.style.display = 'block'; });
+  }
+
+  start();
+  connect();
+}
+</script>
+</body>
+</html>
