@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bolhas: hora, passos, batimentos, data e bateria são bolhas que disputam espaço.
+     Gerado por tools/bolhas.py: edite lá, não aqui. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <Scene backgroundColor="#ff0a0c16">
+    <!-- hora: raio 142 -->
+    <Group name="hora" x="59" y="35" width="291" height="293" pivotX="0.523" pivotY="0.5">
+      <Gyro x="0.796 * (13 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) - 9 * -0.061 * abs((clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45)))" y="0.796 * (13 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) - 9 * -0.193 * abs((clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45)))"/>
+      <Transform target="scaleX" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * -0.061 + 0.07 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * -0.193 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 0.0)"/>
+      <Transform target="scaleY" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * -0.193 + 0.07 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * -0.061 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 1.6)"/>
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="291" height="293">
+        <Image resource="b_hora"/>
+      </PartImage>
+      <DigitalClock x="0" y="0" width="291" height="293">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="98" width="291" height="96">
+          <Font family="SYNC_TO_DEVICE" size="80" weight="BOLD" color="#ffffffff"/>
+        </TimeText>
+      </DigitalClock>
+    </Group>
+    <!-- passos: raio 96 -->
+    <Group name="passos" x="197" y="247" width="211" height="185" pivotX="0.5123" pivotY="0.5054">
+      <Gyro x="0.968 * (13 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) - 9 * 0.356 * abs((clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45)))" y="0.968 * (13 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) - 9 * 0.513 * abs((clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45)))"/>
+      <Transform target="scaleX" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * 0.356 + 0.07 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * 0.513 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 1.3)"/>
+      <Transform target="scaleY" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * 0.513 + 0.07 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * 0.356 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 2.9000000000000004)"/>
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="211" height="185">
+        <Image resource="b_passos"/>
+      </PartImage>
+      <PartText x="0" y="60" width="211" height="40">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="32" weight="BLACK" color="#ff1d3a00"><Template>%s<Parameter expression="[STEP_COUNT]"/></Template></Font>
+        </Text>
+      </PartText>
+      <PartText x="0" y="98" width="211" height="22">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#cc1d3a00">passos</Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- batimentos: raio 88 -->
+    <Group name="batimentos" x="24" y="236" width="187" height="172" pivotX="0.4727" pivotY="0.5349">
+      <Gyro x="1.011 * (13 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) - 9 * -0.5 * abs((clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45)))" y="1.011 * (13 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) - 9 * 0.458 * abs((clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45)))"/>
+      <Transform target="scaleX" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * -0.5 + 0.07 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * 0.458 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 2.6)"/>
+      <Transform target="scaleY" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * 0.458 + 0.07 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * -0.5 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 4.2)"/>
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="187" height="172">
+        <Image resource="b_batimentos"/>
+      </PartImage>
+      <PartText x="0" y="58" width="187" height="40">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="32" weight="BLACK" color="#ff4a0016"><Template>%s<Parameter expression="round([HEART_RATE])"/></Template></Font>
+        </Text>
+      </PartText>
+      <PartText x="0" y="97" width="187" height="22">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#cc4a0016">bpm</Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- data: raio 74 -->
+    <Group name="data" x="310" y="81" width="121" height="164" pivotX="0.4934" pivotY="0.4646">
+      <Gyro x="1.103 * (13 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) - 9 * 0.643 * abs((clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45)))" y="1.103 * (13 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) - 9 * -0.301 * abs((clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45)))"/>
+      <Transform target="scaleX" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * 0.643 + 0.07 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * -0.301 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 3.9)"/>
+      <Transform target="scaleY" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * -0.301 + 0.07 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * 0.643 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 5.5)"/>
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="121" height="164">
+        <Image resource="b_data"/>
+      </PartImage>
+      <PartText x="0" y="43" width="121" height="26">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="17" weight="BOLD" color="#cc002a3a"><Template>%s<Parameter expression="[DAY_OF_WEEK_S]"/></Template></Font>
+        </Text>
+      </PartText>
+      <PartText x="0" y="64" width="121" height="40">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="34" weight="BLACK" color="#ff002a3a"><Template>%s<Parameter expression="[DAY]"/></Template></Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- bateria: raio 66 -->
+    <Group name="bateria" x="33" y="50" width="110" height="135" pivotX="0.4809" pivotY="0.4793">
+      <Gyro x="1.168 * (13 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) - 9 * -0.618 * abs((clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45)))" y="1.168 * (13 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) - 9 * -0.49 * abs((clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45)))"/>
+      <Transform target="scaleX" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * -0.618 + 0.07 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * -0.49 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 5.2)"/>
+      <Transform target="scaleY" value="1 - 0.15 * (clamp([ACCELEROMETER_ANGLE_Y], -45, 45) / 45) * -0.49 + 0.07 * (clamp([ACCELEROMETER_ANGLE_X], -45, 45) / 45) * -0.618 + 0.012 * sin([SECOND_MILLISECOND] * 0.42 + 6.800000000000001)"/>
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="110" height="135">
+        <Image resource="b_bateria"/>
+      </PartImage>
+      <PartText x="0" y="36" width="110" height="34">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="28" weight="BLACK" color="#ff4a2c00"><Template>%s<Parameter expression="[BATTERY_PERCENT]"/></Template></Font>
+        </Text>
+      </PartText>
+      <PartText x="0" y="69" width="110" height="20">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#cc4a2c00">bateria</Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- Always On: só os contornos e a hora fina -->
+    <Group name="ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="59" y="35" width="291" height="293">
+        <Image resource="b_hora_ambient"/>
+      </PartImage>
+      <PartImage x="197" y="247" width="211" height="185">
+        <Image resource="b_passos_ambient"/>
+      </PartImage>
+      <PartImage x="24" y="236" width="187" height="172">
+        <Image resource="b_batimentos_ambient"/>
+      </PartImage>
+      <PartImage x="310" y="81" width="121" height="164">
+        <Image resource="b_data_ambient"/>
+      </PartImage>
+      <PartImage x="33" y="50" width="110" height="135">
+        <Image resource="b_bateria_ambient"/>
+      </PartImage>
+      <DigitalClock x="59" y="35" width="291" height="293">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="98" width="291" height="96">
+          <Font family="SYNC_TO_DEVICE" size="80" weight="THIN" color="#ffd8d8e6"/>
+        </TimeText>
+      </DigitalClock>
+    </Group>
+  </Scene>
+</WatchFace>

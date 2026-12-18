@@ -13,6 +13,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Bloco** | Digital, neobrutalismo: amarelo, bordas pretas e sombras duras |
 | **Vidro** | Digital, liquid glass: lente de vidro sobre fundo colorido |
 | **Pista** | Digital esportivo: fibra de carbono, segundos na borda, mostradores de passos e bateria |
+| **Bolhas** | Digital, bolhas de tamanhos diferentes que se espremem e deslizam quando você inclina o braço |
 
 ![Prévias](approval/faces/orbita/preview.png)
 
@@ -39,6 +40,7 @@ docs/testar-no-relogio.md     passo a passo para instalar no relógio
 
 ```sh
 python3 tools/gen_assets.py      # redesenha mostradores e ponteiros (Pillow)
+python3 tools/bolhas.py          # gera a face Bolhas (formas e XML; numpy + Pillow)
 python3 tools/build_approval.py  # copia as faces para a página de aprovação
 node tools/previews.js           # gera preview.png de cada face (Playwright)
 python3 tools/validate.py        # valida os XML (pip install xmlschema)

@@ -23,17 +23,23 @@
       DAY_OF_WEEK_S: cap(now.toLocaleDateString('pt-BR', { weekday: 'short' })),
       MONTH_S: cap(now.toLocaleDateString('pt-BR', { month: 'short' })),
       HOUR_0_11_MINUTE: (h % 12) + m / 60, MINUTE_SECOND: m + s / 60, SECOND_MILLISECOND: s,
+      ACCELEROMETER_ANGLE_X: 0, ACCELEROMETER_ANGLE_Y: 0, HEART_RATE: 72,
       STEP_COUNT: 6842, STEP_GOAL: 10000, STEP_PERCENT: 68, BATTERY_PERCENT: 76
     }, data || {});
   }
+
+  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, round: Math.round, floor: Math.floor,
+    ceil: Math.ceil, sqrt: Math.sqrt, pow: Math.pow, min: Math.min, max: Math.max,
+    clamp: (v, a, b) => Math.min(b, Math.max(a, v)) };
 
   function evalExpr(expr, src) {
     let out = expr.replace(/\[([A-Z0-9_]+)\]/g, (_, k) => {
       const v = src[k];
       return typeof v === 'number' ? String(v) : JSON.stringify(v ?? '');
     });
-    if (/^[\d\s+\-*/().%]+$/.test(out)) {
-      try { return Function('"use strict";return (' + out + ')')(); } catch (e) { return 0; }
+    const words = out.match(/[a-z]+/g) || [];
+    if (/^[\d\s+\-*/().%,a-z]+$/.test(out) && words.every(w => w in FN)) {
+      try { return Function('F', '"use strict";return (' + out.replace(/[a-z]+/g, w => 'F.' + w) + ')')(FN); } catch (e) { return 0; }
     }
     try { return JSON.parse(out); } catch (e) { return out; }
   }
@@ -115,7 +121,7 @@
       if (opts.config) Object.assign(this.config, opts.config);
       this.ambient = !!opts.ambient;
       this.now = now;
-      this.src = sources(now, opts.data);
+      this.src = sources(now, Object.assign({}, opts.data, opts.tilt ? { ACCELEROMETER_ANGLE_X: opts.tilt.x, ACCELEROMETER_ANGLE_Y: opts.tilt.y } : {}));
       const k = size / W;
       ctx.save();
       ctx.clearRect(0, 0, size, size);
@@ -132,7 +138,7 @@
 
     node(ctx, el) {
       const t = el.tagName;
-      if (['Variant', 'Transform', 'Metadata'].includes(t)) return;
+      if (['Variant', 'Transform', 'Metadata', 'Gyro'].includes(t)) return;
       const alpha = this.attr(el, 'alpha', 255) / 255;
       if (alpha <= 0) return;
       ctx.save();
@@ -140,8 +146,20 @@
       const x = this.attr(el, 'x', 0), y = this.attr(el, 'y', 0);
       const w = this.attr(el, 'width', W), h = this.attr(el, 'height', W);
       switch (t) {
-        case 'Group': case 'DigitalClock':
-          ctx.translate(x, y); this.children(ctx, el); break;
+        case 'Group': case 'DigitalClock': {
+          ctx.translate(x, y);
+          const gyro = [...el.children].find(c => c.tagName === 'Gyro');
+          if (gyro && !this.ambient) {
+            const g = n => gyro.getAttribute(n) ? Number(evalExpr(gyro.getAttribute(n), this.src)) || 0 : 0;
+            ctx.translate(g('x'), g('y'));
+          }
+          const sx = this.attr(el, 'scaleX', 1), sy = this.attr(el, 'scaleY', 1);
+          if (sx !== 1 || sy !== 1) {
+            const px = w * this.attr(el, 'pivotX', 0.5), py = h * this.attr(el, 'pivotY', 0.5);
+            ctx.translate(px, py); ctx.scale(sx, sy); ctx.translate(-px, -py);
+          }
+          this.children(ctx, el); break;
+        }
         case 'AnalogClock':
           ctx.translate(x, y); this.children(ctx, el); break;
         case 'PartImage': {
