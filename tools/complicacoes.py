@@ -37,6 +37,11 @@ SLOTS = {
         dict(id=0, nome="Esquerda", x=98, y=362, w=120, h=48, forma="pilula", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Direita", x=232, y=362, w=120, h=48, forma="pilula", padrao=("WATCH_BATTERY", "SHORT_TEXT")),
     ]),
+    "breu": dict(texto="[CONFIGURATION.accent.1]", icone="#ff4a4a4a", arco="[CONFIGURATION.accent.2]", trilho="#ff141414",
+                 tam=24, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=116, y=296, w=106, h=84, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Direita", x=228, y=296, w=106, h=84, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+    ]),
     "bloco": dict(texto="#ff000000", icone="#ff000000", arco="#ff000000", trilho="#ffffffff",
                   tam=26, peso="BLACK", ambient=True, slots=[
         dict(id=0, nome="Azul", x=68, y=298, w=162, h=58, forma="faixa", padrao=("STEP_COUNT", "SHORT_TEXT")),

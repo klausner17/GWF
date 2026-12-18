@@ -1,5 +1,20 @@
 [
   {
+    "id": "alien",
+    "name": "Alien",
+    "style": "Digital, criatura viva",
+    "description": "Um olho de criatura de pupila em fenda que acompanha o movimento do seu pulso e pisca a cada 9 segundos. Veias em volta pulsam no ritmo dos seus batimentos, gosma escorre da borda e pinga pela tela, e a hora parece derretida. A cor da íris, das veias e da gosma pode ser trocada. Na prévia, passe o mouse ou o dedo pelo relógio.",
+    "tilt": true,
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_acido": "Ácido",
+      "cor_sangue": "Sangue",
+      "cor_toxina": "Toxina",
+      "cor_ambar": "Âmbar",
+      "cor_gelo": "Gelo"
+    }
+  },
+  {
     "id": "bloco",
     "name": "Bloco",
     "style": "Digital, neobrutalismo",
@@ -15,6 +30,24 @@
     "style": "Digital, bolhas vivas",
     "description": "Hora, passos, batimentos, data e bateria são bolhas de tamanhos diferentes, conforme a importância, apertadas umas contra as outras como espuma. Ao inclinar o braço, elas deslizam e se espremem: as pequenas andam mais e as grandes resistem. As bordas respiram devagar. Na prévia, passe o mouse ou o dedo sobre o relógio para inclinar.",
     "tilt": true
+  },
+  {
+    "id": "breu",
+    "name": "Breu",
+    "style": "Digital, full dark",
+    "description": "Tudo preto: fundo preto puro, marcas das horas quase invisíveis, um fio fino que corre os segundos pela borda e a hora em traço fino. Quase nenhum pixel aceso, ótimo para a tela AMOLED e para a bateria. Tem 2 widgets que você escolhe e 5 cores apagadas, incluindo um vermelho noturno que não ofusca no escuro.",
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_cinza": "Cinza",
+      "cor_noturno": "Vermelho noturno",
+      "cor_azul": "Azul",
+      "cor_verde": "Verde",
+      "cor_ambar": "Âmbar"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Direita"
+    }
   },
   {
     "id": "codigo",
