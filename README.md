@@ -36,8 +36,9 @@ docs/testar-no-relogio.md     passo a passo para instalar no relógio
    gera um APK por face. Na `main`, os APKs vão para a
    [Release fixa](https://github.com/klausner17/GWF/releases/latest), com links que não mudam:
    `https://github.com/klausner17/GWF/releases/latest/download/<face>-debug.apk`.
-3. **Trocar a cor:** Órbita, Pulso, Código e Pista têm opções de cor. No relógio, toque e segure no mostrador e toque em *Personalizar*.
-4. **Testar no pulso:** siga [docs/testar-no-relogio.md](docs/testar-no-relogio.md).
+3. **Escolher widgets:** Pulso, Pista, Órbita, Vidro e Bloco têm dois espaços onde você escolhe o widget, em *Personalizar*.
+4. **Trocar a cor:** Órbita, Pulso, Código e Pista têm opções de cor. No relógio, toque e segure no mostrador e toque em *Personalizar*.
+5. **Testar no pulso:** siga [docs/testar-no-relogio.md](docs/testar-no-relogio.md).
 
 ## Mexendo nas faces
 
@@ -45,6 +46,7 @@ docs/testar-no-relogio.md     passo a passo para instalar no relógio
 python3 tools/gen_assets.py      # redesenha mostradores e ponteiros (Pillow)
 python3 tools/bolhas.py          # gera a face Bolhas (formas e XML; numpy + Pillow)
 python3 tools/tazo.py            # gera as imagens da face Tazo
+python3 tools/complicacoes.py    # gera os espaços de widget das faces (edite SLOTS lá)
 python3 tools/build_approval.py  # copia as faces para a página de aprovação
 node tools/previews.js           # gera preview.png de cada face (Playwright)
 python3 tools/validate.py        # valida os XML (pip install xmlschema)

@@ -16,21 +16,99 @@
           </Font>
         </Text>
       </PartText>
-      <PartText x="98" y="362" width="120" height="48">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="22" weight="SEMI_BOLD" color="#ffffffff">
-            <Template>%s<Parameter expression="[STEP_COUNT]"/></Template>
-          </Font>
-        </Text>
-      </PartText>
-      <PartText x="232" y="362" width="120" height="48">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="22" weight="SEMI_BOLD" color="#ffffffff">
-            <Template>bat %s<Parameter expression="[BATTERY_PERCENT]"/></Template>
-          </Font>
-        </Text>
-      </PartText>
     </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="98" y="362" width="120" height="48" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingRoundBox x="0" y="0" width="120" height="48" cornerRadius="24" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="12" y="14" width="20" height="20" tintColor="#ccffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="36" y="0" width="80" height="48">
+          <Text align="START" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="SEMI_BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="120" height="32">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="SEMI_BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="12" y="34" width="96" height="8">
+          <RoundRectangle x="0" y="0" width="96" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#40ffffff"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="96" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 96, 8, 96)"/>
+            <Fill color="#ffffffff"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="48" y="12" width="24" height="24" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="48" y="12" width="24" height="24">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="232" y="362" width="120" height="48" slotId="1" displayName="espaco_1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingRoundBox x="0" y="0" width="120" height="48" cornerRadius="24" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="12" y="14" width="20" height="20" tintColor="#ccffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="36" y="0" width="80" height="48">
+          <Text align="START" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="SEMI_BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="120" height="32">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="SEMI_BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="12" y="34" width="96" height="8">
+          <RoundRectangle x="0" y="0" width="96" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#40ffffff"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="96" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 96, 8, 96)"/>
+            <Fill color="#ffffffff"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="48" y="12" width="24" height="24" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="48" y="12" width="24" height="24">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
     <Group name="glass_ambient" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255"/>
       <PartImage x="0" y="0" width="450" height="450">

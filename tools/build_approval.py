@@ -26,6 +26,9 @@ for d in sorted((ROOT / "faces").iterdir()):
     names = {k: v for k, v in strings.items() if k.startswith("cor_")}
     if names:
         entry["colorNames"] = names
+    slots = {k: v for k, v in strings.items() if k.startswith("espaco_")}
+    if slots:
+        entry["slotNames"] = slots
     faces.append(entry)
 (ROOT / "approval/faces.json").write_text(json.dumps(faces, ensure_ascii=False, indent=2) + "\n")
 print(len(faces), "faces ->", OUT.relative_to(ROOT))

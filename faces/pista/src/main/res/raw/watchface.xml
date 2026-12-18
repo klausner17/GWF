@@ -53,49 +53,105 @@
           </Font>
         </Text>
       </PartText>
-      <PartDraw x="104" y="256" width="100" height="100">
-        <Arc centerX="50" centerY="50" width="84" height="84" startAngle="-135" endAngle="135">
-          <Stroke color="#ff26262c" thickness="7" cap="ROUND"/>
-        </Arc>
-        <Arc centerX="50" centerY="50" width="84" height="84" startAngle="-135" endAngle="-135">
-          <Transform target="endAngle" value="-135 + [STEP_PERCENT] * 2.7"/>
-          <Stroke color="#ffc6f432" thickness="7" cap="ROUND"/>
-        </Arc>
-      </PartDraw>
-      <PartText x="104" y="284" width="100" height="32">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" slant="ITALIC" color="#ffffffff">
-            <Template>%s<Parameter expression="[STEP_COUNT]"/></Template>
-          </Font>
-        </Text>
-      </PartText>
-      <PartText x="104" y="314" width="100" height="22">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#ff9a9aa6">passos</Font>
-        </Text>
-      </PartText>
-      <PartDraw x="246" y="256" width="100" height="100">
-        <Arc centerX="50" centerY="50" width="84" height="84" startAngle="-135" endAngle="135">
-          <Stroke color="#ff26262c" thickness="7" cap="ROUND"/>
-        </Arc>
-        <Arc centerX="50" centerY="50" width="84" height="84" startAngle="-135" endAngle="-135">
-          <Transform target="endAngle" value="-135 + [BATTERY_PERCENT] * 2.7"/>
-          <Stroke color="#ff32d4f4" thickness="7" cap="ROUND"/>
-        </Arc>
-      </PartDraw>
-      <PartText x="246" y="284" width="100" height="32">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" slant="ITALIC" color="#ffffffff">
-            <Template>%s<Parameter expression="[BATTERY_PERCENT]"/></Template>
-          </Font>
-        </Text>
-      </PartText>
-      <PartText x="246" y="314" width="100" height="22">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#ff9a9aa6">bateria</Font>
-        </Text>
-      </PartText>
     </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="104" y="256" width="100" height="100" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="100" height="100" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="37" y="12" width="26" height="26" tintColor="#ff9a9aa6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="38" width="100" height="62">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="100" height="100">
+          <Arc centerX="50.0" centerY="50.0" width="84" height="84" startAngle="-135" endAngle="135">
+            <Stroke color="#ff26262c" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="50.0" centerY="50.0" width="84" height="84" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 270"/>
+            <Stroke color="[CONFIGURATION.accent.0]" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+        <PartImage x="40" y="20" width="20" height="20" tintColor="#ff9a9aa6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="38" width="100" height="34">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="25" y="25" width="50" height="50" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="25" y="25" width="50" height="50">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="246" y="256" width="100" height="100" slotId="1" displayName="espaco_1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="100" height="100" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="37" y="12" width="26" height="26" tintColor="#ff9a9aa6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="38" width="100" height="62">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="100" height="100">
+          <Arc centerX="50.0" centerY="50.0" width="84" height="84" startAngle="-135" endAngle="135">
+            <Stroke color="#ff26262c" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="50.0" centerY="50.0" width="84" height="84" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 270"/>
+            <Stroke color="[CONFIGURATION.accent.0]" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+        <PartImage x="40" y="20" width="20" height="20" tintColor="#ff9a9aa6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="38" width="100" height="34">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="25" y="25" width="50" height="50" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="25" y="25" width="50" height="50">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
     <Group name="dash_ambient" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255"/>
       <PartImage x="0" y="0" width="450" height="450">
