@@ -1,5 +1,17 @@
 [
   {
+    "id": "codigo",
+    "name": "Código",
+    "style": "Digital, chuva de código",
+    "description": "Inspirada em Matrix: símbolos verdes espelhados caindo pela tela, com rastros que descem sem parar, hora em fonte de terminal com brilho verde, data em cima e passos no estilo de linha de comando."
+  },
+  {
+    "id": "costa",
+    "name": "Costa Neon",
+    "style": "Digital, praia neon",
+    "description": "Inspirada no clima de GTA 6: pôr do sol na praia em rosa e laranja, sol com faixas, coqueiros em silhueta, mar com reflexo e hora em itálico neon rosa com sombra ciano."
+  },
+  {
     "id": "mare",
     "name": "Maré",
     "style": "Analógico clássico",

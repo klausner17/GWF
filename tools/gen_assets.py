@@ -160,6 +160,187 @@ def mare():
     save(img, face, "second")
 
 
+# ---------------------------------------------------------------- Código (chuva digital)
+KATA = [chr(c) for c in range(0x30A2, 0x30F3)] + list("0123456789Z:.=*+<>")
+CJK = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
+MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf"
+
+
+def glyph_column(d, f, x, y0, n, step, rnd, head=True, base=1.0):
+    """Coluna de símbolos espelhados, com cabeça clara e cauda que some."""
+    for i in range(n):
+        t = i / max(1, n - 1)                # 0 = topo (cauda), 1 = cabeça
+        ch = rnd.choice(KATA)
+        if head and i == n - 1:
+            col = (220, 255, 230, int(255 * base))
+        else:
+            g = int(90 + 165 * t)
+            col = (0, g, int(g * 0.35), int(255 * base * (0.15 + 0.85 * t)))
+        tmp = Image.new("RGBA", (int(step * S * 1.4), int(step * S * 1.4)), (0, 0, 0, 0))
+        ImageDraw.Draw(tmp).text((tmp.width / 2, tmp.height / 2), ch, font=f, fill=col, anchor="mm")
+        tmp = tmp.transpose(Image.FLIP_LEFT_RIGHT)
+        d.alpha_composite(tmp, (int(x * S - tmp.width / 2), int((y0 + i * step) * S - tmp.height / 2)))
+
+
+def glow_text(chars, font_path, size, fill, glow, out_face, prefix, height, pad=10, blur=7, shadow=None, italic_shift=0):
+    """Gera um PNG por caractere (fonte bitmap) com brilho neon. Retorna {char: (nome, largura)}."""
+    f = ImageFont.truetype(font_path, int(size * S))
+    res = {}
+    for ch in chars:
+        bbox = f.getbbox(ch)
+        w = int((bbox[2] - bbox[0]) / S) + pad * 2 + italic_shift
+        if ch == ":":
+            w = int(size * 0.34) + pad * 2
+        img = Image.new("RGBA", (w * S, height * S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        pos = (w * S / 2, height * S / 2)
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text(pos, ch, font=f, fill=glow, anchor="mm")
+        img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur * S)))
+        img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur * S / 3)))
+        if shadow:
+            off, col = shadow
+            ImageDraw.Draw(img).text((pos[0] + off * S, pos[1] + off * S), ch, font=f, fill=col, anchor="mm")
+        d.text(pos, ch, font=f, fill=fill, anchor="mm")
+        name = prefix + ("colon" if ch == ":" else ch)
+        save(img, out_face, name)
+        res[ch] = (name, w)
+    return res
+
+
+def codigo():
+    import random
+    face = "codigo"
+    rnd = random.Random(7)
+    f = ImageFont.truetype(CJK, 15 * S)
+    img, d = canvas(bg=(0, 0, 0, 255))
+    step = 19
+    for col in range(24):
+        x = 10 + col * 18.7
+        y = rnd.randint(-300, 200)
+        while y < W:
+            n = rnd.randint(6, 18)
+            glyph_column(img, f, x, y, n, step, rnd, head=rnd.random() < 0.5, base=0.8)
+            y += n * step + rnd.randint(40, 160)
+    # faixa escura atrás da hora, para ler bem
+    band = Image.new("L", (W * S, W * S), 0)
+    ImageDraw.Draw(band).rounded_rectangle([20 * S, 150 * S, 430 * S, 300 * S], radius=40 * S, fill=215)
+    band = band.filter(ImageFilter.GaussianBlur(26 * S))
+    dark = Image.new("RGBA", img.size, (0, 0, 0, 255))
+    dark.putalpha(band)
+    img.alpha_composite(dark)
+    save(img, face, "rain")
+    # rastros que caem (animados no relógio)
+    for k, n in enumerate([14, 11, 16, 12]):
+        col, dd = canvas(24, 14 * 19 + 10)
+        glyph_column(col, f, 12, 10, n if n <= 14 else 14, 19, random.Random(k + 40), head=True)
+        save(col, face, f"streak{k}")
+    glow_text("0123456789:", MONO, 100, (200, 255, 215, 255), (0, 255, 110, 230),
+              face, "d_", 130, pad=6, blur=7)
+
+
+# ---------------------------------------------------------------- Costa Neon
+def costa():
+    face = "costa"
+    hz = 292                                   # linha do horizonte
+    img, d = canvas(bg=(0, 0, 0, 255))
+    sky = [(0, (22, 8, 54)), (0.45, (92, 18, 112)), (0.78, (255, 46, 136)), (1, (255, 150, 60))]
+    for y in range(hz * S):
+        t = y / (hz * S)
+        for (a, ca), (b, cb) in zip(sky, sky[1:]):
+            if a <= t <= b:
+                u = (t - a) / (b - a)
+                c = tuple(int(ca[i] + (cb[i] - ca[i]) * u) for i in range(3))
+                break
+        d.line([(0, y), (W * S, y)], fill=c + (255,))
+    # estrelas
+    import random
+    rnd = random.Random(3)
+    for _ in range(40):
+        x, y = rnd.uniform(40, 410), rnd.uniform(30, 150)
+        r = rnd.uniform(0.6, 1.5)
+        d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(255, 230, 250, rnd.randint(120, 230)))
+    # sol com faixas
+    sun = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sun)
+    R, cy = 92, hz - 8
+    for y in range(int((cy - R) * S), int(hz * S)):
+        t = (y / S - (cy - R)) / R
+        c = (255, int(236 - 120 * min(1, t)), int(120 - 40 * min(1, t)), 255)
+        dx = math.sqrt(max(0, R * R - (y / S - cy) ** 2)) * S
+        yy = y / S
+        if yy > cy - R * 0.25:
+            k = (yy - (cy - R * 0.25))
+            gap = 2 + k / 9
+            if (k % 13) < gap:
+                continue
+        sd.line([(C * S - dx, y), (C * S + dx, y)], fill=c)
+    glow = sun.filter(ImageFilter.GaussianBlur(18 * S))
+    img.alpha_composite(glow)
+    img.alpha_composite(sun)
+    # mar
+    for y in range(hz * S, W * S):
+        t = (y - hz * S) / ((W - hz) * S)
+        c = (int(40 - 30 * t), int(10 + 4 * t), int(80 - 40 * t), 255)
+        d.line([(0, y), (W * S, y)], fill=c)
+    for i in range(12):
+        y = hz + 6 + i * i * 1.1 + i * 4
+        half = (70 - i * 4.5)
+        if half < 6:
+            break
+        d.line([((C - half) * S, y * S), ((C + half) * S, y * S)], fill=(255, 90, 150, 200 - i * 14), width=int(2.2 * S))
+    d.line([(0, hz * S), (W * S, hz * S)], fill=(80, 240, 255, 255), width=2 * S)
+
+    def palm(x0, y0, h, lean, mirror=False):
+        L = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ld = ImageDraw.Draw(L)
+        pts = []
+        for i in range(31):
+            t = i / 30
+            pts.append(((x0 + lean * t * t) * S, (y0 - h * t) * S))
+        for i, (a, b) in enumerate(zip(pts, pts[1:])):
+            ld.line([a, b], fill=(10, 2, 20, 255), width=int((9 - 5 * i / 30) * S))
+        tx, ty = pts[-1]
+        for ang, ln in [(-160, 80), (-130, 90), (-95, 70), (-60, 90), (-25, 85), (10, 75), (-190, 65)]:
+            a = math.radians(ang)
+            fp = []
+            for j in range(21):
+                t = j / 20
+                fx = tx + math.cos(a) * ln * t * S
+                fy = ty + (math.sin(a) * ln * t + 38 * t * t) * S
+                fp.append((fx, fy))
+            for j, (a1, b1) in enumerate(zip(fp, fp[1:])):
+                ld.line([a1, b1], fill=(10, 2, 20, 255), width=int((7 - 6 * j / 20) * S))
+        if mirror:
+            L = L.transpose(Image.FLIP_LEFT_RIGHT)
+        img.alpha_composite(L)
+
+    palm(70, 330, 230, 40)
+    palm(25, 340, 170, 25)
+    palm(60, 335, 210, 30, mirror=True)
+    # máscara redonda
+    out = Image.new("RGBA", img.size, (0, 0, 0, 255))
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).ellipse([0, 0, W * S - 1, W * S - 1], fill=255)
+    out.paste(img, (0, 0), m)
+    save(out, face, "scene")
+
+    # Always On: só o contorno do sol e o horizonte, bem fracos
+    amb, ad = canvas()
+    for k in range(5):
+        yy = hz - 8 - R * 0.25 + k * 15
+        dx = math.sqrt(max(0, R * R - (yy - (hz - 8)) ** 2))
+        if yy < hz:
+            ad.line([((C - dx) * S, yy * S), ((C + dx) * S, yy * S)], fill=(255, 60, 140, 160), width=2 * S)
+    ad.line([(60 * S, hz * S), (390 * S, hz * S)], fill=(60, 200, 220, 150), width=2 * S)
+    save(amb, face, "scene_ambient")
+
+    glow_text("0123456789:", str(FONT_DIR / "InterDisplay-BlackItalic.otf"), 90, (255, 244, 252, 255),
+              (255, 40, 150, 255), face, "d_", 120, pad=5, blur=8, shadow=(4, (40, 230, 255, 255)), italic_shift=8)
+
+
 if __name__ == "__main__":
     orbita()
     mare()
+    codigo()
+    costa()

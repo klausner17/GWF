@@ -73,7 +73,7 @@ Para atualizar uma face que já está instalada, use `adb install -r orbita-debu
 
 1. Toque e segure no mostrador atual.
 2. Deslize até o fim e toque em **+ Adicionar mostrador**.
-3. Procure a face (Órbita, Maré ou Pulso) e toque nela.
+3. Procure a face (Órbita, Maré, Pulso, Código ou Costa Neon) e toque nela.
 
 Também dá para escolher pelo app **Galaxy Wearable** no celular, em *Mostradores*.
 
@@ -95,5 +95,5 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa
 ```

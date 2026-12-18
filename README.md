@@ -8,6 +8,8 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Órbita** | Analógico minimalista, preto com segundos laranja |
 | **Maré** | Analógico clássico, azul-oceano com ponteiros cor de areia |
 | **Pulso** | Digital esportivo, hora grande e anel de passos |
+| **Código** | Digital, chuva de código verde (inspirada em Matrix) |
+| **Costa Neon** | Digital, pôr do sol neon na praia (inspirada em GTA 6) |
 
 ![Prévias](approval/faces/orbita/preview.png)
 

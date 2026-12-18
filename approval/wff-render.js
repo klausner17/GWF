@@ -22,7 +22,7 @@
       HOUR_0_23: h, MINUTE: m, SECOND: Math.floor(s), DAY: now.getDate(), MONTH: now.getMonth() + 1,
       DAY_OF_WEEK_S: cap(now.toLocaleDateString('pt-BR', { weekday: 'short' })),
       MONTH_S: cap(now.toLocaleDateString('pt-BR', { month: 'short' })),
-      HOUR_0_11_MINUTE: (h % 12) + m / 60, MINUTE_SECOND: m + s / 60,
+      HOUR_0_11_MINUTE: (h % 12) + m / 60, MINUTE_SECOND: m + s / 60, SECOND_MILLISECOND: s,
       STEP_COUNT: 6842, STEP_GOAL: 10000, STEP_PERCENT: 68, BATTERY_PERCENT: 76
     }, data || {});
   }
@@ -42,6 +42,12 @@
     constructor(xmlText, images) {
       this.doc = new DOMParser().parseFromString(xmlText, 'application/xml');
       this.images = images; // { resourceName: HTMLImageElement }
+      this.bitmapFonts = {};
+      for (const bf of this.doc.querySelectorAll('BitmapFonts > BitmapFont')) {
+        const map = {};
+        for (const c of bf.children) map[c.getAttribute('name')] = { res: c.getAttribute('resource'), w: +c.getAttribute('width'), h: +c.getAttribute('height') };
+        this.bitmapFonts[bf.getAttribute('name')] = map;
+      }
     }
 
     static async load(baseUrl) {
@@ -171,6 +177,7 @@
     }
 
     write(ctx, str, f, align, x, y, w, h) {
+      if (f.tagName === 'BitmapFont') return this.writeBitmap(ctx, str, f, align, x, y, w, h);
       ctx.font = this.fontOf(f);
       ctx.fillStyle = color(f.getAttribute('color'));
       ctx.textBaseline = 'middle';
@@ -179,8 +186,23 @@
       ctx.fillText(str, tx, y + h / 2);
     }
 
+    writeBitmap(ctx, str, f, align, x, y, w, h) {
+      const map = this.bitmapFonts[f.getAttribute('family')] || {};
+      const glyphs = [...str].map(c => map[c]).filter(Boolean);
+      if (!glyphs.length) return;
+      const k = Number(f.getAttribute('size')) / Math.max(...glyphs.map(g => g.h));
+      const total = glyphs.reduce((a, g) => a + g.w * k, 0);
+      let cx = align === 'START' ? x : align === 'END' ? x + w - total : x + (w - total) / 2;
+      for (const g of glyphs) {
+        const img = this.images[g.res];
+        const gh = g.h * k;
+        if (img && img.complete && img.naturalWidth) ctx.drawImage(img, cx, y + (h - gh) / 2, g.w * k, gh);
+        cx += g.w * k;
+      }
+    }
+
     text(ctx, el, x, y, w, h) {
-      const text = el.querySelector('Text'), f = text.querySelector('Font'), tpl = f.querySelector('Template');
+      const text = el.querySelector('Text'), f = text.querySelector('Font, BitmapFont'), tpl = f.querySelector('Template');
       let str = tpl ? tpl.firstChild.nodeValue : f.textContent;
       if (tpl) {
         const params = [...tpl.querySelectorAll('Parameter')].map(p => String(evalExpr(p.getAttribute('expression'), this.src)));
@@ -198,7 +220,7 @@
       const str = fmt.replace(/h{1,2}/, m => m.length === 2 ? p2(hh) : hh)
         .replace(/m{1,2}/, m => m.length === 2 ? p2(this.now.getMinutes()) : this.now.getMinutes())
         .replace(/s{1,2}/, m => m.length === 2 ? p2(this.now.getSeconds()) : this.now.getSeconds());
-      this.write(ctx, str, el.querySelector('Font'), el.getAttribute('align') || 'CENTER', x, y, w, h);
+      this.write(ctx, str, el.querySelector('Font, BitmapFont'), el.getAttribute('align') || 'CENTER', x, y, w, h);
     }
   }
 
