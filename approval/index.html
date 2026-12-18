@@ -30,6 +30,13 @@ main{padding:28px 16px 10px}
 h2{font:800 34px/1 "Sofia Sans Condensed",sans-serif;margin:0}
 .style{color:var(--mute);font-size:14px}
 .desc{margin:0;color:var(--mute);font-size:15.5px}
+.colors{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:44px}
+.colors[hidden]{display:none}
+.colors span{font-size:14px;font-weight:600;margin-right:6px}
+.colors button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.colors i{display:block;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.colors button[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px}
+.colors em{font-style:normal;font-size:14px;color:var(--mute);margin-left:6px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start}
 .seg button{border:0;background:none;color:var(--mute);font:600 14px "Instrument Sans",sans-serif;padding:8px 14px;border-radius:999px;min-height:38px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -63,7 +70,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
 <header>
   <div class="wrap">
     <h1>Faces para aprovar</h1>
-    <p>Cada face abaixo está rodando ao vivo, a partir do mesmo arquivo que vai para o relógio. Troque para Always On para ver a tela apagada, depois aprove, peça ajustes ou recuse. Sua escolha fica salva, e eu leio daqui para fazer os ajustes.</p>
+    <p>Cada face abaixo está rodando ao vivo, a partir do mesmo arquivo que vai para o relógio. Troque para Always On para ver a tela apagada, teste as cores nas faces que têm opções, depois aprove, peça ajustes ou recuse. Sua escolha fica salva, e eu leio daqui para fazer os ajustes.</p>
     <div class="tally" id="tally"></div>
     <div id="notice"></div>
   </div>
@@ -111,6 +118,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
         <button type="button" data-mode="normal" aria-pressed="true">Normal</button>
         <button type="button" data-mode="ambient" aria-pressed="false">Always On</button>
       </div>
+      <div class="colors" hidden><span>Cor</span></div>
       <div class="acts">
         <button type="button" class="ap" data-s="aprovada" aria-pressed="false">Aprovar</button>
         <button type="button" class="aj" data-s="ajustes" aria-pressed="false">Ajustes</button>
@@ -140,6 +148,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
     el.querySelectorAll('.acts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
     const ta = el.querySelector('textarea');
     if (document.activeElement !== ta && typeof r.note === 'string' && !ta.dataset.dirty) ta.value = r.note;
+    if (r.color != null && el._pickColor) el._pickColor(String(r.color));
     document.getElementById('saved-' + id).textContent = r.at ? 'Salvo em ' + new Date(r.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
     tally();
   }
@@ -149,7 +158,10 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
     show(id);
     if (!db) { notice.style.display = 'block'; return; }
     try {
-      await db.doc('reviews/' + id).set({ status: reviews[id].status || '', note: reviews[id].note || '', at: reviews[id].at });
+      const r = reviews[id];
+      const doc = { status: r.status || '', note: r.note || '', at: r.at };
+      if (r.color != null) doc.color = r.color;
+      await db.doc('reviews/' + id).set(doc);
     } catch (e) {
       notice.textContent = 'Não consegui salvar agora. Tente de novo em instantes.';
       notice.style.display = 'block';
@@ -161,6 +173,27 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
     const cv = el.querySelector('canvas');
     const ctx = cv.getContext('2d');
     let ambient = false;
+    const cfg = face.colorConfigs[0];
+    const pickColor = optId => {
+      if (!cfg) return;
+      face.config[cfg.id] = optId;
+      const opt = cfg.options.find(o => o.id === optId);
+      el.querySelectorAll('.colors button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.opt === optId)));
+      el.querySelector('.colors em').textContent = opt ? (f.colorNames?.[opt.name] || opt.name) : '';
+    };
+    if (cfg) {
+      const box = el.querySelector('.colors');
+      box.hidden = false;
+      const hex = c => '#' + c.replace('#', '').slice(-6);
+      box.insertAdjacentHTML('beforeend', cfg.options.map(o =>
+        `<button type="button" data-opt="${esc(o.id)}" aria-pressed="false" aria-label="${esc(f.colorNames?.[o.name] || o.name)}"><i style="background:${esc(hex(o.colors[0]))}"></i></button>`).join('') + '<em></em>');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        pickColor(b.dataset.opt);
+        save(f.id, { color: b.dataset.opt });
+      }));
+      pickColor(reviews[f.id]?.color ?? face.config[cfg.id]);
+      el._pickColor = pickColor;
+    }
     const loop = () => {
       face.draw(ctx, cv.width, new Date(), { ambient });
       requestAnimationFrame(loop);

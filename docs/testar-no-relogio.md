@@ -97,3 +97,9 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ```sh
 adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista
 ```
+
+## Trocar a cor
+
+Órbita, Pulso, Código e Pista têm opções de cor. No relógio, toque e segure no
+mostrador, toque em **Personalizar** e deslize até **Cor**. Também dá para trocar pelo
+app **Galaxy Wearable** no celular.

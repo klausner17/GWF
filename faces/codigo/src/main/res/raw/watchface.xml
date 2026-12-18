@@ -3,6 +3,15 @@
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_verde" colors="#ff33ff77 #ff4dff88 #ff1f9d4d"/>
+      <ColorOption id="1" displayName="cor_ciano" colors="#ff33e6ff #ff66eeff #ff1a8a99"/>
+      <ColorOption id="2" displayName="cor_vermelho" colors="#ffff3344 #ffff6670 #ff992028"/>
+      <ColorOption id="3" displayName="cor_ambar" colors="#ffffb020 #ffffc455 #ff99681a"/>
+      <ColorOption id="4" displayName="cor_roxo" colors="#ffb066ff #ffc58cff #ff6a3d99"/>
+    </ColorConfiguration>
+  </UserConfigurations>
   <BitmapFonts>
     <BitmapFont name="terminal">
       <Character name="0" resource="d_0" width="72" height="130"/>
@@ -21,56 +30,56 @@
   <Scene backgroundColor="#ff000000">
     <Group name="rain" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <PartImage x="0" y="0" width="450" height="450">
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.0]">
         <Image resource="rain"/>
       </PartImage>
       <!-- Rastros que caem sem parar (cada um com um ritmo) -->
-      <PartImage x="34" y="-276" width="24" height="276">
+      <PartImage x="34" y="-276" width="24" height="276" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="y" value="([SECOND_MILLISECOND] * 726 / 15 + 0) % 726 - 276"/>
         <Image resource="streak0"/>
       </PartImage>
-      <PartImage x="138" y="-276" width="24" height="276">
+      <PartImage x="138" y="-276" width="24" height="276" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="y" value="([SECOND_MILLISECOND] * 726 / 12 + 300) % 726 - 276"/>
         <Image resource="streak1"/>
       </PartImage>
-      <PartImage x="278" y="-276" width="24" height="276">
+      <PartImage x="278" y="-276" width="24" height="276" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="y" value="([SECOND_MILLISECOND] * 726 / 20 + 120) % 726 - 276"/>
         <Image resource="streak2"/>
       </PartImage>
-      <PartImage x="380" y="-276" width="24" height="276">
+      <PartImage x="380" y="-276" width="24" height="276" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="y" value="([SECOND_MILLISECOND] * 726 / 10 + 520) % 726 - 276"/>
         <Image resource="streak3"/>
       </PartImage>
       <PartText x="0" y="112" width="450" height="36">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="#ff4dff88">
+          <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
             <Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template>
           </Font>
         </Text>
       </PartText>
       <PartText x="0" y="300" width="450" height="34">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ff4dff88">
+          <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
             <Template>&gt; %s passos_<Parameter expression="[STEP_COUNT]"/></Template>
           </Font>
         </Text>
       </PartText>
       <PartText x="0" y="332" width="450" height="30">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="20" color="#ff1f9d4d">
+          <Font family="SYNC_TO_DEVICE" size="20" color="[CONFIGURATION.accent.2]">
             <Template>bateria %s<Parameter expression="[BATTERY_PERCENT]"/></Template>
           </Font>
         </Text>
       </PartText>
     </Group>
     <DigitalClock x="0" y="0" width="450" height="450">
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="160" width="450" height="130">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="160" width="450" height="130" tintColor="[CONFIGURATION.accent.0]">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
         <BitmapFont family="terminal" size="130"/>
       </TimeText>
       <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="160" width="450" height="130" alpha="0">
         <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Font family="SYNC_TO_DEVICE" size="110" weight="THIN" color="#ff3ddc78"/>
+        <Font family="SYNC_TO_DEVICE" size="110" weight="THIN" color="[CONFIGURATION.accent.1]"/>
       </TimeText>
     </DigitalClock>
   </Scene>

@@ -3,6 +3,15 @@
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_laranja" colors="#ffff5a1f"/>
+      <ColorOption id="1" displayName="cor_vermelho" colors="#ffff2d3d"/>
+      <ColorOption id="2" displayName="cor_amarelo" colors="#ffffd21f"/>
+      <ColorOption id="3" displayName="cor_ciano" colors="#ff32d4f4"/>
+      <ColorOption id="4" displayName="cor_limao" colors="#ffc6f432"/>
+    </ColorConfiguration>
+  </UserConfigurations>
   <BitmapFonts>
     <BitmapFont name="corrida">
       <Character name="0" resource="d_0" width="85" height="112"/>
@@ -28,12 +37,18 @@
       <PartDraw x="0" y="0" width="450" height="450">
         <Arc centerX="225" centerY="225" width="418" height="418" startAngle="0" endAngle="0">
           <Transform target="endAngle" value="[SECOND_MILLISECOND] * 6"/>
-          <Stroke color="#ffff5a1f" thickness="8"/>
+          <Stroke color="[CONFIGURATION.accent.0]" thickness="8"/>
         </Arc>
+      </PartDraw>
+      <!-- Listra de corrida -->
+      <PartDraw x="112" y="214" width="230" height="8">
+        <RoundRectangle x="0" y="0" width="230" height="8" cornerRadiusX="2" cornerRadiusY="2">
+          <Fill color="[CONFIGURATION.accent.0]"/>
+        </RoundRectangle>
       </PartDraw>
       <PartText x="0" y="226" width="450" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" slant="ITALIC" color="#ffff5a1f">
+          <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" slant="ITALIC" color="[CONFIGURATION.accent.0]">
             <Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template>
           </Font>
         </Text>

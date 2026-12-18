@@ -43,6 +43,13 @@
       this.doc = new DOMParser().parseFromString(xmlText, 'application/xml');
       this.images = images; // { resourceName: HTMLImageElement }
       this.bitmapFonts = {};
+      this.tintCache = new Map();
+      // Opções de cor (UserConfigurations > ColorConfiguration)
+      this.colorConfigs = [...this.doc.querySelectorAll('UserConfigurations > ColorConfiguration')].map(c => ({
+        id: c.getAttribute('id'),
+        options: [...c.querySelectorAll('ColorOption')].map(o => ({ id: o.getAttribute('id'), name: o.getAttribute('displayName'), colors: o.getAttribute('colors').trim().split(/\s+/) }))
+      }));
+      this.config = Object.fromEntries([...this.doc.querySelectorAll('UserConfigurations > ColorConfiguration')].map(c => [c.getAttribute('id'), c.getAttribute('defaultValue')]));
       for (const bf of this.doc.querySelectorAll('BitmapFonts > BitmapFont')) {
         const map = {};
         for (const c of bf.children) map[c.getAttribute('name')] = { res: c.getAttribute('resource'), w: +c.getAttribute('width'), h: +c.getAttribute('height') };
@@ -76,7 +83,36 @@
       return Number.isNaN(n) ? v : n;
     }
 
+    // Troca [CONFIGURATION.id.n] pela cor da opção escolhida.
+    col(v) {
+      if (!v) return v;
+      return v.replace(/\[CONFIGURATION\.([\w]+)\.(\d+)\]/g, (_, id, n) => {
+        const cfg = this.colorConfigs.find(c => c.id === id);
+        const opt = cfg && (cfg.options.find(o => o.id === String(this.config[id])) || cfg.options[0]);
+        return opt ? (opt.colors[+n] || opt.colors[0]) : '#ffffffff';
+      });
+    }
+
+    // Desenha uma imagem com tintColor (multiplica a cor, mantendo a transparência).
+    image(ctx, img, x, y, w, h, tint) {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      if (!tint) return ctx.drawImage(img, x, y, w, h);
+      const c = color(this.col(tint)), key = img.src + '|' + c;
+      let t = this.tintCache.get(key);
+      if (!t) {
+        t = document.createElement('canvas');
+        t.width = img.naturalWidth; t.height = img.naturalHeight;
+        const g = t.getContext('2d');
+        g.drawImage(img, 0, 0);
+        g.globalCompositeOperation = 'multiply'; g.fillStyle = c; g.fillRect(0, 0, t.width, t.height);
+        g.globalCompositeOperation = 'destination-in'; g.drawImage(img, 0, 0);
+        this.tintCache.set(key, t);
+      }
+      ctx.drawImage(t, x, y, w, h);
+    }
+
     draw(ctx, size, now, opts = {}) {
+      if (opts.config) Object.assign(this.config, opts.config);
       this.ambient = !!opts.ambient;
       this.now = now;
       this.src = sources(now, opts.data);
@@ -109,8 +145,7 @@
         case 'AnalogClock':
           ctx.translate(x, y); this.children(ctx, el); break;
         case 'PartImage': {
-          const img = this.images[el.querySelector('Image').getAttribute('resource')];
-          if (img && img.complete && img.naturalWidth) ctx.drawImage(img, x, y, w, h);
+          this.image(ctx, this.images[el.querySelector('Image').getAttribute('resource')], x, y, w, h, el.getAttribute('tintColor'));
           break;
         }
         case 'HourHand': case 'MinuteHand': case 'SecondHand': {
@@ -119,8 +154,7 @@
           const deg = t === 'HourHand' ? s.HOUR_0_11_MINUTE * 30 : t === 'MinuteHand' ? (s.MINUTE + sec / 60) * 6 : sec * 6;
           const px = x + w * this.attr(el, 'pivotX', 0.5), py = y + h * this.attr(el, 'pivotY', 0.5);
           ctx.translate(px, py); ctx.rotate(deg * Math.PI / 180); ctx.translate(-px, -py);
-          const img = this.images[el.getAttribute('resource')];
-          if (img && img.complete && img.naturalWidth) ctx.drawImage(img, x, y, w, h);
+          this.image(ctx, this.images[el.getAttribute('resource')], x, y, w, h, el.getAttribute('tintColor'));
           break;
         }
         case 'PartDraw':
@@ -135,9 +169,9 @@
 
     paint(ctx, el, path) {
       const fill = el.querySelector(':scope > Fill'), stroke = el.querySelector(':scope > Stroke');
-      if (fill) { ctx.fillStyle = color(fill.getAttribute('color')); path(); ctx.fill(); }
+      if (fill) { ctx.fillStyle = color(this.col(fill.getAttribute('color'))); path(); ctx.fill(); }
       if (stroke) {
-        ctx.strokeStyle = color(stroke.getAttribute('color'));
+        ctx.strokeStyle = color(this.col(stroke.getAttribute('color')));
         ctx.lineWidth = Number(stroke.getAttribute('thickness'));
         ctx.lineCap = (stroke.getAttribute('cap') || 'BUTT').toLowerCase();
         path(); ctx.stroke();
@@ -176,17 +210,17 @@
       return `${WEIGHTS[f.getAttribute('weight') || 'NORMAL']} ${f.getAttribute('size')}px ${family}`;
     }
 
-    write(ctx, str, f, align, x, y, w, h) {
-      if (f.tagName === 'BitmapFont') return this.writeBitmap(ctx, str, f, align, x, y, w, h);
+    write(ctx, str, f, align, x, y, w, h, tint) {
+      if (f.tagName === 'BitmapFont') return this.writeBitmap(ctx, str, f, align, x, y, w, h, tint);
       ctx.font = this.fontOf(f);
-      ctx.fillStyle = color(f.getAttribute('color'));
+      ctx.fillStyle = color(this.col(f.getAttribute('color')));
       ctx.textBaseline = 'middle';
       ctx.textAlign = align === 'START' ? 'left' : align === 'END' ? 'right' : 'center';
       const tx = align === 'START' ? x : align === 'END' ? x + w : x + w / 2;
       ctx.fillText(str, tx, y + h / 2);
     }
 
-    writeBitmap(ctx, str, f, align, x, y, w, h) {
+    writeBitmap(ctx, str, f, align, x, y, w, h, tint) {
       const map = this.bitmapFonts[f.getAttribute('family')] || {};
       const glyphs = [...str].map(c => map[c]).filter(Boolean);
       if (!glyphs.length) return;
@@ -194,9 +228,8 @@
       const total = glyphs.reduce((a, g) => a + g.w * k, 0);
       let cx = align === 'START' ? x : align === 'END' ? x + w - total : x + (w - total) / 2;
       for (const g of glyphs) {
-        const img = this.images[g.res];
         const gh = g.h * k;
-        if (img && img.complete && img.naturalWidth) ctx.drawImage(img, cx, y + (h - gh) / 2, g.w * k, gh);
+        this.image(ctx, this.images[g.res], cx, y + (h - gh) / 2, g.w * k, gh, tint);
         cx += g.w * k;
       }
     }
@@ -220,7 +253,7 @@
       const str = fmt.replace(/h{1,2}/, m => m.length === 2 ? p2(hh) : hh)
         .replace(/m{1,2}/, m => m.length === 2 ? p2(this.now.getMinutes()) : this.now.getMinutes())
         .replace(/s{1,2}/, m => m.length === 2 ? p2(this.now.getSeconds()) : this.now.getSeconds());
-      this.write(ctx, str, el.querySelector('Font, BitmapFont'), el.getAttribute('align') || 'CENTER', x, y, w, h);
+      this.write(ctx, str, el.querySelector('Font, BitmapFont'), el.getAttribute('align') || 'CENTER', x, y, w, h, el.getAttribute('tintColor'));
     }
   }
 

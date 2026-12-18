@@ -3,6 +3,15 @@
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="ANALOG"/>
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_laranja" colors="#ffff6a3d"/>
+      <ColorOption id="1" displayName="cor_vermelho" colors="#ffff3b3b"/>
+      <ColorOption id="2" displayName="cor_ciano" colors="#ff32d4f4"/>
+      <ColorOption id="3" displayName="cor_limao" colors="#ffc6f432"/>
+      <ColorOption id="4" displayName="cor_amarelo" colors="#ffffd23f"/>
+    </ColorConfiguration>
+  </UserConfigurations>
   <Scene backgroundColor="#ff000000">
     <!-- Mostrador (modo normal) -->
     <Group name="dial" x="0" y="0" width="450" height="450">
@@ -10,10 +19,16 @@
       <PartImage x="0" y="0" width="450" height="450">
         <Image resource="dial"/>
       </PartImage>
+      <!-- Ponto na órbita, às 12 -->
+      <PartDraw x="220" y="70" width="10" height="10">
+        <Ellipse x="0" y="0" width="10" height="10">
+          <Fill color="[CONFIGURATION.accent.0]"/>
+        </Ellipse>
+      </PartDraw>
       <!-- Data às 3 horas -->
       <PartText x="290" y="210" width="110" height="30">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ffff6a3d">
+          <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.0]">
             <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
           </Font>
         </Text>
@@ -33,7 +48,7 @@
       <MinuteHand resource="minute" x="217" y="23" width="16" height="214" pivotX="0.5" pivotY="0.943925">
         <Variant mode="AMBIENT" target="alpha" value="170"/>
       </MinuteHand>
-      <SecondHand resource="second" x="218" y="21" width="14" height="240" pivotX="0.5" pivotY="0.85">
+      <SecondHand resource="second" x="218" y="21" width="14" height="240" pivotX="0.5" pivotY="0.85" tintColor="[CONFIGURATION.accent.0]">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
         <Sweep frequency="15"/>
       </SecondHand>
@@ -41,7 +56,7 @@
     <!-- Eixo central -->
     <PartDraw x="215" y="215" width="20" height="20">
       <Ellipse x="0" y="0" width="20" height="20">
-        <Fill color="#ffff6a3d"/>
+        <Fill color="[CONFIGURATION.accent.0]"/>
       </Ellipse>
       <Ellipse x="6" y="6" width="8" height="8">
         <Fill color="#ff000000"/>
