@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="watch_face_name">Bloco</string>
+  <string name="espaco_0">Azul</string>
+  <string name="espaco_1">Verde</string>
 </resources>

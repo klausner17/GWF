@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Espaços de widget (complicações) das faces.
+
+Cada face lista seus espaços em SLOTS. O script troca, no watchface.xml, o trecho
+entre <!-- complicacoes:inicio --> e <!-- complicacoes:fim --> pelo XML gerado,
+e acrescenta os nomes dos espaços em strings.xml.
+
+Uso:  python3 tools/complicacoes.py
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TIPOS = "SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY"
+FRACAO = ("((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX])"
+          " - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000))")
+
+# Estilo de cada face: cor do texto, cor do ícone/rótulo, cor do arco e do trilho, tamanho do texto, peso.
+SLOTS = {
+    "pulso": dict(texto="[CONFIGURATION.accent.0]", icone="#ff8a9099", arco="[CONFIGURATION.accent.0]", trilho="#ff23262b",
+                  tam=28, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=116, y=292, w=106, h=84, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Direita", x=228, y=292, w=106, h=84, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+    ]),
+    "pista": dict(texto="#ffffffff", icone="#ff9a9aa6", arco="[CONFIGURATION.accent.0]", trilho="#ff26262c",
+                  tam=22, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=104, y=256, w=100, h=100, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Direita", x=246, y=256, w=100, h=100, forma="circulo", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+    ]),
+    "orbita": dict(texto="#ffe6e6e6", icone="#ff8c8c8c", arco="[CONFIGURATION.accent.0]", trilho="#ff262626",
+                   tam=20, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Nove horas", x=52, y=192, w=96, h=66, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=1, nome="Seis horas", x=177, y=288, w=96, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+    ]),
+    "vidro": dict(texto="#ffffffff", icone="#ccffffff", arco="#ffffffff", trilho="#40ffffff",
+                  tam=20, peso="SEMI_BOLD", ambient=True, linha=True, slots=[
+        dict(id=0, nome="Esquerda", x=98, y=362, w=120, h=48, forma="pilula", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Direita", x=232, y=362, w=120, h=48, forma="pilula", padrao=("WATCH_BATTERY", "SHORT_TEXT")),
+    ]),
+    "bloco": dict(texto="#ff000000", icone="#ff000000", arco="#ff000000", trilho="#ffffffff",
+                  tam=26, peso="BLACK", ambient=True, slots=[
+        dict(id=0, nome="Azul", x=68, y=298, w=162, h=58, forma="faixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Verde", x=258, y=298, w=118, h=58, forma="faixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+    ]),
+}
+
+
+def texto(x, y, w, h, tam, peso, cor, expr, align="CENTER"):
+    return f'''        <PartText x="{x}" y="{y}" width="{w}" height="{h}">
+          <Text align="{align}" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="{tam}" weight="{peso}" color="{cor}">
+              <Template>%s<Parameter expression="{expr}"/></Template>
+            </Font>
+          </Text>
+        </PartText>'''
+
+
+def icone(x, y, s, cor, fonte="[COMPLICATION.MONOCHROMATIC_IMAGE]"):
+    return f'''        <PartImage x="{x}" y="{y}" width="{s}" height="{s}" tintColor="{cor}">
+          <Image resource="{fonte}"/>
+        </PartImage>'''
+
+
+def slot(st, s):
+    w, h = s["w"], s["h"]
+    T, I, A, TR, tam, peso = st["texto"], st["icone"], st["arco"], st["trilho"], st["tam"], st["peso"]
+    forma = s["forma"]
+    if forma == "circulo":
+        bound = f'<BoundingOval x="0" y="0" width="{w}" height="{h}" outlinePadding="2"/>'
+    elif forma in ("pilula", "faixa"):
+        bound = f'<BoundingRoundBox x="0" y="0" width="{w}" height="{h}" cornerRadius="{min(w, h) // 2}" outlinePadding="2"/>'
+    else:
+        bound = f'<BoundingBox x="0" y="0" width="{w}" height="{h}" outlinePadding="2"/>'
+    linha = st.get("linha") or forma == "faixa"
+
+    # SHORT_TEXT: ícone + texto (em linha nas formas baixas, empilhado nas outras)
+    if linha:
+        ic = round(h * 0.42)
+        short = [icone(round(w * 0.1), (h - ic) // 2, ic, I),
+                 texto(round(w * 0.1) + ic + 4, 0, w - round(w * 0.1) - ic - 8, h, tam, peso, T, "[COMPLICATION.TEXT]", "START")]
+    else:
+        ic = round(min(w, h) * 0.26)
+        short = [icone((w - ic) // 2, round(h * 0.12), ic, I),
+                 texto(0, round(h * 0.12) + ic, w, round(h * 0.88) - ic, tam, peso, T, "[COMPLICATION.TEXT]")]
+
+    # RANGED_VALUE: arco (círculo) ou barra (outras formas) + texto
+    if forma == "circulo":
+        d = min(w, h) - 16
+        ranged = [f'''        <PartDraw x="0" y="0" width="{w}" height="{h}">
+          <Arc centerX="{w / 2}" centerY="{h / 2}" width="{d}" height="{d}" startAngle="-135" endAngle="135">
+            <Stroke color="{TR}" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="{w / 2}" centerY="{h / 2}" width="{d}" height="{d}" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + {FRACAO} * 270"/>
+            <Stroke color="{A}" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>''', icone((w - 20) // 2, round(h * 0.2), 20, I),
+                  texto(0, round(h * 0.38), w, round(h * 0.34), tam, peso, T, "[COMPLICATION.TEXT]")]
+    else:
+        bw, by = round(w * 0.8), h - 14
+        bx = (w - bw) // 2
+        ranged = [texto(0, 0, w, h - 16, tam, peso, T, "[COMPLICATION.TEXT]"),
+                  f'''        <PartDraw x="{bx}" y="{by}" width="{bw}" height="8">
+          <RoundRectangle x="0" y="0" width="{bw}" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="{TR}"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="{bw}" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp({FRACAO} * {bw}, 8, {bw})"/>
+            <Fill color="{A}"/>
+          </RoundRectangle>
+        </PartDraw>''']
+    big = round(min(w, h) * 0.5)
+    tipos = {
+        "SHORT_TEXT": short,
+        "RANGED_VALUE": ranged,
+        "MONOCHROMATIC_IMAGE": [icone((w - big) // 2, (h - big) // 2, big, T)],
+        "SMALL_IMAGE": [f'''        <PartImage x="{(w - big) // 2}" y="{(h - big) // 2}" width="{big}" height="{big}">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>'''],
+    }
+    comps = "\n".join(f'      <Complication type="{t}">\n' + "\n".join(p) + "\n      </Complication>" for t, p in tipos.items())
+    prov, tipo = s["padrao"]
+    amb = '\n      <Variant mode="AMBIENT" target="alpha" value="0"/>' if st.get("ambient") else ""
+    return f'''    <ComplicationSlot x="{s["x"]}" y="{s["y"]}" width="{w}" height="{h}" slotId="{s["id"]}" displayName="espaco_{s["id"]}" supportedTypes="{TIPOS}">{amb}
+      {bound}
+      <DefaultProviderPolicy defaultSystemProvider="{prov}" defaultSystemProviderType="{tipo}"/>
+{comps}
+    </ComplicationSlot>'''
+
+
+def main():
+    for face, st in SLOTS.items():
+        p = ROOT / "faces" / face / "src/main/res/raw/watchface.xml"
+        xml = p.read_text()
+        bloco = "\n".join(slot(st, s) for s in st["slots"])
+        novo, n = re.subn(r"( *)<!-- complicacoes:inicio[^>]*-->.*?<!-- complicacoes:fim -->",
+                          lambda m: f"{m.group(1)}<!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->\n{bloco}\n{m.group(1)}<!-- complicacoes:fim -->",
+                          xml, flags=re.S)
+        assert n == 1, f"{face}: marcadores não encontrados"
+        p.write_text(novo)
+        sp = ROOT / "faces" / face / "src/main/res/values/strings.xml"
+        strings = re.sub(r'  <string name="espaco_\d+">[^<]*</string>\n', "", sp.read_text())
+        extra = "".join(f'  <string name="espaco_{s["id"]}">{s["nome"]}</string>\n' for s in st["slots"])
+        sp.write_text(strings.replace("</resources>", extra + "</resources>"))
+        ip = ROOT / "faces" / face / "src/main/res/xml/watch_face_info.xml"
+        info = ip.read_text()
+        if "Editable" not in info:
+            ip.write_text(info.replace('  <Preview value="@drawable/preview" />\n', '  <Preview value="@drawable/preview" />\n  <Editable value="true" />\n'))
+        print("ok", face, len(st["slots"]), "espaços")
+
+
+if __name__ == "__main__":
+    main()

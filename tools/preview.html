@@ -5,6 +5,7 @@
 <script src="../approval/wff-render.js"></script>
 <script>
   window.renderFace = async (id, ambient) => {
+    await WFF.loadIcons('../approval/icons/');
     const face = await WFF.Face.load(`../approval/faces/${id}/`);
     await document.fonts.ready;
     const t = new Date(2026, 11, 18, 10, 8, 32);

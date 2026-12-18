@@ -121,3 +121,10 @@ adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloc
 Órbita, Pulso, Código e Pista têm opções de cor. No relógio, toque e segure no
 mostrador, toque em **Personalizar** e deslize até **Cor**. Também dá para trocar pelo
 app **Galaxy Wearable** no celular.
+
+## Escolher os widgets
+
+Pulso, Pista, Órbita, Vidro e Bloco têm dois espaços de widget (complicações). Toque e
+segure no mostrador, toque em **Personalizar** e deslize até os espaços: toque em cada um
+e escolha o que mostrar (passos, bateria, batimentos, próximo evento, pôr do sol, etc.).
+Os widgets que aparecem dependem dos apps instalados no relógio.

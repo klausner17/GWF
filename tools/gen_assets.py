@@ -355,8 +355,6 @@ def bloco():
     brutal_box(d, 42, 132, 400, 276, (255, 255, 255, 255), r=18)       # hora
     brutal_box(d, 62, 294, 236, 362, (92, 225, 230, 255), r=16)        # passos
     brutal_box(d, 252, 294, 382, 362, (163, 230, 53, 255), r=16)       # bateria
-    # trilho da barra de passos
-    d.rounded_rectangle([78 * S, 340 * S, 220 * S, 350 * S], radius=5 * S, fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=int(2.5 * S))
     # estrela adesivo
     cx, cy, R, r = 84, 100, 28, 12
     pts = []

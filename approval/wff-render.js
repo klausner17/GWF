@@ -33,7 +33,7 @@
     clamp: (v, a, b) => Math.min(b, Math.max(a, v)) };
 
   function evalExpr(expr, src) {
-    let out = expr.replace(/\[([A-Z0-9_]+)\]/g, (_, k) => {
+    let out = expr.replace(/\[([A-Z0-9_.]+)\]/g, (_, k) => {
       const v = src[k];
       return typeof v === 'number' ? String(v) : JSON.stringify(v ?? '');
     });
@@ -44,12 +44,35 @@
     try { return JSON.parse(out); } catch (e) { return out; }
   }
 
+  // Dados de exemplo para simular widgets (complicações) na prévia.
+  const PROVIDERS = {
+    STEP_COUNT: { label: 'Passos', type: 'SHORT_TEXT', TEXT: '6842', MONOCHROMATIC_IMAGE: 'steps' },
+    WATCH_BATTERY: { label: 'Bateria', type: 'RANGED_VALUE', TEXT: '76%', MONOCHROMATIC_IMAGE: 'battery', RANGED_VALUE_VALUE: 76, RANGED_VALUE_MIN: 0, RANGED_VALUE_MAX: 100 },
+    HEART: { label: 'Batimentos (Samsung Health)', type: 'SHORT_TEXT', TEXT: '72', MONOCHROMATIC_IMAGE: 'heart' },
+    DAY_OF_WEEK: { label: 'Dia da semana', type: 'SHORT_TEXT', TEXT: 'Sex', MONOCHROMATIC_IMAGE: 'calendar' },
+    NEXT_EVENT: { label: 'Próximo evento', type: 'SHORT_TEXT', TEXT: '15:30', MONOCHROMATIC_IMAGE: 'calendar' },
+    SUNRISE_SUNSET: { label: 'Pôr do sol', type: 'SHORT_TEXT', TEXT: '18:42', MONOCHROMATIC_IMAGE: 'sun' },
+    UNREAD_NOTIFICATION_COUNT: { label: 'Notificações', type: 'SHORT_TEXT', TEXT: '3', MONOCHROMATIC_IMAGE: 'bell' },
+    EMPTY: { label: 'Vazio', type: 'EMPTY' }
+  };
+  const ICONS = {};
+  function loadIcons(base) {
+    return Promise.all(['steps', 'battery', 'heart', 'calendar', 'sun', 'bell'].map(n => new Promise(res => {
+      const img = new Image(); img.onload = img.onerror = () => res(); img.src = base + n + '.png'; ICONS[n] = img;
+    })));
+  }
+
   class Face {
     constructor(xmlText, images) {
       this.doc = new DOMParser().parseFromString(xmlText, 'application/xml');
       this.images = images; // { resourceName: HTMLImageElement }
       this.bitmapFonts = {};
       this.tintCache = new Map();
+      this.slotChoice = {}; // slotId -> provider (para simular a escolha do usuário)
+      this.slots = [...this.doc.querySelectorAll('ComplicationSlot')].map(sl => ({
+        id: sl.getAttribute('slotId'), name: sl.getAttribute('displayName'),
+        def: sl.querySelector('DefaultProviderPolicy')?.getAttribute('defaultSystemProvider') || 'EMPTY'
+      }));
       // Opções de cor (UserConfigurations > ColorConfiguration)
       this.colorConfigs = [...this.doc.querySelectorAll('UserConfigurations > ColorConfiguration')].map(c => ({
         id: c.getAttribute('id'),
@@ -66,7 +89,7 @@
     static async load(baseUrl) {
       const xml = await (await fetch(baseUrl + 'watchface.xml')).text();
       const doc = new DOMParser().parseFromString(xml, 'application/xml');
-      const names = new Set([...doc.querySelectorAll('[resource]')].map(e => e.getAttribute('resource')));
+      const names = new Set([...doc.querySelectorAll('[resource]')].map(e => e.getAttribute('resource')).filter(n => !n.startsWith('[')));
       const images = {};
       await Promise.all([...names].map(n => new Promise(res => {
         const img = new Image();
@@ -165,8 +188,26 @@
         }
         case 'AnalogClock':
           ctx.translate(x, y); this.children(ctx, el); break;
+        case 'ComplicationSlot': {
+          const id = el.getAttribute('slotId');
+          const pol = el.querySelector('DefaultProviderPolicy');
+          const chosen = this.slotChoice[id];
+          const prov = PROVIDERS[chosen || pol?.getAttribute('defaultSystemProvider')] || PROVIDERS.EMPTY;
+          // Sem escolha do usuário, vale o tipo que a face pede por padrão.
+          const type = !chosen && pol ? pol.getAttribute('defaultSystemProviderType') : prov.type;
+          const comp = [...el.children].find(c => c.tagName === 'Complication' && c.getAttribute('type') === type);
+          if (!comp) break;
+          const saved = {};
+          for (const [k, v] of Object.entries(prov)) { saved['COMPLICATION.' + k] = this.src['COMPLICATION.' + k]; this.src['COMPLICATION.' + k] = v; }
+          ctx.translate(x, y);
+          this.children(ctx, comp);
+          Object.assign(this.src, saved);
+          break;
+        }
         case 'PartImage': {
-          this.image(ctx, this.images[el.querySelector('Image').getAttribute('resource')], x, y, w, h, el.getAttribute('tintColor'));
+          const res = el.querySelector('Image').getAttribute('resource');
+          const img = res.startsWith('[') ? ICONS[evalExpr(res, this.src)] : this.images[res];
+          this.image(ctx, img, x, y, w, h, el.getAttribute('tintColor'));
           break;
         }
         case 'HourHand': case 'MinuteHand': case 'SecondHand': {
@@ -278,5 +319,5 @@
     }
   }
 
-  global.WFF = { Face };
+  global.WFF = { Face, PROVIDERS, loadIcons };
 })(window);
