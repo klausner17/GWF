@@ -173,6 +173,18 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
     const cv = el.querySelector('canvas');
     const ctx = cv.getContext('2d');
     let ambient = false;
+    // Inclinação simulada: segue o mouse/dedo sobre o relógio; parado, balança sozinho.
+    let tilt = null, pointer = null;
+    if (f.tilt) {
+      const move = e => {
+        const r = cv.getBoundingClientRect();
+        pointer = { x: ((e.clientX - r.left) / r.width - 0.5) * 90, y: ((e.clientY - r.top) / r.height - 0.5) * 90, t: performance.now() };
+      };
+      cv.addEventListener('pointermove', move);
+      cv.addEventListener('pointerdown', move);
+      cv.style.touchAction = 'none';
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cfg = face.colorConfigs[0];
     const pickColor = optId => {
       if (!cfg) return;
@@ -195,7 +207,14 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:5px;ove
       el._pickColor = pickColor;
     }
     const loop = () => {
-      face.draw(ctx, cv.width, new Date(), { ambient });
+      if (f.tilt) {
+        const now = performance.now();
+        const target = pointer && now - pointer.t < 2500 ? pointer
+          : still ? { x: 0, y: 0 } : { x: Math.sin(now / 1400) * 40, y: Math.sin(now / 2300) * 22 };
+        tilt = tilt || { x: 0, y: 0 };
+        tilt.x += (target.x - tilt.x) * 0.08; tilt.y += (target.y - tilt.y) * 0.08;
+      }
+      face.draw(ctx, cv.width, new Date(), { ambient, tilt });
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
