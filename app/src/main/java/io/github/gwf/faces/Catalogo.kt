@@ -1,0 +1,67 @@
+package io.github.gwf.faces
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import java.io.File
+import org.json.JSONObject
+
+/** Uma face que vem dentro do app. */
+data class Face(
+    val id: String,
+    val nome: String,
+    val descricao: String,
+    val pacote: String,
+    val versao: Long,
+    val previa: ImageBitmap?
+)
+
+/**
+ * Lê as faces que o build colocou em assets/faces/ (veja MontarCatalogo no buildSrc).
+ * Uma face nova em faces/ do repositório aparece aqui sozinha no próximo build.
+ */
+class Catalogo(private val context: Context) {
+    private val assets = context.assets
+
+    fun carregar(): List<Face> =
+        assets.open("faces/catalogo.txt").bufferedReader().readLines()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .mapNotNull { id -> carregarFace(id) }
+
+    private fun carregarFace(id: String): Face? {
+        val apk = copiarApk(id)
+        val info = context.packageManager.getPackageArchiveInfo(apk.absolutePath, 0) ?: return null
+        val json = runCatching {
+            JSONObject(assets.open("faces/$id.json").bufferedReader().readText())
+        }.getOrNull()
+        val previa = runCatching {
+            assets.open("faces/$id.png").use { entrada ->
+                val opcoes = BitmapFactory.Options().apply { inSampleSize = 2 }
+                BitmapFactory.decodeStream(entrada, null, opcoes)?.asImageBitmap()
+            }
+        }.getOrNull()
+        return Face(
+            id = id,
+            nome = json?.optString("name")?.takeIf { it.isNotBlank() } ?: id,
+            descricao = json?.optString("description").orEmpty(),
+            pacote = info.packageName,
+            versao = info.longVersionCode,
+            previa = previa
+        )
+    }
+
+    /** O APK da face, copiado para o cache (o sistema lê de um arquivo). */
+    fun copiarApk(id: String): File {
+        val destino = File(context.cacheDir, "faces/$id.apk")
+        destino.parentFile?.mkdirs()
+        assets.open("faces/$id.apk").use { entrada ->
+            destino.outputStream().use { saida -> entrada.copyTo(saida) }
+        }
+        return destino
+    }
+
+    fun token(id: String): String =
+        assets.open("faces/${id}_token.txt").bufferedReader().readText().trim()
+}

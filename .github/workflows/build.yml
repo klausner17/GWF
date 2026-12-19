@@ -26,24 +26,53 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.2.1
+          gradle-version: 9.4.1
 
-      - name: Compilar APKs
-        run: gradle assembleDebug --no-daemon
+      - name: Compilar APKs (faces avulsas + app GWF Faces com todas as faces)
+        run: gradle assembleAvulsaDebug :app:assembleDebug --no-daemon
+
+      # Pacote para a Play Store (.aab), assinado com a chave de upload.
+      # Só roda se os segredos GWF_UPLOAD_* existirem (veja docs/publicar-na-play-store.md).
+      - name: Gerar pacote da Play Store
+        id: aab
+        env:
+          KEYSTORE_BASE64: ${{ secrets.GWF_UPLOAD_KEYSTORE_BASE64 }}
+          GWF_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.GWF_UPLOAD_KEYSTORE_PASSWORD }}
+          GWF_UPLOAD_KEY_ALIAS: ${{ secrets.GWF_UPLOAD_KEY_ALIAS }}
+          GWF_UPLOAD_KEY_PASSWORD: ${{ secrets.GWF_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Sem chave de upload nos segredos: pulando o .aab."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          GWF_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks" gradle :app:bundleRelease --no-daemon
+          mkdir -p aab
+          cp app/build/outputs/bundle/release/app-release.aab aab/gwf-faces.aab
+          echo "gerado=true" >> "$GITHUB_OUTPUT"
 
       - name: Juntar APKs
         run: |
           mkdir -p apks
           for d in faces/*/; do
             f=$(basename "$d")
-            cp "$d/build/outputs/apk/debug/$f-debug.apk" "apks/$f-debug.apk"
+            cp "$d/build/outputs/apk/avulsa/debug/$f-avulsa-debug.apk" "apks/$f-debug.apk"
           done
+          cp app/build/outputs/apk/debug/app-debug.apk apks/gwf-faces-debug.apk
+          echo "Faces dentro do app GWF Faces:"
+          unzip -l apks/gwf-faces-debug.apk 'assets/*'
           ls -l apks
 
       - uses: actions/upload-artifact@v4
         with:
           name: faces-apk
           path: apks/*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: steps.aab.outputs.gerado == 'true'
+        with:
+          name: gwf-faces-aab
+          path: aab/gwf-faces.aab
 
       # Na main, publica os APKs numa Release fixa, com links que não mudam:
       # https://github.com/<dono>/<repo>/releases/latest/download/<face>-debug.apk
