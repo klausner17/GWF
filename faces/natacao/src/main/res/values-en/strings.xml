@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Swimming</string>
+  <string name="cor_touca">Cap color</string>
+  <string name="cor_branco">White</string>
+  <string name="cor_amarelo">Yellow</string>
+  <string name="cor_laranja">Orange</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="cor_verde">Green</string>
+  <string name="espaco_0">App shortcut</string>
+</resources>

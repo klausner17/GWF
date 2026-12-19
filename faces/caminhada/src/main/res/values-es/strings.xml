@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Caminata</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_areia">Arena</string>
+  <string name="cor_folha">Hoja</string>
+  <string name="cor_ceu">Cielo</string>
+  <string name="cor_pessego">Durazno</string>
+  <string name="cor_branco">Blanco</string>
+  <string name="espaco_0">Acceso directo</string>
+</resources>

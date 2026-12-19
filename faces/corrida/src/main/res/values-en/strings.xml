@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Running</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_laranja">Orange</string>
+  <string name="cor_limao">Lime</string>
+  <string name="cor_ciano">Cyan</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="cor_branco">White</string>
+  <string name="espaco_0">App shortcut</string>
+</resources>

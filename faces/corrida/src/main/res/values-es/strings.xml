@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Carrera</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_laranja">Naranja</string>
+  <string name="cor_limao">Lima</string>
+  <string name="cor_ciano">Cian</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="cor_branco">Blanco</string>
+  <string name="espaco_0">Acceso directo</string>
+</resources>

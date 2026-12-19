@@ -5,6 +5,9 @@
     "style": "Digital, criatura viva",
     "description": "Um olho de criatura de pupila em fenda que acompanha o movimento do seu pulso e pisca a cada 9 segundos. Veias em volta pulsam no ritmo dos seus batimentos, gosma escorre da borda e pinga pela tela, e a hora parece derretida. A cor da íris, das veias e da gosma pode ser trocada. Na prévia, passe o mouse ou o dedo pelo relógio.",
     "tilt": true,
+    "categories": [
+      "Divertidas"
+    ],
     "colorNames": {
       "cor_destaque": "Cor",
       "cor_acido": "Ácido",
@@ -19,6 +22,9 @@
     "name": "Bloco",
     "style": "Digital, neobrutalismo",
     "description": "Fundo amarelo com pontinhos, cartões chapados com borda preta grossa e sombra dura: hora enorme em preto no cartão branco, data no adesivo rosa, passos com barra até a meta e bateria no verde. Uma estrela de adesivo no canto. Os dois espaços de dados são widgets: no relógio você escolhe o que cada um mostra.",
+    "categories": [
+      "Coloridas"
+    ],
     "slotNames": {
       "espaco_0": "Azul",
       "espaco_1": "Verde"
@@ -29,13 +35,21 @@
     "name": "Bolhas",
     "style": "Digital, bolhas vivas",
     "description": "Hora, passos, batimentos, data e bateria são bolhas de tamanhos diferentes, conforme a importância, apertadas umas contra as outras como espuma. Ao inclinar o braço, elas deslizam e se espremem: as pequenas andam mais e as grandes resistem. As bordas respiram devagar. Na prévia, passe o mouse ou o dedo sobre o relógio para inclinar.",
-    "tilt": true
+    "tilt": true,
+    "categories": [
+      "Divertidas",
+      "Coloridas"
+    ]
   },
   {
     "id": "breu",
     "name": "Breu",
     "style": "Digital, full dark",
     "description": "Tudo preto: fundo preto puro, marcas das horas quase invisíveis, um fio fino que corre os segundos pela borda e a hora em traço fino. Quase nenhum pixel aceso, ótimo para a tela AMOLED e para a bateria. Tem 2 widgets que você escolhe e 5 cores apagadas, incluindo um vermelho noturno que não ofusca no escuro.",
+    "categories": [
+      "Minimalistas",
+      "Escuras"
+    ],
     "colorNames": {
       "cor_destaque": "Cor",
       "cor_cinza": "Cinza",
@@ -50,10 +64,56 @@
     }
   },
   {
+    "id": "caminhada",
+    "name": "Caminhada",
+    "style": "Digital, trilha no mapa",
+    "description": "Um mapa topográfico com curvas de nível e uma trilha de 10 pegadas: a cada 10% da sua meta de passos uma pegada acende, até chegar na bandeira. Passos em destaque, hora grande, batimentos, bateria e um espaço para o atalho do seu app favorito. Tem 5 cores para as pegadas.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_areia": "Areia",
+      "cor_folha": "Folha",
+      "cor_ceu": "Céu",
+      "cor_pessego": "Pêssego",
+      "cor_branco": "Branco"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
+  },
+  {
+    "id": "ciclismo",
+    "name": "Ciclismo",
+    "style": "Digital, coroa e zonas de batimento",
+    "description": "A borda é uma coroa de bicicleta que gira uma volta por minuto, como se você estivesse pedalando. No alto, um marcador corre pelas 5 zonas de batimento (azul até vermelho) conforme o coração acelera. Hora grande em itálico, 2 widgets que você escolhe (como bateria e pôr do sol) e, no meio, o atalho do seu app favorito. Tem 5 cores para a hora e a coroa, incluindo dourado.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_branco": "Branco",
+      "cor_dourado": "Dourado",
+      "cor_vermelho": "Vermelho",
+      "cor_azul": "Azul",
+      "cor_verde": "Verde"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Direita",
+      "espaco_2": "Atalho de app"
+    }
+  },
+  {
     "id": "codigo",
     "name": "Código",
     "style": "Digital, chuva de código",
     "description": "Inspirada em Matrix: símbolos verdes espelhados caindo pela tela, com rastros que descem sem parar, hora em fonte de terminal com brilho verde, data em cima e passos no estilo de linha de comando. A cor da chuva dá para trocar: verde, ciano, vermelho, âmbar ou roxo.",
+    "categories": [
+      "Escuras",
+      "Divertidas"
+    ],
     "colorNames": {
       "cor_destaque": "Cor",
       "cor_verde": "Verde",
@@ -64,22 +124,134 @@
     }
   },
   {
+    "id": "corrida",
+    "name": "Corrida",
+    "style": "Digital, pista de atletismo",
+    "description": "Uma pista de atletismo em volta da tela: um corredor de luz dá uma volta por minuto pelas raias, como os segundos. Por dentro, o anel enche conforme você chega na meta de passos. Hora grande em itálico, batimentos, passos e bateria, e um espaço para o atalho do seu app favorito. Tem 5 cores para o corredor e o anel.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_laranja": "Laranja",
+      "cor_limao": "Limão",
+      "cor_ciano": "Ciano",
+      "cor_rosa": "Rosa",
+      "cor_branco": "Branco"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
+  },
+  {
     "id": "costa",
     "name": "Costa Neon",
     "style": "Digital, praia neon",
-    "description": "Inspirada no clima de GTA 6: pôr do sol na praia em rosa e laranja, sol com faixas, coqueiros em silhueta, mar com reflexo e hora em itálico neon rosa com sombra ciano."
+    "description": "Inspirada no clima de GTA 6: pôr do sol na praia em rosa e laranja, sol com faixas, coqueiros em silhueta, mar com reflexo e hora em itálico neon rosa com sombra ciano.",
+    "categories": [
+      "Coloridas"
+    ]
+  },
+  {
+    "id": "futebol",
+    "name": "Futebol",
+    "style": "Digital, placar no gramado",
+    "description": "O campo visto de cima, com o gramado listrado e as linhas brancas. A hora aparece num placar, horas de um lado e minutos do outro, com as cores do seu time em cima (5 combinações). A bola dá uma volta no círculo central a cada minuto. Batimentos, passos e, na grande área, o atalho do seu app favorito.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_time": "Cores do time",
+      "cor_verde_amarelo": "Verde e amarelo",
+      "cor_vermelho_preto": "Vermelho e preto",
+      "cor_azul_branco": "Azul e branco",
+      "cor_tricolor": "Tricolor",
+      "cor_laranja_roxo": "Laranja e roxo"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
   },
   {
     "id": "mare",
     "name": "Maré",
     "style": "Analógico clássico",
-    "description": "Mostrador azul-oceano com anéis de onda, ponteiros em forma de folha cor de areia, segundos em coral, janela de data às 6 e um arco curto que mostra a bateria."
+    "description": "Mostrador azul-oceano com anéis de onda, ponteiros em forma de folha cor de areia, segundos em coral, janela de data às 6 e um arco curto que mostra a bateria.",
+    "categories": [
+      "Clássicas"
+    ]
+  },
+  {
+    "id": "mtb",
+    "name": "MTB",
+    "style": "Digital, serra ao pôr do sol",
+    "description": "Mountain bike: serras em camadas ao pôr do sol, com pinheiros, pedras e uma trilha de terra que desce o morro. Quando você inclina o braço as camadas se mexem em velocidades diferentes, dando profundidade. Hora grande no céu (5 cores), batimentos, passos, bateria e, no alto, o atalho do seu app favorito. Na prévia, passe o mouse ou o dedo pelo relógio.",
+    "tilt": true,
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_hora": "Cor da hora",
+      "cor_branco": "Branco",
+      "cor_ambar": "Âmbar",
+      "cor_rosa": "Rosa",
+      "cor_lavanda": "Lavanda",
+      "cor_menta": "Menta"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
+  },
+  {
+    "id": "musculacao",
+    "name": "Musculação",
+    "style": "Digital, barra e anilhas",
+    "description": "Uma barra olímpica carregada de anilhas sobre o piso de borracha da academia. A barra sobe e desce numa repetição a cada 4 segundos, e o anel da borda conta 1 minuto de descanso. Hora grande, batimentos, passos e, no alto, o atalho do seu app favorito (ótimo para o app de treino). 5 cores de anilhas: olímpicas, pretas, neon, bronze e gelo.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_anilhas": "Cor das anilhas",
+      "cor_olimpicas": "Olímpicas",
+      "cor_pretas": "Pretas",
+      "cor_neon": "Neon",
+      "cor_bronze": "Bronze",
+      "cor_gelo": "Gelo"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
+  },
+  {
+    "id": "natacao",
+    "name": "Natação",
+    "style": "Digital, piscina vista de cima",
+    "description": "Uma piscina vista de cima com cordas de raia coloridas, faixas pretas no fundo e reflexos de luz na água que mudam quando você inclina o braço. Um nadador atravessa a raia em 30 segundos e volta nos outros 30. Hora no meio da raia central, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de cima. Tem 5 cores de touca.",
+    "tilt": true,
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_touca": "Cor da touca",
+      "cor_branco": "Branca",
+      "cor_amarelo": "Amarela",
+      "cor_laranja": "Laranja",
+      "cor_rosa": "Rosa",
+      "cor_verde": "Verde"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
   },
   {
     "id": "orbita",
     "name": "Órbita",
     "style": "Analógico minimalista",
     "description": "Fundo preto puro, marcadores brancos finos e um ponteiro de segundos laranja que gira suave. Data discreta às 3 horas. No Always On fica só o essencial. A cor de destaque dá para trocar: laranja, vermelho, ciano, verde-limão ou amarelo. Os dois espaços de dados são widgets: no relógio você escolhe o que cada um mostra.",
+    "categories": [
+      "Minimalistas",
+      "Escuras"
+    ],
     "colorNames": {
       "cor_destaque": "Cor",
       "cor_laranja": "Laranja",
@@ -98,6 +270,9 @@
     "name": "Pista",
     "style": "Digital, painel esportivo",
     "description": "Fundo de fibra de carbono com escala de cronógrafo na borda e um arco laranja que corre com os segundos. Hora grande em itálico com listra de corrida, e dois mostradores: passos até a meta em verde-limão e bateria em ciano. A cor de destaque dá para trocar: laranja, vermelho, amarelo, ciano ou verde-limão. Os dois espaços de dados são widgets: no relógio você escolhe o que cada um mostra.",
+    "categories": [
+      "Esportivas"
+    ],
     "colorNames": {
       "cor_destaque": "Cor",
       "cor_laranja": "Laranja",
@@ -116,6 +291,9 @@
     "name": "Pulso",
     "style": "Digital esportivo",
     "description": "Hora grande e forte no centro, anel verde-limão que enche conforme você chega na meta de passos, data em cima, passos e bateria embaixo. A cor do anel dá para trocar: verde-limão, laranja, ciano, rosa ou roxo. Os dois espaços de dados são widgets: no relógio você escolhe o que cada um mostra.",
+    "categories": [
+      "Esportivas"
+    ],
     "colorNames": {
       "cor_destaque": "Cor",
       "cor_limao": "Verde-limão",
@@ -134,13 +312,40 @@
     "name": "Tazo",
     "style": "Digital, imagem lenticular",
     "description": "Como um tazo de duas imagens: parado, mostra um robô num fundo amarelo de raios de sol. Ao inclinar o braço para qualquer lado, o desenho passa por listras e vira o robô acenando num fundo rosa com estrelas, com um brilho holográfico que corre pela tela. Na prévia, passe o mouse ou o dedo pelos lados do relógio.",
-    "tilt": true
+    "tilt": true,
+    "categories": [
+      "Divertidas",
+      "Coloridas"
+    ]
+  },
+  {
+    "id": "tenis",
+    "name": "Tênis",
+    "style": "Digital, quadra vista de cima",
+    "description": "Uma quadra de tênis vista de cima, com a rede no meio e a bola cruzando de um lado para o outro a cada 2 segundos. A hora fica num placar escuro, com o set do dia (um a cada 6 horas), batimentos, passos e o atalho do seu app favorito. Dá para trocar o piso: saibro, grama, dura azul, dura verde ou roxa.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_superficie": "Piso da quadra",
+      "cor_saibro": "Saibro",
+      "cor_grama": "Grama",
+      "cor_dura_azul": "Dura azul",
+      "cor_dura_verde": "Dura verde",
+      "cor_roxa": "Roxa"
+    },
+    "slotNames": {
+      "espaco_0": "Atalho de app"
+    }
   },
   {
     "id": "vidro",
     "name": "Vidro",
     "style": "Digital, liquid glass",
     "description": "Fundo de cores vivas desfocadas com uma lente de vidro translúcido no centro, que amplia e embaça o que está atrás, com reflexo branco na borda. Hora em branco dentro da lente e duas pílulas de vidro para passos e bateria. Os dois espaços de dados são widgets: no relógio você escolhe o que cada um mostra.",
+    "categories": [
+      "Coloridas"
+    ],
     "slotNames": {
       "espaco_0": "Esquerda",
       "espaco_1": "Direita"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Tênis</string>
+  <string name="cor_superficie">Piso da quadra</string>
+  <string name="cor_saibro">Saibro</string>
+  <string name="cor_grama">Grama</string>
+  <string name="cor_dura_azul">Dura azul</string>
+  <string name="cor_dura_verde">Dura verde</string>
+  <string name="cor_roxa">Roxa</string>
+  <string name="espaco_0">Atalho de app</string>
+</resources>

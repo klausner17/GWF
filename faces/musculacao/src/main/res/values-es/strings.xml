@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Musculación</string>
+  <string name="cor_anilhas">Color de los discos</string>
+  <string name="cor_olimpicas">Olímpicos</string>
+  <string name="cor_pretas">Negros</string>
+  <string name="cor_neon">Neón</string>
+  <string name="cor_bronze">Bronce</string>
+  <string name="cor_gelo">Hielo</string>
+  <string name="espaco_0">Acceso directo</string>
+</resources>

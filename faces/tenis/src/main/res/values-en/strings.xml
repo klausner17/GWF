@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Tennis</string>
+  <string name="cor_superficie">Court surface</string>
+  <string name="cor_saibro">Clay</string>
+  <string name="cor_grama">Grass</string>
+  <string name="cor_dura_azul">Blue hard court</string>
+  <string name="cor_dura_verde">Green hard court</string>
+  <string name="cor_roxa">Purple</string>
+  <string name="espaco_0">App shortcut</string>
+</resources>

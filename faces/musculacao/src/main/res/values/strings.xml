@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Musculação</string>
+  <string name="cor_anilhas">Cor das anilhas</string>
+  <string name="cor_olimpicas">Olímpicas</string>
+  <string name="cor_pretas">Pretas</string>
+  <string name="cor_neon">Neon</string>
+  <string name="cor_bronze">Bronze</string>
+  <string name="cor_gelo">Gelo</string>
+  <string name="espaco_0">Atalho de app</string>
+</resources>

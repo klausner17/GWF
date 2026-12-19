@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Strength</string>
+  <string name="cor_anilhas">Plate colors</string>
+  <string name="cor_olimpicas">Olympic</string>
+  <string name="cor_pretas">Black</string>
+  <string name="cor_neon">Neon</string>
+  <string name="cor_bronze">Bronze</string>
+  <string name="cor_gelo">Ice</string>
+  <string name="espaco_0">App shortcut</string>
+</resources>

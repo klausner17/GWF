@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Tenis</string>
+  <string name="cor_superficie">Superficie</string>
+  <string name="cor_saibro">Arcilla</string>
+  <string name="cor_grama">Césped</string>
+  <string name="cor_dura_azul">Dura azul</string>
+  <string name="cor_dura_verde">Dura verde</string>
+  <string name="cor_roxa">Morada</string>
+  <string name="espaco_0">Acceso directo</string>
+</resources>
