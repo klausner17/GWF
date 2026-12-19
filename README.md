@@ -47,8 +47,9 @@ docs/criar-uma-face.md        passo a passo para criar uma face
 
 1. **Aprovar:** a página `approval/` desenha cada face ao vivo a partir do mesmo
    `watchface.xml`, com modo normal e Always On, e guarda sua decisão.
-2. **Gerar APK:** a cada push, o GitHub Actions valida os XML contra o esquema oficial e
-   gera um APK por face. Na `main`, os APKs vão para a
+2. **Gerar APK:** a cada push que mexe no build (`faces/`, `app/`, Gradle, `keystore/`,
+   `tools/validate.py` ou o workflow), o GitHub Actions valida os XML contra o esquema oficial e
+   gera um APK por face. Mudanças só em docs, prévias ou na página de aprovação pulam o build. Na `main`, os APKs vão para a
    [Release fixa](https://github.com/klausner17/GWF/releases/latest), com links que não mudam:
    `https://github.com/klausner17/GWF/releases/latest/download/<face>-debug.apk`.
 3. **Escolher widgets:** Pulso, Pista, Órbita, Vidro e Bloco têm dois espaços onde você escolhe o widget, em *Personalizar*.
