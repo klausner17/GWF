@@ -71,7 +71,7 @@ SLOTS = {
     # Escalada (tools/escalada.py): widget às 9 e atalho de app às 6.
     "escalada": dict(texto="#fff4eee2", icone="#ff9aa0a8", arco="[CONFIGURATION.accent.0]", trilho="#ff30343b",
                      tam=20, peso="BOLD", ambient=True, slots=[
-        dict(id=0, nome="Nove horas", x=74, y=190, w=96, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=0, nome="Esquerda", x=74, y=190, w=96, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
         dict(id=1, nome="Atalho de app", x=199, y=296, w=52, h=52, forma="app")]),
 }
 
@@ -79,7 +79,7 @@ SLOTS = {
 # Nomes dos espaços em inglês e espanhol (só para faces que têm values-en/ e values-es/).
 NOMES = {"Esquerda": ("Left", "Izquierda"), "Direita": ("Right", "Derecha"),
          "Atalho de app": ("App shortcut", "Acceso directo"), "Música": ("Music", "Música"),
-         "Anel": ("Ring", "Anillo"), "Nove horas": ("Nine o'clock", "Las nueve")}
+         "Anel": ("Ring", "Anillo")}
 
 
 def texto(x, y, w, h, tam, peso, cor, expr, align="CENTER"):
