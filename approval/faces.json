@@ -223,27 +223,6 @@
     }
   },
   {
-    "id": "natacao",
-    "name": "Natação",
-    "style": "Digital, piscina vista de cima",
-    "description": "Uma piscina vista de cima com cordas de raia coloridas, faixas pretas no fundo e reflexos de luz na água que mudam quando você inclina o braço. Um nadador atravessa a raia em 30 segundos e volta nos outros 30. Hora num placar escuro no meio da raia central, na cor da touca, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de cima. Tem 5 cores de touca.",
-    "tilt": true,
-    "categories": [
-      "Esportivas"
-    ],
-    "colorNames": {
-      "cor_touca": "Cor da touca",
-      "cor_amarelo": "Amarela",
-      "cor_branco": "Branca",
-      "cor_laranja": "Laranja",
-      "cor_rosa": "Rosa",
-      "cor_verde": "Verde"
-    },
-    "slotNames": {
-      "espaco_0": "Atalho de app"
-    }
-  },
-  {
     "id": "orbita",
     "name": "Órbita",
     "style": "Analógico minimalista",
@@ -317,26 +296,6 @@
       "Divertidas",
       "Coloridas"
     ]
-  },
-  {
-    "id": "tenis",
-    "name": "Tênis",
-    "style": "Digital, quadra vista de cima",
-    "description": "Uma quadra de tênis vista de cima, com a rede no meio e a bola indo e voltando pelo corredor lateral a cada 2 segundos. A hora fica num placar escuro, com o set do dia (um a cada 6 horas), batimentos, passos e o atalho do seu app favorito. Dá para trocar o piso: saibro, grama, dura azul, dura verde ou roxa.",
-    "categories": [
-      "Esportivas"
-    ],
-    "colorNames": {
-      "cor_superficie": "Piso da quadra",
-      "cor_saibro": "Saibro",
-      "cor_grama": "Grama",
-      "cor_dura_azul": "Dura azul",
-      "cor_dura_verde": "Dura verde",
-      "cor_roxa": "Roxa"
-    },
-    "slotNames": {
-      "espaco_0": "Atalho de app"
-    }
   },
   {
     "id": "vidro",

@@ -61,10 +61,6 @@ SLOTS = {
         dict(id=0, nome="Atalho de app", x=201, y=20, w=48, h=48, forma="app")]),
     "futebol": dict(texto="#ffffffff", icone="#ffffffff", tam=20, peso="BOLD", vazio="#99ffffff", slots=[
         dict(id=0, nome="Atalho de app", x=203, y=392, w=44, h=44, forma="app")]),
-    "natacao": dict(texto="#ffffffff", icone="#ffffffff", tam=20, peso="BOLD", vazio="#aaffffff", slots=[
-        dict(id=0, nome="Atalho de app", x=201, y=26, w=48, h=48, forma="app")]),
-    "tenis": dict(texto="#ffffffff", icone="#ffffffff", tam=20, peso="BOLD", vazio="#aaffffff", slots=[
-        dict(id=0, nome="Atalho de app", x=199, y=340, w=52, h=52, forma="app")]),
     "musculacao": dict(texto="#ffffffff", icone="#ffc8c8c8", tam=20, peso="BOLD", slots=[
         dict(id=0, nome="Atalho de app", x=201, y=22, w=48, h=48, forma="app")]),
 }

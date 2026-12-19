@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Gera as faces de esportes: Corrida, Caminhada, Ciclismo, MTB, Futebol, Natação e Tênis.
+"""Gera as faces de esportes: Corrida, Caminhada, Ciclismo, MTB, Futebol e Musculação.
 
 Para cada face o script desenha as imagens (Pillow + numpy), escreve o watchface.xml e
 monta o módulo inteiro (build.gradle.kts, manifesto, strings, face.json). As partes que
 mudam de cor são brancas/cinza e recebem a cor escolhida pelo tintColor.
 
 Uso:  python3 tools/esportes.py            (todas)
-      python3 tools/esportes.py natacao    (só uma)
+      python3 tools/esportes.py futebol    (só uma)
 """
 import math
 import sys
@@ -733,200 +733,9 @@ def futebol():
             xml, strings)
 
 
-# ================================================================ NATAÇÃO
-
-ROPES = [92, 180, 270, 358]
-
-
-@face("natacao")
-def natacao():
-    f = Face("natacao")
-    xx, yy = grid()
-    depth = mix((20, 120, 190), (40, 175, 215), np.clip(1 - np.abs(yy - C) / 260, 0, 1))
-    bg = rgb(depth)
-    d = ImageDraw.Draw(bg)
-    # faixas pretas no fundo da piscina (no meio de cada raia), com o T no fim
-    for cy in [46, 136, 225, 314, 404]:
-        d.rectangle([k(56), k(cy - 5), k(394), k(cy + 5)], fill=(20, 60, 110, 200))
-        for x in (56, 394):
-            d.rectangle([k(x - 3), k(cy - 16), k(x + 3), k(cy + 16)], fill=(20, 60, 110, 200))
-    bg = bg.filter(ImageFilter.GaussianBlur(k(1.2)))
-
-    def caustics(seed, strength):
-        n1 = noise(seed, 7, octaves=2)
-        n2 = noise(seed + 1, 9, octaves=2)
-        c = np.clip(1 - np.abs(np.sin(n1 * 26)) * 3, 0, 1) * np.clip(1 - np.abs(np.sin(n2 * 22)) * 3, 0, 1) ** 0.5
-        a = (np.clip(c, 0, 1) * strength).astype(np.uint8)
-        im = Image.new("RGBA", (k(W + 40), k(W + 40)), (235, 255, 255, 0))
-        im.putalpha(Image.fromarray(a).resize(im.size, Image.BILINEAR))
-        return im
-    cs = caustics(61, 90)
-    bg.alpha_composite(cs.crop((k(20), k(20), k(W + 20), k(W + 20))))
-    f.save(bg, "piscina")
-    f.save(caustics(71, 120), "brilho_agua")
-
-    # cordas de raia: boias alternando cores (vermelho perto das bordas)
-    rope = canvas()
-    dr = ImageDraw.Draw(rope)
-    for y in ROPES:
-        dr.line([(0, k(y + 3)), (k(W), k(y + 3))], fill=(0, 30, 60, 90), width=k(8))
-        for i, x in enumerate(np.arange(-4, W + 8, 13)):
-            edge = x < 70 or x > 380
-            col = (230, 50, 50) if edge else [(250, 250, 250), (40, 110, 230), (250, 210, 40)][(i // 2) % 3]
-            dr.ellipse([k(x - 6.5), k(y - 5), k(x + 6.5), k(y + 5)], fill=col + (255,))
-            dr.ellipse([k(x - 4), k(y - 3.5), k(x + 1), k(y - 0.5)], fill=(255, 255, 255, 140))
-    f.save(rope, "cordas")
-    placa = canvas(300, 76)
-    ImageDraw.Draw(placa).rounded_rectangle([0, 0, k(300), k(76)], radius=k(18), fill=(6, 30, 58, 215))
-    f.save(placa, "placa")
-
-    # nadador visto de cima (touca, braçada e espuma); dois sentidos
-    sw = canvas(80, 44)
-    ds = ImageDraw.Draw(sw)
-    for i in range(7):
-        x = 6 + i * 6
-        rr = 4 + i * 0.6
-        ds.ellipse([k(x - rr), k(22 - rr), k(x + rr), k(22 + rr)], fill=(255, 255, 255, int(40 + i * 14)))
-    ds.ellipse([k(34), k(13), k(64), k(31)], fill=(220, 240, 250, 255))
-    ds.line([(k(48), k(15)), (k(70), k(4))], fill=(230, 200, 175, 255), width=k(5))
-    ds.line([(k(44), k(29)), (k(30), k(40))], fill=(230, 200, 175, 255), width=k(5))
-    ds.ellipse([k(58), k(13), k(76), k(31)], fill=(255, 255, 255, 255))
-    ds.ellipse([k(66), k(17), k(72), k(22)], fill=(30, 30, 30, 255))
-    spl = blur(sw, k(2))
-    spl.alpha_composite(sw)
-    f.save(spl, "nadador_ida")
-    f.save(spl.transpose(Image.FLIP_LEFT_RIGHT).transpose(Image.FLIP_TOP_BOTTOM), "nadador_volta")
-    icons(f)
-
-    font = f.digits("InterDisplay-Bold.otf", 70, 80)
-    cfg, strings = colors("accent", "cor_touca", [
-        ("cor_amarelo", "Amarela", "#ffffe14a"), ("cor_branco", "Branca", "#ffffffff"),
-        ("cor_laranja", "Laranja", "#ffff8a3a"), ("cor_rosa", "Rosa", "#ffff7ab8"), ("cor_verde", "Verde", "#ff7af0a0")])
-    strings[0] = ("cor_touca", "Cor da touca")
-    s = "[SECOND_MILLISECOND]"
-    x = f"38 + (30 - abs(30 - {s})) * 11.2"
-    gx = "clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 2"
-    gy = "clamp([ACCELEROMETER_ANGLE_Y], -40, 40) / 2"
-    body = "\n".join([
-        group("piscina",
-              img("piscina", 0, 0, 450, 450),
-              img("brilho_agua", -20, -20, 490, 490, None,
-                  f'\n        <Gyro x="{gx}" y="{gy}"/>\n        <Transform target="alpha" value="110 + 60 * sin({s} * 0.2)"/>'),
-              img("nadador_ida", 38, 292, 80, 44, "[CONFIGURATION.accent.0]",
-                  f'\n        <Transform target="x" value="{x}"/>\n        <Transform target="alpha" value="clamp((30 - {s}) * 1000, 0, 255)"/>'),
-              img("nadador_volta", 38, 292, 80, 44, "[CONFIGURATION.accent.0]",
-                  f'\n        <Transform target="x" value="{x}"/>\n        <Transform target="alpha" value="clamp(({s} - 30) * 1000, 0, 255)"/>'),
-              img("cordas", 0, 0, 450, 450),
-              img("placa", 75, 188, 300, 76),
-              date(104, "#ffffffff", 22, "BOLD", w=210, x=88),
-              stat("ic_coracao", 250, 104, "#ffffffff", "%s", HR, size=22, w=90),
-              stat("ic_passos", 140, 374, "#ffffffff", "%s", "[STEP_COUNT]", size=19, w=96, ic=19),
-              stat("ic_bateria", 240, 374, "#ffffffff", "%s%%", "[BATTERY_PERCENT]", size=19, w=80, ic=20)),
-        clock(0, 186, 450, 80, "n", 80, "[CONFIGURATION.accent.0]", amb_size=76),
-        SLOT_MARK,
-    ])
-    xml = watchface("Natação: piscina vista de cima, raias, reflexos na água e um nadador que vai e volta", body, font, cfg)
-    f.write("Natação", "Digital, piscina vista de cima",
-            "Uma piscina vista de cima com cordas de raia coloridas, faixas pretas no fundo e reflexos de luz na água "
-            "que mudam quando você inclina o braço. Um nadador atravessa a raia em 30 segundos e volta nos outros 30. "
-            "Hora num placar escuro no meio da raia central, na cor da touca, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de "
-            "cima. Tem 5 cores de touca.",
-            xml, strings, {"tilt": True})
-
-
-# ================================================================ TÊNIS
-
-@face("tenis")
-def tenis():
-    f = Face("tenis")
-    xx, yy = grid()
-    grain = noise(81, 320) * 0.6 + noise(82, 60) * 0.4
-    inner = (np.abs(xx - C) < 140)
-    g = 175 + 40 * grain
-    surf = canvas()
-    surf.putalpha(Image.fromarray((inner * 255).astype(np.uint8)))
-    arr = np.asarray(surf).copy()
-    arr[..., :3] = g[..., None].astype(np.uint8)
-    f.save(Image.fromarray(arr, "RGBA"), "quadra")
-    out = Image.fromarray(np.dstack([np.repeat(g[..., None] * 0.92, 3, 2), (~inner) * 255]).astype(np.uint8), "RGBA")
-    f.save(out, "entorno")
-
-    lines = canvas()
-    d = ImageDraw.Draw(lines)
-    L = (250, 250, 250, 245)
-    lw = k(3)
-    for x in (85, 120, 330, 365):
-        d.line([(k(x), 0), (k(x), k(W))], fill=L, width=lw)
-    for y in (62, 388):
-        d.line([(k(120), k(y)), (k(330), k(y))], fill=L, width=lw)
-    d.line([(k(C), k(62)), (k(C), k(388))], fill=L, width=lw)
-    # rede com sombra e postes
-    net = canvas()
-    dn = ImageDraw.Draw(net)
-    dn.rectangle([k(66), k(C + 2), k(384), k(C + 14)], fill=(0, 0, 0, 90))
-    lines.alpha_composite(blur(net, k(5)))
-    d.rectangle([k(70), k(C - 4), k(380), k(C + 4)], fill=(30, 34, 34, 200))
-    for x in range(72, 380, 5):
-        d.line([(k(x), k(C - 4)), (k(x), k(C + 4))], fill=(200, 200, 200, 90), width=1)
-    d.rectangle([k(70), k(C - 5), k(380), k(C - 2.5)], fill=(255, 255, 255, 255))
-    for x in (70, 380):
-        d.ellipse([k(x - 6), k(C - 6), k(x + 6), k(C + 6)], fill=(70, 74, 74, 255), outline=(20, 20, 20, 255), width=k(1))
-    f.save(lines, "linhas")
-
-    ball = canvas(30, 30)
-    db = ImageDraw.Draw(ball)
-    db.ellipse([k(4), k(4), k(26), k(26)], fill=(212, 238, 60, 255))
-    db.arc([k(-6), k(6), k(14), k(26)], -60, 60, fill=(255, 255, 255, 230), width=k(1.6))
-    db.arc([k(16), k(4), k(36), k(24)], 120, 240, fill=(255, 255, 255, 230), width=k(1.6))
-    db.ellipse([k(8), k(7), k(14), k(12)], fill=(255, 255, 255, 120))
-    bshadow = canvas(30, 30)
-    ImageDraw.Draw(bshadow).ellipse([k(6), k(8), k(26), k(24)], fill=(0, 0, 0, 120))
-    f.save(blur(bshadow, k(3)), "bola_sombra")
-    f.save(ball, "bola")
-    panel = canvas(194, 80)
-    ImageDraw.Draw(panel).rounded_rectangle([0, 0, k(194), k(80)], radius=k(20), fill=(14, 26, 22, 220))
-    f.save(panel, "painel")
-    icons(f)
-
-    font = f.digits("InterDisplay-ExtraBold.otf", 58, 66, shadow=3)
-    cfg, strings = colors("superficie", "cor_superficie", [
-        ("cor_saibro", "Saibro", "#ffe07a46 #ffc8643a"), ("cor_grama", "Grama", "#ff74c457 #ff5aa84a"),
-        ("cor_dura_azul", "Dura azul", "#ff4b8ee0 #ff4fa070"), ("cor_dura_verde", "Dura verde", "#ff4fae78 #ff3f6fa0"),
-        ("cor_roxa", "Roxa", "#ff8a67d8 #ff4f9cd8")])
-    strings[0] = ("cor_superficie", "Piso da quadra")
-    s = "[SECOND_MILLISECOND]"
-    p = f"abs(({s} % 4) - 2) / 2"     # 1 → 0 → 1 a cada 4 s: a bola cruza a quadra e volta
-    hop = f"abs(sin({s} * 3.14159 / 2))"   # pulinho no ar entre os quiques
-    bx = "88"
-    by = f"62 + (1 - {p}) * 300"
-    body = "\n".join([
-        group("quadra",
-              img("entorno", 0, 0, 450, 450, "[CONFIGURATION.superficie.1]"),
-              img("quadra", 0, 0, 450, 450, "[CONFIGURATION.superficie.0]"),
-              img("linhas", 0, 0, 450, 450),
-              img("bola_sombra", 0, 0, 30, 30, None,
-                  f'\n        <Transform target="x" value="{bx}"/>\n        <Transform target="y" value="{by} + 4"/>'),
-              img("bola", 0, 0, 30, 30, None,
-                  f'\n        <Transform target="x" value="{bx}"/>\n        <Transform target="y" value="{by} - 14 * {hop}"/>'),
-              img("painel", 128, 132, 194, 80),
-              date(92, "#ffffffff", 20, "BOLD"),
-              text(0, 236, 450, 26, 16, "BOLD", "#ffffffff", "SET %s", "clamp(floor([HOUR_0_23] / 6) + 1, 1, 4)"),
-              stat("ic_coracao", 132, 296, "#ffffffff", "%s", HR, size=20, w=76, ic=20),
-              stat("ic_passos", 222, 296, "#ffffffff", "%s", "[STEP_COUNT]", size=20, w=100, ic=20)),
-        clock(128, 139, 194, 66, "n", 66, "#ffffffff", amb_size=72),
-        SLOT_MARK,
-    ])
-    xml = watchface("Tênis: quadra vista de cima com a bola cruzando a rede e piso que muda de cor", body, font, cfg)
-    f.write("Tênis", "Digital, quadra vista de cima",
-            "Uma quadra de tênis vista de cima, com a rede no meio e a bola indo e voltando pelo corredor lateral a cada "
-            "2 segundos. A hora fica num placar escuro, com o set do dia (um a cada 6 horas), batimentos, passos e o "
-            "atalho do seu app favorito. "
-            "Dá para trocar o piso: saibro, grama, dura azul, dura verde ou roxa.", xml, strings)
-
-
 # ================================================================ MUSCULAÇÃO
 
-PLATES = [(118, 22, 100), (142, 20, 100), (164, 16, 80), (182, 12, 60)]   # (distância do centro, largura, altura)
+PLATES = [(96, 18, 78), (116, 16, 78), (134, 13, 62), (149, 10, 46)]   # (distância do centro, largura, altura)
 
 
 @face("musculacao")
@@ -963,15 +772,15 @@ def musculacao():
             t = j / (h * S)
             v = int(120 + 120 * math.sin(math.pi * t) ** 0.6) - dark
             db.line([(k(x0), k(cy - h / 2) + j), (k(x1), k(cy - h / 2) + j)], fill=(v, v, v + 6, 255))
-    chrome(26, 424, 8)
+    chrome(60, 390, 7)
     for side in (-1, 1):
-        a, b = sorted([C + side * 108, C + side * 200])
-        chrome(a, b, 16, 10)
-        a, b = sorted([C + side * 102, C + side * 110])
-        chrome(a, b, 26)
-        x = C + side * 192
-        a, b = sorted([x, x + side * 8])
-        chrome(a, b, 30, 20)
+        a, b = sorted([C + side * 88, C + side * 165])
+        chrome(a, b, 13, 10)
+        a, b = sorted([C + side * 82, C + side * 89])
+        chrome(a, b, 22)
+        x = C + side * 159
+        a, b = sorted([x, x + side * 7])
+        chrome(a, b, 24, 20)
     f.save(bar, "barra")
     for i, (_, w, h) in enumerate(PLATES):
         pl = canvas(w, h)
@@ -984,7 +793,7 @@ def musculacao():
         dp.rectangle([k(1.5), k(h / 2 - 9), k(w - 1.5), k(h / 2 + 9)], fill=(140, 140, 140, 255))
         f.save(pl, f"anilha_{i}")
     sh = canvas(W, 60)
-    ImageDraw.Draw(sh).ellipse([k(40), k(20), k(410), k(40)], fill=(0, 0, 0, 160))
+    ImageDraw.Draw(sh).ellipse([k(70), k(22), k(380), k(38)], fill=(0, 0, 0, 150))
     f.save(blur(sh, k(10)), "sombra")
     icons(f)
 
@@ -997,7 +806,7 @@ def musculacao():
         ("cor_gelo", "Gelo", "#ffd6ecff #ffa9d4ff #ffeaf6ff #ff8cc4ff")])
     strings[0] = ("cor_anilhas", "Cor das anilhas")
     s = "[SECOND_MILLISECOND]"
-    lift = f"-22 * pow(sin(3.14159 * {s} / 4), 2)"       # uma repetição a cada 4 segundos
+    lift = f"-16 * pow(sin(3.14159 * {s} / 4), 2)"       # uma repetição a cada 4 segundos
     plates = []
     for i, (dx, w, h) in reversed(list(enumerate(PLATES))):
         for side in (-1, 1):

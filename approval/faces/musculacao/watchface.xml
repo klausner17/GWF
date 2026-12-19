@@ -72,32 +72,32 @@
     </Group>
     <Group name="barra" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <Transform target="y" value="-22 * pow(sin(3.14159 * [SECOND_MILLISECOND] / 4), 2)"/>
+      <Transform target="y" value="-16 * pow(sin(3.14159 * [SECOND_MILLISECOND] / 4), 2)"/>
       <PartImage x="0" y="240" width="450" height="120">
         <Image resource="barra"/>
       </PartImage>
-      <PartImage x="31" y="270" width="12" height="60" tintColor="[CONFIGURATION.anilhas.3]">
+      <PartImage x="66" y="277" width="10" height="46" tintColor="[CONFIGURATION.anilhas.3]">
         <Image resource="anilha_3"/>
       </PartImage>
-      <PartImage x="407" y="270" width="12" height="60" tintColor="[CONFIGURATION.anilhas.3]">
+      <PartImage x="374" y="277" width="10" height="46" tintColor="[CONFIGURATION.anilhas.3]">
         <Image resource="anilha_3"/>
       </PartImage>
-      <PartImage x="45" y="260" width="16" height="80" tintColor="[CONFIGURATION.anilhas.2]">
+      <PartImage x="78" y="269" width="13" height="62" tintColor="[CONFIGURATION.anilhas.2]">
         <Image resource="anilha_2"/>
       </PartImage>
-      <PartImage x="389" y="260" width="16" height="80" tintColor="[CONFIGURATION.anilhas.2]">
+      <PartImage x="359" y="269" width="13" height="62" tintColor="[CONFIGURATION.anilhas.2]">
         <Image resource="anilha_2"/>
       </PartImage>
-      <PartImage x="63" y="250" width="20" height="100" tintColor="[CONFIGURATION.anilhas.1]">
+      <PartImage x="93" y="261" width="16" height="78" tintColor="[CONFIGURATION.anilhas.1]">
         <Image resource="anilha_1"/>
       </PartImage>
-      <PartImage x="367" y="250" width="20" height="100" tintColor="[CONFIGURATION.anilhas.1]">
+      <PartImage x="341" y="261" width="16" height="78" tintColor="[CONFIGURATION.anilhas.1]">
         <Image resource="anilha_1"/>
       </PartImage>
-      <PartImage x="85" y="250" width="22" height="100" tintColor="[CONFIGURATION.anilhas.0]">
+      <PartImage x="111" y="261" width="18" height="78" tintColor="[CONFIGURATION.anilhas.0]">
         <Image resource="anilha_0"/>
       </PartImage>
-      <PartImage x="343" y="250" width="22" height="100" tintColor="[CONFIGURATION.anilhas.0]">
+      <PartImage x="321" y="261" width="18" height="78" tintColor="[CONFIGURATION.anilhas.0]">
         <Image resource="anilha_0"/>
       </PartImage>
     </Group>

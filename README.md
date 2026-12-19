@@ -22,8 +22,6 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Ciclismo** | Digital, coroa de bicicleta girando e marcador nas zonas de batimento, 2 widgets |
 | **MTB** | Digital, serras ao pôr do sol em camadas que se mexem com o braço |
 | **Futebol** | Digital, placar no gramado com as cores do time e a bola girando |
-| **Natação** | Digital, piscina vista de cima, reflexos na água e nadador que vai e volta |
-| **Tênis** | Digital, quadra vista de cima com a bola cruzando a rede, 5 pisos |
 | **Musculação** | Digital, barra com anilhas que sobe a cada 4 s e anel de descanso de 1 minuto |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
@@ -63,7 +61,7 @@ python3 tools/gen_assets.py      # redesenha mostradores e ponteiros (Pillow)
 python3 tools/bolhas.py          # gera a face Bolhas (formas e XML; numpy + Pillow)
 python3 tools/tazo.py            # gera as imagens da face Tazo
 python3 tools/alien.py           # gera as imagens e o XML da face Alien
-python3 tools/esportes.py        # gera as 8 faces de esportes (imagens, XML e módulo)
+python3 tools/esportes.py        # gera as 6 faces de esportes (imagens, XML e módulo)
 python3 tools/complicacoes.py    # gera os espaços de widget das faces (edite SLOTS lá)
 python3 tools/build_approval.py  # copia as faces para a página de aprovação
 node tools/previews.js           # gera preview.png de cada face (Playwright)
