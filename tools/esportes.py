@@ -837,7 +837,8 @@ def musculacao():
     f.write("Musculação", "Digital, barra e anilhas",
             "Uma barra olímpica carregada de anilhas sobre o piso de borracha da academia. A barra sobe e desce numa "
             "repetição a cada 4 segundos, e o anel da borda conta 1 minuto de descanso. Hora grande, batimentos, passos "
-            "e, no alto, o atalho do seu app favorito (ótimo para o app de treino). 5 cores de anilhas: olímpicas, "
+            "e, no alto, o atalho do seu app favorito (ótimo para o app de treino). Acima da barra há um espaço para o "
+            "widget de música, para controlar o que está tocando. 5 cores de anilhas: olímpicas, "
             "pretas, neon, bronze e gelo.", xml, strings)
 
 

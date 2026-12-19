@@ -182,6 +182,121 @@
         </PartDraw>
       </Complication>
     </ComplicationSlot>
+    <ComplicationSlot x="140" y="222" width="170" height="46" slotId="1" displayName="espaco_1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingRoundBox x="0" y="0" width="170" height="46" cornerRadius="23" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="17" y="13" width="19" height="19" tintColor="#ffc8c8c8">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="40" y="0" width="126" height="46">
+          <Text align="START" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="170" height="30">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="17" y="32" width="136" height="8">
+          <RoundRectangle x="0" y="0" width="136" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff34363c"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="136" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 136, 8, 136)"/>
+            <Fill color="[CONFIGURATION.anilhas.0]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="73" y="11" width="23" height="23" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="73" y="11" width="23" height="23">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="170" height="46">
+          <Arc centerX="23" centerY="23" width="44" height="44" startAngle="200" endAngle="340">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="147" centerY="23" width="44" height="44" startAngle="20" endAngle="160">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Line startX="23" startY="1" endX="31" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="37" startY="1" endX="45" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="51" startY="1" endX="59" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="65" startY="1" endX="73" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="79" startY="1" endX="87" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="93" startY="1" endX="101" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="107" startY="1" endX="115" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="121" startY="1" endX="129" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="135" startY="1" endX="143" endY="1">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="23" startY="45" endX="31" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="37" startY="45" endX="45" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="51" startY="45" endX="59" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="65" startY="45" endX="73" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="79" startY="45" endX="87" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="93" startY="45" endX="101" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="107" startY="45" endX="115" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="121" startY="45" endX="129" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="135" startY="45" endX="143" endY="45">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="77.0" startY="23" endX="93.0" endY="23">
+            <Stroke color="#77ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="85.0" startY="15" endX="85.0" endY="31">
+            <Stroke color="#77ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
     <!-- complicacoes:fim -->
   </Scene>
 </WatchFace>

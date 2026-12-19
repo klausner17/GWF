@@ -61,14 +61,17 @@ SLOTS = {
         dict(id=0, nome="Atalho de app", x=201, y=20, w=48, h=48, forma="app")]),
     "futebol": dict(texto="#ffffffff", icone="#ffffffff", tam=20, peso="BOLD", vazio="#99ffffff", slots=[
         dict(id=0, nome="Atalho de app", x=203, y=392, w=44, h=44, forma="app")]),
-    "musculacao": dict(texto="#ffffffff", icone="#ffc8c8c8", tam=20, peso="BOLD", slots=[
-        dict(id=0, nome="Atalho de app", x=201, y=22, w=48, h=48, forma="app")]),
+    "musculacao": dict(texto="#ffffffff", icone="#ffc8c8c8", arco="[CONFIGURATION.anilhas.0]", trilho="#ff34363c",
+                       tam=19, peso="BOLD", ambient=True, linha=True, slots=[
+        dict(id=0, nome="Atalho de app", x=201, y=22, w=48, h=48, forma="app"),
+        # entre as anilhas, acima da barra: para o widget do app de música
+        dict(id=1, nome="Música", x=140, y=222, w=170, h=46, forma="pilula", padrao=("EMPTY", "EMPTY"), dica=True)]),
 }
 
 
 # Nomes dos espaços em inglês e espanhol (só para faces que têm values-en/ e values-es/).
 NOMES = {"Esquerda": ("Left", "Izquierda"), "Direita": ("Right", "Derecha"),
-         "Atalho de app": ("App shortcut", "Acceso directo")}
+         "Atalho de app": ("App shortcut", "Acceso directo"), "Música": ("Music", "Música")}
 
 
 def texto(x, y, w, h, tam, peso, cor, expr, align="CENTER"):
@@ -184,6 +187,27 @@ def slot(st, s):
           <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
         </PartImage>'''],
     }
+    if s.get("dica"):
+        # vazio: contorno tracejado com "+", para a pessoa achar o espaço em Personalizar
+        r = h // 2
+        tracos = "\n".join(f'''          <Line startX="{x0}" startY="{y}" endX="{x0 + 8}" endY="{y}">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>''' for y in (1, h - 1) for x0 in range(r, w - r - 6, 14))
+        tipos["EMPTY"] = [f'''        <PartDraw x="0" y="0" width="{w}" height="{h}">
+          <Arc centerX="{r}" centerY="{r}" width="{h - 2}" height="{h - 2}" startAngle="200" endAngle="340">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="{w - r}" centerY="{r}" width="{h - 2}" height="{h - 2}" startAngle="20" endAngle="160">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+{tracos}
+          <Line startX="{w / 2 - 8}" startY="{r}" endX="{w / 2 + 8}" endY="{r}">
+            <Stroke color="#77ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="{w / 2}" startY="{r - 8}" endX="{w / 2}" endY="{r + 8}">
+            <Stroke color="#77ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>''']
     comps = "\n".join(f'      <Complication type="{t}">\n' + "\n".join(p) + "\n      </Complication>" for t, p in tipos.items())
     prov, tipo = s["padrao"]
     amb = '\n      <Variant mode="AMBIENT" target="alpha" value="0"/>' if st.get("ambient") else ""
