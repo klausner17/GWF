@@ -32,8 +32,10 @@ o app coloca essa face no relógio.
 - **Uma face por vez.** O Wear OS 6 dá a cada app de faces um único espaço no
   relógio. Escolher outra face no app troca a atual. As faces avulsas (`adb install`)
   continuam funcionando ao lado, sem limite.
-- Na primeira escolha, o app pede a permissão de trocar o mostrador. Se a pessoa
-  negar, a face é instalada do mesmo jeito e ela ativa tocando e segurando o mostrador.
+- **O app só pode ativar a face sozinho uma vez.** Na primeira escolha ele pede a
+  permissão e ativa. Se não der (permissão negada ou já usada), a face é instalada e
+  a pessoa ativa à mão uma vez: tocar e segurar o mostrador e escolher a face. Daí em
+  diante, trocar de face pelo app substitui no mesmo espaço e a nova já entra em uso.
 
 ## Assinaturas
 
