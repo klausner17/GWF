@@ -73,6 +73,12 @@ SLOTS = {
                      tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=74, y=190, w=96, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
         dict(id=1, nome="Atalho de app", x=199, y=296, w=52, h=52, forma="app")]),
+    # Embarque (tools/embarque.py): dois painéis embaixo das placas e o atalho de app no pé.
+    "embarque": dict(texto="#fff3ead6", icone="#ff8f9097", arco="[CONFIGURATION.accent.0]", trilho="#ff2c2d31",
+                     tam=22, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=104, y=282, w=112, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Direita", x=234, y=282, w=112, h=74, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=2, nome="Atalho de app", x=201, y=366, w=48, h=48, forma="app")]),
 }
 
 

@@ -153,6 +153,28 @@
     ]
   },
   {
+    "id": "embarque",
+    "name": "Embarque",
+    "style": "Digital clássico, placas de estação",
+    "description": "Como os painéis antigos de partidas de trem e aeroporto: a hora aparece em quatro placas escuras com o vinco no meio e as dobradiças dos lados, num trilho preto parafusado. Em cima, duas plaquinhas com o dia da semana e a data; embaixo, dois widgets e o atalho do seu app favorito. São 5 cores para os números, e no Always On fica só a hora em traço fino.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor dos números",
+      "cor_creme": "Creme",
+      "cor_amarelo": "Amarelo estação",
+      "cor_ambar": "Âmbar",
+      "cor_verde": "Verde sinal",
+      "cor_branco": "Branco"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Direita",
+      "espaco_2": "Atalho de app"
+    }
+  },
+  {
     "id": "escalada",
     "name": "Escalada",
     "style": "Analógico, parede de escalada",

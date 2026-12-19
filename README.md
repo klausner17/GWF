@@ -24,6 +24,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Futebol** | Digital, placar no gramado com as cores do time e a bola girando |
 | **Musculação** | Digital, barra com anilhas que sobe a cada 4 s e anel de descanso de 1 minuto |
 | **Escalada** | Analógico esportivo: parede de escalada, agarras como marcas das horas e arco de subida até a meta de passos |
+| **Embarque** | Digital clássico: placas de estação (split-flap) com vinco no meio, 5 cores e 2 widgets |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.
