@@ -206,19 +206,20 @@
     "id": "musculacao",
     "name": "Musculação",
     "style": "Digital, barra e anilhas",
-    "description": "Uma barra olímpica carregada de anilhas sobre o piso de borracha da academia. A barra sobe e desce numa repetição a cada 4 segundos, e o anel da borda conta 1 minuto de descanso. Hora grande, batimentos, passos e, no alto, o atalho do seu app favorito (ótimo para o app de treino). Acima da barra há um espaço para o widget de música, para controlar o que está tocando. 5 cores de anilhas: olímpicas, pretas, neon, bronze e gelo.",
+    "description": "Uma barra olímpica com 3 anilhas pretas de cada lado (duas grandes e uma pequena) sobre o piso de borracha da academia. A barra sobe e desce numa repetição a cada 4 segundos. Hora grande, batimentos e passos. Tem 3 widgets: um anel em volta da borda (bateria, passos ou outro que você escolher), o atalho do seu app favorito no alto e um espaço para o widget de música acima da barra. 5 cores para o friso das anilhas e o anel.",
     "categories": [
       "Esportivas"
     ],
     "colorNames": {
-      "cor_anilhas": "Cor das anilhas",
-      "cor_olimpicas": "Olímpicas",
-      "cor_pretas": "Pretas",
-      "cor_neon": "Neon",
-      "cor_bronze": "Bronze",
-      "cor_gelo": "Gelo"
+      "cor_destaque": "Cor",
+      "cor_vermelho": "Vermelho",
+      "cor_azul": "Azul",
+      "cor_amarelo": "Amarela",
+      "cor_verde": "Verde",
+      "cor_branco": "Branco"
     },
     "slotNames": {
+      "espaco_2": "Anel",
       "espaco_0": "Atalho de app",
       "espaco_1": "Música"
     }

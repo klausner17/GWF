@@ -61,8 +61,10 @@ SLOTS = {
         dict(id=0, nome="Atalho de app", x=201, y=20, w=48, h=48, forma="app")]),
     "futebol": dict(texto="#ffffffff", icone="#ffffffff", tam=20, peso="BOLD", vazio="#99ffffff", slots=[
         dict(id=0, nome="Atalho de app", x=203, y=392, w=44, h=44, forma="app")]),
-    "musculacao": dict(texto="#ffffffff", icone="#ffc8c8c8", arco="[CONFIGURATION.anilhas.0]", trilho="#ff34363c",
+    "musculacao": dict(texto="#ffffffff", icone="#ffc8c8c8", arco="[CONFIGURATION.accent.0]", trilho="#ff2c2e34",
                        tam=19, peso="BOLD", ambient=True, linha=True, slots=[
+        # anel em volta da borda: widget grande de progresso (vem primeiro, os outros ficam por cima)
+        dict(id=2, nome="Anel", x=0, y=0, w=450, h=450, forma="anel", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
         dict(id=0, nome="Atalho de app", x=201, y=22, w=48, h=48, forma="app"),
         # entre as anilhas, acima da barra: para o widget do app de música
         dict(id=1, nome="Música", x=140, y=222, w=170, h=46, forma="pilula", padrao=("EMPTY", "EMPTY"), dica=True)]),
@@ -71,7 +73,8 @@ SLOTS = {
 
 # Nomes dos espaços em inglês e espanhol (só para faces que têm values-en/ e values-es/).
 NOMES = {"Esquerda": ("Left", "Izquierda"), "Direita": ("Right", "Derecha"),
-         "Atalho de app": ("App shortcut", "Acceso directo"), "Música": ("Music", "Música")}
+         "Atalho de app": ("App shortcut", "Acceso directo"), "Música": ("Music", "Música"),
+         "Anel": ("Ring", "Anillo")}
 
 
 def texto(x, y, w, h, tam, peso, cor, expr, align="CENTER"):
@@ -128,9 +131,40 @@ def slot_app(st, s):
     </ComplicationSlot>'''
 
 
+def slot_anel(st, s):
+    """Widget grande em volta da borda: um anel que enche com o valor (bateria, passos, meta...)."""
+    w = s["w"]
+    d = w - 26
+    prov, tipo = s["padrao"]
+    trilho = f'''          <Arc centerX="{w / 2}" centerY="{w / 2}" width="{d}" height="{d}" startAngle="0" endAngle="360">
+            <Stroke color="{st["trilho"]}" thickness="6" cap="ROUND"/>
+          </Arc>'''
+    return f'''    <ComplicationSlot x="{s["x"]}" y="{s["y"]}" width="{w}" height="{w}" slotId="{s["id"]}" displayName="espaco_{s["id"]}" supportedTypes="RANGED_VALUE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="{w}" height="{w}" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="{prov}" defaultSystemProviderType="{tipo}"/>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="{w}" height="{w}">
+{trilho}
+          <Arc centerX="{w / 2}" centerY="{w / 2}" width="{d}" height="{d}" startAngle="0" endAngle="0">
+            <Transform target="endAngle" value="{FRACAO} * 360"/>
+            <Stroke color="{st["arco"]}" thickness="6" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="{w}" height="{w}">
+{trilho}
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>'''
+
+
 def slot(st, s):
     if s["forma"] == "app":
         return slot_app(st, s)
+    if s["forma"] == "anel":
+        return slot_anel(st, s)
     w, h = s["w"], s["h"]
     T, I, A, TR, tam, peso = st["texto"], st["icone"], st["arco"], st["trilho"], st["tam"], st["peso"]
     forma = s["forma"]

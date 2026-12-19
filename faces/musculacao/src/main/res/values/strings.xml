@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="watch_face_name">Musculação</string>
-  <string name="cor_anilhas">Cor das anilhas</string>
-  <string name="cor_olimpicas">Olímpicas</string>
-  <string name="cor_pretas">Pretas</string>
-  <string name="cor_neon">Neon</string>
-  <string name="cor_bronze">Bronze</string>
-  <string name="cor_gelo">Gelo</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_vermelho">Vermelho</string>
+  <string name="cor_azul">Azul</string>
+  <string name="cor_amarelo">Amarela</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_branco">Branco</string>
+  <string name="espaco_2">Anel</string>
   <string name="espaco_0">Atalho de app</string>
   <string name="espaco_1">Música</string>
 </resources>

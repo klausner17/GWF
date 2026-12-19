@@ -735,7 +735,7 @@ def futebol():
 
 # ================================================================ MUSCULAÇÃO
 
-PLATES = [(96, 18, 78), (116, 16, 78), (134, 13, 62), (149, 10, 46)]   # (distância do centro, largura, altura)
+PLATES = [(96, 18, 86), (116, 18, 86), (136, 12, 58)]   # (distância do centro, largura, altura): 2 iguais + 1 pequena
 
 
 @face("musculacao")
@@ -753,16 +753,9 @@ def musculacao():
         col = [(70, 72, 78), (60, 90, 130), (90, 90, 96), (120, 70, 60)][rng.integers(4)]
         rr = rng.uniform(0.5, 1.3)
         d.ellipse([k(x - rr), k(y - rr), k(x + rr), k(y + rr)], fill=col + (255,))
-    # 60 marcas de segundos (descanso de 1 minuto)
-    for i in range(60):
-        r0 = 206 if i % 5 else 200
-        x0, y0 = polar(r0, i * 6)
-        x1, y1 = polar(216, i * 6)
-        d.line([(k(x0), k(y0)), (k(x1), k(y1))], fill=(90, 92, 100, 255) if i % 5 else (150, 152, 160, 255),
-               width=k(2 if i % 5 else 3))
     f.save(bg, "piso")
 
-    # barra cromada, luvas e presilhas (fixas); anilhas brancas que recebem a cor
+    # barra cromada, luvas e presilhas
     bar = canvas(W, 120)
     db = ImageDraw.Draw(bar)
     cy = 60
@@ -774,57 +767,54 @@ def musculacao():
             db.line([(k(x0), k(cy - h / 2) + j), (k(x1), k(cy - h / 2) + j)], fill=(v, v, v + 6, 255))
     chrome(60, 390, 7)
     for side in (-1, 1):
-        a, b = sorted([C + side * 88, C + side * 165])
+        a, b = sorted([C + side * 88, C + side * 160])
         chrome(a, b, 13, 10)
         a, b = sorted([C + side * 82, C + side * 89])
         chrome(a, b, 22)
-        x = C + side * 159
+        x = C + side * 150
         a, b = sorted([x, x + side * 7])
         chrome(a, b, 24, 20)
     f.save(bar, "barra")
+    # anilhas pretas de borracha (fixas) e um friso fino que recebe a cor escolhida
     for i, (_, w, h) in enumerate(PLATES):
         pl = canvas(w, h)
         dp = ImageDraw.Draw(pl)
         for j in range(int(w * S)):
             t = j / (w * S)
-            v = int(170 + 85 * math.sin(math.pi * t) ** 0.8)
-            dp.line([(j, k(3)), (j, k(h - 3))], fill=(v, v, v, 255))
-        dp.rounded_rectangle([0, 0, k(w) - 1, k(h) - 1], radius=k(4), outline=(120, 120, 120, 255), width=k(1.5))
-        dp.rectangle([k(1.5), k(h / 2 - 9), k(w - 1.5), k(h / 2 + 9)], fill=(140, 140, 140, 255))
+            v = int(26 + 34 * math.sin(math.pi * t) ** 0.8)
+            dp.line([(j, k(3)), (j, k(h - 3))], fill=(v, v, v + 3, 255))
+        dp.rounded_rectangle([0, 0, k(w) - 1, k(h) - 1], radius=k(4), outline=(12, 12, 14, 255), width=k(1.5))
+        dp.rectangle([k(1.5), k(h / 2 - 8), k(w - 1.5), k(h / 2 + 8)], fill=(70, 72, 78, 255))
         f.save(pl, f"anilha_{i}")
+        friso = canvas(w, h)
+        ImageDraw.Draw(friso).rectangle([k(w * 0.35), k(6), k(w * 0.55), k(h - 6)], fill=(255, 255, 255, 255))
+        f.save(friso, f"friso_{i}")
     sh = canvas(W, 60)
     ImageDraw.Draw(sh).ellipse([k(70), k(22), k(380), k(38)], fill=(0, 0, 0, 150))
     f.save(blur(sh, k(10)), "sombra")
     icons(f)
 
     font = f.digits("InterDisplay-Black.otf", 92, 104, shadow=4)
-    cfg, strings = colors("anilhas", "cor_anilhas", [
-        ("cor_olimpicas", "Olímpicas", "#ffe5393b #ff2f6fe0 #ffffcf33 #ff35b55a"),
-        ("cor_pretas", "Pretas", "#ff4a4c52 #ff3e4046 #ff4a4c52 #ff3e4046"),
-        ("cor_neon", "Neon", "#ffff3fa0 #ff3fe0ff #ffc6ff3a #ffff8a1f"),
-        ("cor_bronze", "Bronze", "#ffc98a52 #ffb47a46 #ffd9a070 #ffa86c3c"),
-        ("cor_gelo", "Gelo", "#ffd6ecff #ffa9d4ff #ffeaf6ff #ff8cc4ff")])
-    strings[0] = ("cor_anilhas", "Cor das anilhas")
+    cfg, strings = colors("accent", "cor_destaque", [
+        ("cor_vermelho", "Vermelho", "#ffff4a4a"), ("cor_azul", "Azul", "#ff4a9aff"),
+        ("cor_amarelo", "Amarela", "#ffffd23a"), ("cor_verde", "Verde", "#ff4adc7a"), ("cor_branco", "Branco", "#ffe8e8ec")])
+    A = "[CONFIGURATION.accent.0]"
     s = "[SECOND_MILLISECOND]"
     lift = f"-16 * pow(sin(3.14159 * {s} / 4), 2)"       # uma repetição a cada 4 segundos
     plates = []
     for i, (dx, w, h) in reversed(list(enumerate(PLATES))):
         for side in (-1, 1):
-            x = C + side * dx - (w if side < 0 else 0)
-            plates.append(img(f"anilha_{i}", round(x), round(300 - h / 2), w, h, f"[CONFIGURATION.anilhas.{i}]"))
-    anel = """      <PartDraw x="0" y="0" width="450" height="450">
-        <Arc centerX="225" centerY="225" width="420" height="420" startAngle="0" endAngle="0">
-          <Transform target="endAngle" value="[SECOND_MILLISECOND] * 6"/>
-          <Stroke color="[CONFIGURATION.anilhas.0]" thickness="5" cap="ROUND"/>
-        </Arc>
-      </PartDraw>"""
+            x = round(C + side * dx - (w if side < 0 else 0))
+            y = round(300 - h / 2)
+            plates.append(img(f"anilha_{i}", x, y, w, h))
+            plates.append(img(f"friso_{i}", x, y, w, h, A))
     barra = ('    <Group name="barra" x="0" y="0" width="450" height="450">\n'
              '      <Variant mode="AMBIENT" target="alpha" value="0"/>\n'
              f'      <Transform target="y" value="{lift}"/>\n'
              + img("barra", 0, 240, 450, 120) + "\n" + "\n".join(plates) + "\n    </Group>")
     body = "\n".join([
         group("academia",
-              img("piso", 0, 0, 450, 450), anel,
+              img("piso", 0, 0, 450, 450),
               img("sombra", 0, 330, 450, 60),
               date(80, "#ffc8c8cc", 22),
               stat("ic_coracao", 132, 372, "#ffff6a6a", "%s", HR, size=21, w=80, ic=21),
@@ -833,13 +823,13 @@ def musculacao():
         clock(0, 110, 450, 104, "n", 104, "#ffffffff", amb_size=90),
         SLOT_MARK,
     ])
-    xml = watchface("Musculação: barra com anilhas que sobe a cada 4 segundos e anel de descanso de 1 minuto", body, font, cfg)
+    xml = watchface("Musculação: barra com anilhas pretas que sobe a cada 4 segundos e widget de anel na borda", body, font, cfg)
     f.write("Musculação", "Digital, barra e anilhas",
-            "Uma barra olímpica carregada de anilhas sobre o piso de borracha da academia. A barra sobe e desce numa "
-            "repetição a cada 4 segundos, e o anel da borda conta 1 minuto de descanso. Hora grande, batimentos, passos "
-            "e, no alto, o atalho do seu app favorito (ótimo para o app de treino). Acima da barra há um espaço para o "
-            "widget de música, para controlar o que está tocando. 5 cores de anilhas: olímpicas, "
-            "pretas, neon, bronze e gelo.", xml, strings)
+            "Uma barra olímpica com 3 anilhas pretas de cada lado (duas grandes e uma pequena) sobre o piso de borracha "
+            "da academia. A barra sobe e desce numa repetição a cada 4 segundos. Hora grande, batimentos e passos. "
+            "Tem 3 widgets: um anel em volta da borda (bateria, passos ou outro que você escolher), o atalho do seu app "
+            "favorito no alto e um espaço para o widget de música acima da barra. 5 cores para o friso das anilhas e o anel.",
+            xml, strings)
 
 
 if __name__ == "__main__":
