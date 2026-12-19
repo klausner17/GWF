@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Escalada</string>
+  <string name="cor_destaque">Color de las presas</string>
+  <string name="cor_laranja">Naranja</string>
+  <string name="cor_limao">Lima</string>
+  <string name="cor_ciano">Cian</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="cor_amarelo">Amarillo</string>
+  <string name="espaco_0">Las nueve</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
