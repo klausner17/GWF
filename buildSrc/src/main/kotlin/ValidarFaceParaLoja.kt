@@ -57,6 +57,8 @@ abstract class ValidarFaceParaLoja : DefaultTask() {
                 nome.set(face)
                 pasta.set(saida)
             }
+        // Espera terminar aqui, para a fila (FilaDoValidador) valer de verdade.
+        workers.await()
     }
 }
 
@@ -87,3 +89,9 @@ abstract class AcaoValidar : WorkAction<ParametrosValidar> {
         File(pasta, "${face}_token.txt").writeText(token)
     }
 }
+
+/**
+ * Fila de um lugar só: o validador do Google não aguenta rodar duas faces ao mesmo tempo
+ * (falha com "Stream closed"), então as faces passam por ele uma de cada vez.
+ */
+abstract class FilaDoValidador : org.gradle.api.services.BuildService<org.gradle.api.services.BuildServiceParameters.None>

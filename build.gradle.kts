@@ -25,6 +25,10 @@ dependencies {
     validador("com.google.android.wearable.watchface.validator:validator-push:1.0.0-alpha09")
 }
 
+val filaDoValidador = gradle.sharedServices.registerIfAbsent("filaDoValidador", FilaDoValidador::class) {
+    maxParallelUsages.set(1)
+}
+
 val numeroDoBuild = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toInt() ?: 1
 
 // Toda face em faces/ ganha duas versões, sem mexer no build.gradle.kts dela:
@@ -58,6 +62,7 @@ subprojects {
                     pacoteDoApp.set(pacoteLoja)
                     face.set(nomeDaFace)
                     this.validador.from(rootProject.configurations.getByName("validador"))
+                    usesService(filaDoValidador)
                     saida.set(layout.buildDirectory.dir("loja"))
                 }
             }
