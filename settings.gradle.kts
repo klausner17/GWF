@@ -10,6 +10,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Usado só pelo validador oficial do Watch Face Push.
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeGroup("com.github.xgouchet") }
+        }
     }
 }
 

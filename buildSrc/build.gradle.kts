@@ -6,7 +6,6 @@ plugins {
 repositories {
     google()
     mavenCentral()
-    // O validador oficial do Watch Face Push usa uma biblioteca que só existe no JitPack.
     maven {
         url = uri("https://jitpack.io")
         content { includeGroup("com.github.xgouchet") }
@@ -14,5 +13,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.google.android.wearable.watchface.validator:validator-push:1.0.0-alpha09")
+    // Só para compilar. Na hora de rodar, o validador é carregado à parte
+    // (configuração "validador" no build.gradle.kts da raiz), porque as dependências
+    // dele brigam com as do Android Gradle Plugin.
+    compileOnly("com.google.android.wearable.watchface.validator:validator-push:1.0.0-alpha09")
 }

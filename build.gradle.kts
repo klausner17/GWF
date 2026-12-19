@@ -10,6 +10,12 @@ plugins {
 // Pacote do app da loja (app/). As faces dentro dele precisam do pacote
 // <app>.watchfacepush.<face>, senão o relógio recusa a instalação.
 val pacoteLoja = providers.gradleProperty("gwf.pacoteApp").get()
+// O validador oficial do Watch Face Push (carregado à parte, veja ValidarFaceParaLoja).
+val validador by configurations.creating
+dependencies {
+    validador("com.google.android.wearable.watchface.validator:validator-push:1.0.0-alpha09")
+}
+
 val numeroDoBuild = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toInt() ?: 1
 
 // Toda face em faces/ ganha duas versões, sem mexer no build.gradle.kts dela:
@@ -42,6 +48,7 @@ subprojects {
                     pastaDoApk.set(variant.artifacts.get(SingleArtifact.APK))
                     pacoteDoApp.set(pacoteLoja)
                     face.set(nomeDaFace)
+                    this.validador.from(rootProject.configurations.getByName("validador"))
                     saida.set(layout.buildDirectory.dir("loja"))
                 }
             }
