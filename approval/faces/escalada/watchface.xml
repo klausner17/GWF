@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escalada: analógico numa parede de escalada. Gerado por tools/escalada.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_laranja" colors="#ffff7a2e"/>
+      <ColorOption id="1" displayName="cor_limao" colors="#ffc6f432"/>
+      <ColorOption id="2" displayName="cor_ciano" colors="#ff3cd2f2"/>
+      <ColorOption id="3" displayName="cor_rosa" colors="#ffff62a8"/>
+      <ColorOption id="4" displayName="cor_amarelo" colors="#ffffd23f"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#ff000000">
+    <!-- Parede (modo normal) -->
+    <Group name="parede" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="parede"/>
+      </PartImage>
+      <!-- Agarras: as marcas das horas, na cor escolhida -->
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.0]">
+        <Image resource="agarras"/>
+      </PartImage>
+      <!-- Subida até a meta de passos: arco do lado esquerdo e o escalador na ponta -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="225" endAngle="225">
+          <Transform target="endAngle" value="225 + clamp([STEP_PERCENT], 0, 100) * 0.9"/>
+          <Stroke color="[CONFIGURATION.accent.0]" thickness="7" cap="ROUND"/>
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="225" endAngle="225.5">
+          <Transform target="startAngle" value="225 + clamp([STEP_PERCENT], 0, 100) * 0.9"/>
+          <Transform target="endAngle" value="225 + 0.5 + clamp([STEP_PERCENT], 0, 100) * 0.9"/>
+          <Stroke color="#fff4eee2" thickness="11" cap="ROUND"/>
+        </Arc>
+      </PartDraw>
+      <!-- Data às 3 horas -->
+      <PartDraw x="286" y="208" width="80" height="34">
+        <RoundRectangle x="0" y="0" width="80" height="34" cornerRadiusX="17" cornerRadiusY="17">
+          <Fill color="#ff15171b"/>
+          <Stroke color="#ff3a3f47" thickness="2"/>
+        </RoundRectangle>
+      </PartDraw>
+      <PartText x="286" y="208" width="80" height="34">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff4eee2">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- Always On: só o contorno das agarras -->
+    <Group name="parede_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="parede_ambient"/>
+      </PartImage>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="74" y="190" width="96" height="70" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="96" height="70" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="39" y="8" width="18" height="18" tintColor="#ff9aa0a8">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="26" width="96" height="44">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff4eee2">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="96" height="54">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff4eee2">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="9" y="56" width="77" height="8">
+          <RoundRectangle x="0" y="0" width="77" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff30343b"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="77" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 77, 8, 77)"/>
+            <Fill color="[CONFIGURATION.accent.0]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="30" y="17" width="35" height="35" tintColor="#fff4eee2">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="30" y="17" width="35" height="35">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="199" y="296" width="52" height="52" slotId="1" displayName="espaco_1" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="52" height="52" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SMALL_IMAGE"/>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="0" y="0" width="52" height="52">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="10" y="10" width="32" height="32" tintColor="#fff4eee2">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="52" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#fff4eee2">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="52" height="52">
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="0" endAngle="18">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="30" endAngle="48">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="60" endAngle="78">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="90" endAngle="108">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="120" endAngle="138">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="150" endAngle="168">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="180" endAngle="198">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="210" endAngle="228">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="240" endAngle="258">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="270" endAngle="288">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="300" endAngle="318">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="330" endAngle="348">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Line startX="17.5" startY="26.0" endX="34.5" endY="26.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="26.0" startY="17.5" endX="26.0" endY="34.5">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+    <AnalogClock x="0" y="0" width="450" height="450">
+      <HourHand resource="hora" x="211" y="117" width="28" height="130" pivotX="0.5" pivotY="0.830769">
+        <Variant mode="AMBIENT" target="alpha" value="170"/>
+      </HourHand>
+      <MinuteHand resource="minuto" x="215" y="67" width="20" height="184" pivotX="0.5" pivotY="0.858696">
+        <Variant mode="AMBIENT" target="alpha" value="170"/>
+      </MinuteHand>
+      <SecondHand resource="segundo" x="217" y="41" width="16" height="224" pivotX="0.5" pivotY="0.821429" tintColor="[CONFIGURATION.accent.0]">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Sweep frequency="15"/>
+      </SecondHand>
+    </AnalogClock>
+    <!-- Eixo central: chapeleta do parafuso -->
+    <PartDraw x="214" y="214" width="22" height="22">
+      <Ellipse x="0" y="0" width="22" height="22">
+        <Fill color="[CONFIGURATION.accent.0]"/>
+      </Ellipse>
+      <Ellipse x="7" y="7" width="8" height="8">
+        <Fill color="#ff101114"/>
+      </Ellipse>
+    </PartDraw>
+  </Scene>
+</WatchFace>

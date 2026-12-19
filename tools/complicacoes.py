@@ -68,6 +68,11 @@ SLOTS = {
         dict(id=0, nome="Atalho de app", x=201, y=22, w=48, h=48, forma="app"),
         # entre as anilhas, acima da barra: para o widget do app de música
         dict(id=1, nome="Música", x=140, y=222, w=170, h=46, forma="pilula", padrao=("EMPTY", "EMPTY"), dica=True)]),
+    # Escalada (tools/escalada.py): widget às 9 e atalho de app às 6.
+    "escalada": dict(texto="#fff4eee2", icone="#ff9aa0a8", arco="[CONFIGURATION.accent.0]", trilho="#ff30343b",
+                     tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=74, y=190, w=96, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=1, nome="Atalho de app", x=199, y=296, w=52, h=52, forma="app")]),
 }
 
 
