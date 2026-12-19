@@ -1,0 +1,55 @@
+import com.google.android.wearable.watchface.validator.client.DwfValidatorFactory
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+import java.io.File
+
+/**
+ * Passa o APK "loja" de uma face pelo validador oficial do Watch Face Push e guarda,
+ * lado a lado, o APK (<face>.apk) e o token de validação (<face>_token.txt).
+ * O relógio só aceita instalar uma face pelo app se ela vier com esse token.
+ */
+abstract class ValidarFaceParaLoja : DefaultTask() {
+    /** Pasta onde o Android Gradle Plugin deixa o APK da variante lojaRelease. */
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val pastaDoApk: DirectoryProperty
+
+    /** Pacote do app da loja (io.github.gwf.faces): o token só vale para ele. */
+    @get:Input
+    abstract val pacoteDoApp: Property<String>
+
+    @get:Input
+    abstract val face: Property<String>
+
+    @get:OutputDirectory
+    abstract val saida: DirectoryProperty
+
+    @TaskAction
+    fun validar() {
+        val apk = pastaDoApk.get().asFile.listFiles { f -> f.extension == "apk" }?.singleOrNull()
+            ?: throw GradleException("Esperava um único APK em ${pastaDoApk.get().asFile}")
+
+        val resultado = DwfValidatorFactory.create().validate(apk, pacoteDoApp.get())
+        val falhas = resultado.failures()
+        if (falhas.isNotEmpty()) {
+            val texto = falhas.joinToString("\n") { "  - ${it.name()}: ${it.failureMessage()}" }
+            throw GradleException("A face ${face.get()} não passou no validador do Watch Face Push:\n$texto")
+        }
+        val token = resultado.validationToken()
+        if (token.isNullOrEmpty()) throw GradleException("O validador não gerou token para ${face.get()}")
+
+        val pasta = saida.get().asFile
+        pasta.deleteRecursively()
+        pasta.mkdirs()
+        apk.copyTo(File(pasta, "${face.get()}.apk"))
+        File(pasta, "${face.get()}_token.txt").writeText(token)
+    }
+}

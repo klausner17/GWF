@@ -15,6 +15,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "GWF"
 
+// App da loja: junta todas as faces num só aplicativo (pasta app/).
+include(":app")
+
 // Cada pasta em faces/ é uma face (um APK).
 file("faces").listFiles()
     ?.filter { File(it, "build.gradle.kts").exists() }
