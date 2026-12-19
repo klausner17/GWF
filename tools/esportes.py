@@ -596,7 +596,7 @@ def mtb():
     body = "\n".join([
         group("montanha",
               img("ceu", 0, 0, 450, 450),
-              par("serra_longe", -6), par("serra_meio", -13), par("serra_perto", -22),
+              par("serra_longe", -2), par("serra_meio", -4), par("serra_perto", -7),
               date(176, "#ffffe6d6", 22),
               stat("ic_coracao", 118, 384, "#ffff7a6a", "%s", HR, size=20, w=74, ic=20),
               stat("ic_passos", 192, 384, "#ffffd0a0", "%s", "[STEP_COUNT]", size=20, w=92, ic=20),
@@ -607,7 +607,7 @@ def mtb():
     xml = watchface("MTB: serras ao pôr do sol em camadas que se mexem quando você inclina o braço", body, font, cfg)
     f.write("MTB", "Digital, serra ao pôr do sol",
             "Mountain bike: serras em camadas ao pôr do sol, com pinheiros, pedras e uma trilha de terra que desce o "
-            "morro. Quando você inclina o braço as camadas se mexem em velocidades diferentes, dando profundidade. "
+            "morro. Quando você inclina o braço as camadas se mexem de leve, em velocidades diferentes, dando profundidade. "
             "Hora grande no céu (5 cores), batimentos, passos, bateria e, no alto, o atalho do seu app favorito. "
             "Na prévia, passe o mouse ou o dedo pelo relógio.", xml, strings, {"tilt": True})
 

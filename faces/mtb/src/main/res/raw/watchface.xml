@@ -34,15 +34,15 @@
         <Image resource="ceu"/>
       </PartImage>
       <PartImage x="-25" y="0" width="500" height="450">
-        <Gyro x="-6 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
+        <Gyro x="-2 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
         <Image resource="serra_longe"/>
       </PartImage>
       <PartImage x="-25" y="0" width="500" height="450">
-        <Gyro x="-13 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
+        <Gyro x="-4 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
         <Image resource="serra_meio"/>
       </PartImage>
       <PartImage x="-25" y="0" width="500" height="450">
-        <Gyro x="-22 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
+        <Gyro x="-7 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
         <Image resource="serra_perto"/>
       </PartImage>
       <PartText x="0" y="176" width="450" height="30">
