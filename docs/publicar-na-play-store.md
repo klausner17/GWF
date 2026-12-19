@@ -15,6 +15,11 @@ o app coloca essa face no relógio.
 - **Face nova entra sozinha:** toda pasta em `faces/` com `build.gradle.kts` entra no
   app no próximo build. Não precisa listar em lugar nenhum. O nome e a descrição
   vêm do `face.json`, e a miniatura vem do `preview.png`.
+- **Categorias:** a tela inicial mostra a face em uso, "Todas as faces" e as
+  categorias. Algumas saem sozinhas do `watchface.xml` (Analógicas, Digitais, Com
+  widgets, Troca de cor, Mexem com o pulso, Batimentos). As outras você escolhe no
+  `face.json`, em `"categories"`, por exemplo `["Esportivas", "Coloridas"]`. Uma
+  categoria nova aparece no menu sozinha.
 - A Órbita vem instalada junto com o app (troque em `gradle.properties`,
   `gwf.faceInicial`).
 - A cada build do GitHub Actions o número da versão sobe. Quando o app é atualizado

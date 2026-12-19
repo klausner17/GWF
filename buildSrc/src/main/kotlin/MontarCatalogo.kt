@@ -15,10 +15,22 @@ import java.io.File
 
 /**
  * Monta o catálogo que vai dentro do app da loja:
- *  - assets/faces/<face>.apk, <face>_token.txt, <face>.png (prévia) e <face>.json (nome e descrição)
+ *  - assets/faces/<face>.apk, <face>_token.txt, <face>.png (prévia) e <face>.json (nome, descrição
+ *    e as categorias escolhidas à mão em "categories")
+ *  - assets/faces/<face>_auto.txt: categorias descobertas no watchface.xml (analógica, widgets...)
  *  - assets/faces/catalogo.txt: a ordem das faces, uma por linha
  *  - assets/default_watchface.apk + res/values/wf_token.xml: a face que vem instalada com o app
  */
+/** Categorias que toda face ganha sozinha, conforme o que aparece no watchface.xml dela. */
+private val CATEGORIAS_AUTOMATICAS = listOf(
+    "<AnalogClock" to "Analógicas",
+    "<DigitalClock" to "Digitais",
+    "<ComplicationSlot" to "Com widgets",
+    "<ColorConfiguration" to "Troca de cor",
+    "<Gyro" to "Mexem com o pulso",
+    "HEART_RATE" to "Batimentos",
+)
+
 abstract class MontarCatalogo : DefaultTask() {
     @get:Input
     abstract val faces: ListProperty<String>
@@ -57,6 +69,9 @@ abstract class MontarCatalogo : DefaultTask() {
             pasta.resolve("src/main/res/drawable-nodpi/preview.png").takeIf { it.exists() }
                 ?.copyTo(File(destino, "$face.png"))
             pasta.resolve("face.json").takeIf { it.exists() }?.copyTo(File(destino, "$face.json"))
+            val xml = pasta.resolve("src/main/res/raw/watchface.xml").takeIf { it.exists() }?.readText().orEmpty()
+            val auto = CATEGORIAS_AUTOMATICAS.filter { (marca, _) -> marca in xml }.map { it.second }.distinct()
+            File(destino, "${face}_auto.txt").writeText(auto.joinToString("\n", postfix = "\n"))
         }
         File(destino, "catalogo.txt").writeText(lista.joinToString("\n", postfix = "\n"))
 

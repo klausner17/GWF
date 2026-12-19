@@ -20,6 +20,7 @@ data class Instalada(val slotId: String, val pacote: String, val versao: Long, v
 data class EstadoLoja(
     val carregando: Boolean = true,
     val faces: List<Face> = emptyList(),
+    val categorias: List<Pair<String, List<Face>>> = emptyList(),
     val instalada: Instalada? = null,
     /** id da face que está sendo instalada agora. */
     val instalando: String? = null,
@@ -37,7 +38,7 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val faces = withContext(Dispatchers.IO) { catalogo.carregar() }
-                _estado.update { it.copy(faces = faces) }
+                _estado.update { it.copy(faces = faces, categorias = catalogo.categorias(faces)) }
                 atualizarInstalada()
                 atualizarSeTiverVersaoNova()
             } catch (e: Exception) {
