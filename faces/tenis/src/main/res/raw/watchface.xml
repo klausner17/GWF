@@ -14,17 +14,17 @@
   </UserConfigurations>
   <BitmapFonts>
     <BitmapFont name="n">
-      <Character name="0" resource="n_0" width="64" height="92"/>
-      <Character name="1" resource="n_1" width="64" height="92"/>
-      <Character name="2" resource="n_2" width="64" height="92"/>
-      <Character name="3" resource="n_3" width="64" height="92"/>
-      <Character name="4" resource="n_4" width="64" height="92"/>
-      <Character name="5" resource="n_5" width="64" height="92"/>
-      <Character name="6" resource="n_6" width="64" height="92"/>
-      <Character name="7" resource="n_7" width="64" height="92"/>
-      <Character name="8" resource="n_8" width="64" height="92"/>
-      <Character name="9" resource="n_9" width="64" height="92"/>
-      <Character name=":" resource="n_dp" width="30" height="92"/>
+      <Character name="0" resource="n_0" width="47" height="66"/>
+      <Character name="1" resource="n_1" width="47" height="66"/>
+      <Character name="2" resource="n_2" width="47" height="66"/>
+      <Character name="3" resource="n_3" width="47" height="66"/>
+      <Character name="4" resource="n_4" width="47" height="66"/>
+      <Character name="5" resource="n_5" width="47" height="66"/>
+      <Character name="6" resource="n_6" width="47" height="66"/>
+      <Character name="7" resource="n_7" width="47" height="66"/>
+      <Character name="8" resource="n_8" width="47" height="66"/>
+      <Character name="9" resource="n_9" width="47" height="66"/>
+      <Character name=":" resource="n_dp" width="20" height="66"/>
     </BitmapFont>
   </BitmapFonts>
   <Scene backgroundColor="#ff000000">
@@ -40,16 +40,16 @@
         <Image resource="linhas"/>
       </PartImage>
       <PartImage x="0" y="0" width="30" height="30">
-        <Transform target="x" value="142 + abs(([SECOND_MILLISECOND] % 4) - 2) / 2 * 152"/>
-        <Transform target="y" value="58 + (1 - abs(([SECOND_MILLISECOND] % 4) - 2) / 2) * 300 + 4"/>
+        <Transform target="x" value="88"/>
+        <Transform target="y" value="62 + (1 - abs(([SECOND_MILLISECOND] % 4) - 2) / 2) * 300 + 4"/>
         <Image resource="bola_sombra"/>
       </PartImage>
       <PartImage x="0" y="0" width="30" height="30">
-        <Transform target="x" value="142 + abs(([SECOND_MILLISECOND] % 4) - 2) / 2 * 152"/>
-        <Transform target="y" value="58 + (1 - abs(([SECOND_MILLISECOND] % 4) - 2) / 2) * 300 - 14 * abs(sin([SECOND_MILLISECOND] * 3.14159 / 2))"/>
+        <Transform target="x" value="88"/>
+        <Transform target="y" value="62 + (1 - abs(([SECOND_MILLISECOND] % 4) - 2) / 2) * 300 - 14 * abs(sin([SECOND_MILLISECOND] * 3.14159 / 2))"/>
         <Image resource="bola"/>
       </PartImage>
-      <PartImage x="100" y="128" width="250" height="92">
+      <PartImage x="128" y="132" width="194" height="80">
         <Image resource="painel"/>
       </PartImage>
       <PartText x="0" y="92" width="450" height="30">
@@ -88,13 +88,13 @@
       </PartText>
     </Group>
     <DigitalClock x="0" y="0" width="450" height="450">
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="100" y="130" width="250" height="88" tintColor="#ffffffff">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="128" y="139" width="194" height="66" tintColor="#ffffffff">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <BitmapFont family="n" size="88"/>
+        <BitmapFont family="n" size="66"/>
       </TimeText>
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="130" width="450" height="88" alpha="0">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="139" width="450" height="66" alpha="0">
         <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Font family="SYNC_TO_DEVICE" size="80" weight="THIN" color="#ff9a9a9a"/>
+        <Font family="SYNC_TO_DEVICE" size="72" weight="THIN" color="#ff9a9a9a"/>
       </TimeText>
     </DigitalClock>
     <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->

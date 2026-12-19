@@ -329,7 +329,7 @@ def corrida():
     hsize = f.save(glow, "corredor")
     icons(f)
 
-    font = f.digits("InterDisplay-BlackItalic.otf", 86, 100, shadow=3)
+    font = f.digits("InterDisplay-BlackItalic.otf", 70, 82, shadow=3)
     cfg, strings = colors("accent", "cor_destaque", [
         ("cor_laranja", "Laranja", "#ffff8a1f"), ("cor_limao", "Limão", "#ffc6f03a"),
         ("cor_ciano", "Ciano", "#ff3fd8ff"), ("cor_rosa", "Rosa", "#ffff5a9e"), ("cor_branco", "Branco", "#ffffffff")])
@@ -346,17 +346,17 @@ def corrida():
           <Stroke color="''' + A + '''" thickness="6" cap="ROUND"/>
         </Arc>
       </PartDraw>''',
-              date(108, "#ffd8e0d8", 22),
-              stat("ic_coracao", 104, 270, "#ffff5a5a", "%s", HR, w=86),
-              stat("ic_passos", 190, 270, A, "%s", "[STEP_COUNT]", w=104),
-              stat("ic_bateria", 300, 270, "#ffd8e0d8", "%s%%", "[BATTERY_PERCENT]", size=18, w=70, ic=20)),
+              date(120, "#ffd8e0d8", 22),
+              stat("ic_coracao", 118, 262, "#ffff5a5a", "%s", HR, size=20, w=72, ic=20),
+              stat("ic_passos", 192, 262, A, "%s", "[STEP_COUNT]", size=20, w=88, ic=20),
+              stat("ic_bateria", 282, 262, "#ffd8e0d8", "%s%%", "[BATTERY_PERCENT]", size=17, w=60, ic=18)),
         f'''    <AnalogClock x="0" y="0" width="450" height="450">
       <SecondHand resource="corredor" x="{225 - hsize[0] // 2}" y="{225 - hsize[1]}" width="{hsize[0]}" height="{hsize[1]}" pivotX="0.5" pivotY="1" tintColor="{A}">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
         <Sweep frequency="15"/>
       </SecondHand>
     </AnalogClock>''',
-        clock(0, 152, 450, 100, "n", 100, "#ffffffff", amb_size=90),
+        clock(0, 160, 450, 82, "n", 82, "#ffffffff", amb_size=76),
         SLOT_MARK,
     ])
     xml = watchface("Corrida: pista de atletismo, um corredor dá uma volta por minuto e o anel mostra a meta de passos",
@@ -465,7 +465,7 @@ def ciclismo():
         d.arc([k(C - 168), k(C - 168), k(C + 168), k(C + 168)], a0 - 90 + 1, a1 - 90 - 1, fill=col + (255,), width=k(9))
     f.save(bg, "asfalto")
 
-    # coroa (engrenagem) que gira uma vez por minuto
+    # coroa (engrenagem) na borda
     ring = canvas()
     d = ImageDraw.Draw(ring)
     teeth = 48
@@ -493,7 +493,7 @@ def ciclismo():
     f.save(mk, "marcador")
     icons(f)
 
-    font = f.digits("InterDisplay-ExtraBoldItalic.otf", 100, 110, shadow=3)
+    font = f.digits("InterDisplay-ExtraBoldItalic.otf", 80, 90, shadow=3)
     cfg, strings = colors("accent", "cor_destaque", [
         ("cor_branco", "Branco", "#ffffffff #ffffffff"), ("cor_dourado", "Dourado", "#ffffe08a #ffffcf6a"),
         ("cor_vermelho", "Vermelho", "#ffff7466 #ffff6a5a"), ("cor_azul", "Azul", "#ff8cc4ff #ff7ab0ff"),
@@ -504,24 +504,19 @@ def ciclismo():
     body = "\n".join([
         group("estrada",
               img("asfalto", 0, 0, 450, 450),
+              img("coroa", 0, 0, 450, 450, "[CONFIGURATION.accent.1]"),
               img("marcador", 214, 46, 22, 22, None,
                   f'\n        <Transform target="x" value="214 + 168 * sin({th})"/>'
                   f'\n        <Transform target="y" value="46 + 168 - 168 * cos({th})"/>'),
               stat("ic_coracao", 176, 84, "#ffff6a6a", "%s bpm", HR, size=22, w=120),
               date(356, "#ffb8bcc4", 20)),
-        f'''    <AnalogClock x="0" y="0" width="450" height="450">
-      <SecondHand resource="coroa" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" tintColor="[CONFIGURATION.accent.1]">
-        <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <Sweep frequency="15"/>
-      </SecondHand>
-    </AnalogClock>''',
-        clock(0, 128, 450, 110, "n", 110, A, amb_size=94),
+        clock(0, 140, 450, 90, "n", 90, A, amb_size=80),
         SLOT_MARK,
     ])
-    xml = watchface("Ciclismo: coroa de bicicleta que gira com os segundos e marcador nas zonas de batimento", body, font, cfg)
+    xml = watchface("Ciclismo: coroa de bicicleta na borda e marcador nas zonas de batimento", body, font, cfg)
     f.write("Ciclismo", "Digital, coroa e zonas de batimento",
-            "A borda é uma coroa de bicicleta que gira uma volta por minuto, como se você estivesse pedalando. No alto, "
-            "um marcador corre pelas 5 zonas de batimento (azul até vermelho) conforme o coração acelera. Hora grande "
+            "A borda é uma coroa de bicicleta. No alto, "
+            "um marcador corre pelas 5 zonas de batimento (azul até vermelho) conforme o coração acelera. Hora "
             "em itálico, 2 widgets que você escolhe (como bateria e pôr do sol) e, no meio, o atalho do seu app favorito. "
             "Tem 5 cores para a hora e a coroa, incluindo dourado.", xml, strings)
 
@@ -574,14 +569,14 @@ def mtb():
             pts = []
             for i in range(60):
                 tt = i / 59
-                x = 40 + tt * 420
-                y = 452 - tt * 90 + 22 * math.sin(tt * 9)
+                x = 380 + tt * 110
+                y = 460 - tt * 110 + 8 * math.sin(tt * 7)
                 pts.append((k(x), k(y)))
             dd.line(pts, fill=(150, 98, 64, 255), width=k(9), joint="curve")
             dd.line(pts, fill=(185, 125, 80, 255), width=k(3), joint="curve")
         if rocks:
             for _ in range(10):
-                x, y = r2.uniform(20, LW - 20), r2.uniform(395, 445)
+                x, y = r2.choice([r2.uniform(20, 120), r2.uniform(400, LW - 20)]), r2.uniform(395, 445)
                 rr = r2.uniform(3, 8)
                 dd.ellipse([k(x - rr * 1.4), k(y - rr), k(x + rr * 1.4), k(y + rr * 0.5)], fill=(52, 38, 44, 255))
         return im
@@ -590,7 +585,7 @@ def mtb():
     f.save(layer(44, 352, 20, 3, (30, 20, 30, 255), trees=10, trail=True, rocks=True), "serra_perto")
     icons(f)
 
-    font = f.digits("InterDisplay-BlackItalic.otf", 92, 104, shadow=5)
+    font = f.digits("InterDisplay-BlackItalic.otf", 76, 88, shadow=5)
     cfg, strings = colors("accent", "cor_hora", [
         ("cor_branco", "Branco", "#ffffffff"), ("cor_ambar", "Âmbar", "#ffffc977"), ("cor_rosa", "Rosa", "#ffffa6c8"),
         ("cor_lavanda", "Lavanda", "#ffd2c2ff"), ("cor_menta", "Menta", "#ffa8f5d0")])
@@ -602,11 +597,11 @@ def mtb():
         group("montanha",
               img("ceu", 0, 0, 450, 450),
               par("serra_longe", -6), par("serra_meio", -13), par("serra_perto", -22),
-              date(180, "#ffffe6d6", 22),
+              date(176, "#ffffe6d6", 22),
               stat("ic_coracao", 118, 384, "#ffff7a6a", "%s", HR, size=20, w=74, ic=20),
               stat("ic_passos", 192, 384, "#ffffd0a0", "%s", "[STEP_COUNT]", size=20, w=92, ic=20),
               stat("ic_bateria", 286, 384, "#ffe8d8d0", "%s%%", "[BATTERY_PERCENT]", size=17, w=64, ic=18)),
-        clock(0, 74, 450, 104, "n", 104, "[CONFIGURATION.accent.0]", amb_size=88, amb_y=150),
+        clock(0, 84, 450, 88, "n", 88, "[CONFIGURATION.accent.0]", amb_size=76, amb_y=150),
         SLOT_MARK,
     ])
     xml = watchface("MTB: serras ao pôr do sol em camadas que se mexem quando você inclina o braço", body, font, cfg)
@@ -781,6 +776,9 @@ def natacao():
             dr.ellipse([k(x - 6.5), k(y - 5), k(x + 6.5), k(y + 5)], fill=col + (255,))
             dr.ellipse([k(x - 4), k(y - 3.5), k(x + 1), k(y - 0.5)], fill=(255, 255, 255, 140))
     f.save(rope, "cordas")
+    placa = canvas(300, 76)
+    ImageDraw.Draw(placa).rounded_rectangle([0, 0, k(300), k(76)], radius=k(18), fill=(6, 30, 58, 215))
+    f.save(placa, "placa")
 
     # nadador visto de cima (touca, braçada e espuma); dois sentidos
     sw = canvas(80, 44)
@@ -800,9 +798,9 @@ def natacao():
     f.save(spl.transpose(Image.FLIP_LEFT_RIGHT).transpose(Image.FLIP_TOP_BOTTOM), "nadador_volta")
     icons(f)
 
-    font = f.digits("InterDisplay-Bold.otf", 80, 86, shadow=4)
+    font = f.digits("InterDisplay-Bold.otf", 70, 80)
     cfg, strings = colors("accent", "cor_touca", [
-        ("cor_branco", "Branca", "#ffffffff"), ("cor_amarelo", "Amarela", "#ffffe14a"),
+        ("cor_amarelo", "Amarela", "#ffffe14a"), ("cor_branco", "Branca", "#ffffffff"),
         ("cor_laranja", "Laranja", "#ffff8a3a"), ("cor_rosa", "Rosa", "#ffff7ab8"), ("cor_verde", "Verde", "#ff7af0a0")])
     strings[0] = ("cor_touca", "Cor da touca")
     s = "[SECOND_MILLISECOND]"
@@ -819,18 +817,19 @@ def natacao():
               img("nadador_volta", 38, 292, 80, 44, "[CONFIGURATION.accent.0]",
                   f'\n        <Transform target="x" value="{x}"/>\n        <Transform target="alpha" value="clamp(({s} - 30) * 1000, 0, 255)"/>'),
               img("cordas", 0, 0, 450, 450),
+              img("placa", 75, 188, 300, 76),
               date(104, "#ffffffff", 22, "BOLD", w=210, x=88),
               stat("ic_coracao", 250, 104, "#ffffffff", "%s", HR, size=22, w=90),
               stat("ic_passos", 140, 374, "#ffffffff", "%s", "[STEP_COUNT]", size=19, w=96, ic=19),
               stat("ic_bateria", 240, 374, "#ffffffff", "%s%%", "[BATTERY_PERCENT]", size=19, w=80, ic=20)),
-        clock(0, 182, 450, 86, "n", 86, "#ffffffff", amb_size=80),
+        clock(0, 186, 450, 80, "n", 80, "[CONFIGURATION.accent.0]", amb_size=76),
         SLOT_MARK,
     ])
     xml = watchface("Natação: piscina vista de cima, raias, reflexos na água e um nadador que vai e volta", body, font, cfg)
     f.write("Natação", "Digital, piscina vista de cima",
             "Uma piscina vista de cima com cordas de raia coloridas, faixas pretas no fundo e reflexos de luz na água "
             "que mudam quando você inclina o braço. Um nadador atravessa a raia em 30 segundos e volta nos outros 30. "
-            "Hora no meio da raia central, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de "
+            "Hora num placar escuro no meio da raia central, na cor da touca, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de "
             "cima. Tem 5 cores de touca.",
             xml, strings, {"tilt": True})
 
@@ -884,12 +883,12 @@ def tenis():
     ImageDraw.Draw(bshadow).ellipse([k(6), k(8), k(26), k(24)], fill=(0, 0, 0, 120))
     f.save(blur(bshadow, k(3)), "bola_sombra")
     f.save(ball, "bola")
-    panel = canvas(250, 92)
-    ImageDraw.Draw(panel).rounded_rectangle([0, 0, k(250), k(92)], radius=k(22), fill=(14, 26, 22, 220))
+    panel = canvas(194, 80)
+    ImageDraw.Draw(panel).rounded_rectangle([0, 0, k(194), k(80)], radius=k(20), fill=(14, 26, 22, 220))
     f.save(panel, "painel")
     icons(f)
 
-    font = f.digits("InterDisplay-ExtraBold.otf", 84, 92, shadow=4)
+    font = f.digits("InterDisplay-ExtraBold.otf", 58, 66, shadow=3)
     cfg, strings = colors("superficie", "cor_superficie", [
         ("cor_saibro", "Saibro", "#ffe07a46 #ffc8643a"), ("cor_grama", "Grama", "#ff74c457 #ff5aa84a"),
         ("cor_dura_azul", "Dura azul", "#ff4b8ee0 #ff4fa070"), ("cor_dura_verde", "Dura verde", "#ff4fae78 #ff3f6fa0"),
@@ -898,8 +897,8 @@ def tenis():
     s = "[SECOND_MILLISECOND]"
     p = f"abs(({s} % 4) - 2) / 2"     # 1 → 0 → 1 a cada 4 s: a bola cruza a quadra e volta
     hop = f"abs(sin({s} * 3.14159 / 2))"   # pulinho no ar entre os quiques
-    bx = f"142 + {p} * 152"
-    by = f"58 + (1 - {p}) * 300"
+    bx = "88"
+    by = f"62 + (1 - {p}) * 300"
     body = "\n".join([
         group("quadra",
               img("entorno", 0, 0, 450, 450, "[CONFIGURATION.superficie.1]"),
@@ -909,17 +908,17 @@ def tenis():
                   f'\n        <Transform target="x" value="{bx}"/>\n        <Transform target="y" value="{by} + 4"/>'),
               img("bola", 0, 0, 30, 30, None,
                   f'\n        <Transform target="x" value="{bx}"/>\n        <Transform target="y" value="{by} - 14 * {hop}"/>'),
-              img("painel", 100, 128, 250, 92),
+              img("painel", 128, 132, 194, 80),
               date(92, "#ffffffff", 20, "BOLD"),
               text(0, 236, 450, 26, 16, "BOLD", "#ffffffff", "SET %s", "clamp(floor([HOUR_0_23] / 6) + 1, 1, 4)"),
               stat("ic_coracao", 132, 296, "#ffffffff", "%s", HR, size=20, w=76, ic=20),
               stat("ic_passos", 222, 296, "#ffffffff", "%s", "[STEP_COUNT]", size=20, w=100, ic=20)),
-        clock(100, 130, 250, 88, "n", 88, "#ffffffff", amb_size=80),
+        clock(128, 139, 194, 66, "n", 66, "#ffffffff", amb_size=72),
         SLOT_MARK,
     ])
     xml = watchface("Tênis: quadra vista de cima com a bola cruzando a rede e piso que muda de cor", body, font, cfg)
     f.write("Tênis", "Digital, quadra vista de cima",
-            "Uma quadra de tênis vista de cima, com a rede no meio e a bola cruzando de um lado para o outro a cada "
+            "Uma quadra de tênis vista de cima, com a rede no meio e a bola indo e voltando pelo corredor lateral a cada "
             "2 segundos. A hora fica num placar escuro, com o set do dia (um a cada 6 horas), batimentos, passos e o "
             "atalho do seu app favorito. "
             "Dá para trocar o piso: saibro, grama, dura azul, dura verde ou roxa.", xml, strings)

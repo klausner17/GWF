@@ -14,17 +14,17 @@
   </UserConfigurations>
   <BitmapFonts>
     <BitmapFont name="n">
-      <Character name="0" resource="n_0" width="75" height="104"/>
-      <Character name="1" resource="n_1" width="75" height="104"/>
-      <Character name="2" resource="n_2" width="75" height="104"/>
-      <Character name="3" resource="n_3" width="75" height="104"/>
-      <Character name="4" resource="n_4" width="75" height="104"/>
-      <Character name="5" resource="n_5" width="75" height="104"/>
-      <Character name="6" resource="n_6" width="75" height="104"/>
-      <Character name="7" resource="n_7" width="75" height="104"/>
-      <Character name="8" resource="n_8" width="75" height="104"/>
-      <Character name="9" resource="n_9" width="75" height="104"/>
-      <Character name=":" resource="n_dp" width="33" height="104"/>
+      <Character name="0" resource="n_0" width="63" height="88"/>
+      <Character name="1" resource="n_1" width="63" height="88"/>
+      <Character name="2" resource="n_2" width="63" height="88"/>
+      <Character name="3" resource="n_3" width="63" height="88"/>
+      <Character name="4" resource="n_4" width="63" height="88"/>
+      <Character name="5" resource="n_5" width="63" height="88"/>
+      <Character name="6" resource="n_6" width="63" height="88"/>
+      <Character name="7" resource="n_7" width="63" height="88"/>
+      <Character name="8" resource="n_8" width="63" height="88"/>
+      <Character name="9" resource="n_9" width="63" height="88"/>
+      <Character name=":" resource="n_dp" width="27" height="88"/>
     </BitmapFont>
   </BitmapFonts>
   <Scene backgroundColor="#ff000000">
@@ -45,7 +45,7 @@
         <Gyro x="-22 * clamp([ACCELEROMETER_ANGLE_X], -40, 40) / 40"/>
         <Image resource="serra_perto"/>
       </PartImage>
-      <PartText x="0" y="180" width="450" height="30">
+      <PartText x="0" y="176" width="450" height="30">
         <Text align="CENTER">
           <Font family="SYNC_TO_DEVICE" size="22" weight="SEMI_BOLD" color="#ffffe6d6">
             <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
@@ -84,13 +84,13 @@
       </PartText>
     </Group>
     <DigitalClock x="0" y="0" width="450" height="450">
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="74" width="450" height="104" tintColor="[CONFIGURATION.accent.0]">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="84" width="450" height="88" tintColor="[CONFIGURATION.accent.0]">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <BitmapFont family="n" size="104"/>
+        <BitmapFont family="n" size="88"/>
       </TimeText>
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="150" width="450" height="104" alpha="0">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="150" width="450" height="88" alpha="0">
         <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Font family="SYNC_TO_DEVICE" size="88" weight="THIN" color="#ff9a9a9a"/>
+        <Font family="SYNC_TO_DEVICE" size="76" weight="THIN" color="#ff9a9a9a"/>
       </TimeText>
     </DigitalClock>
     <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->

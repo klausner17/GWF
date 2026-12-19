@@ -5,8 +5,8 @@
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
   <UserConfigurations>
     <ColorConfiguration id="accent" displayName="cor_touca" defaultValue="0">
-      <ColorOption id="0" displayName="cor_branco" colors="#ffffffff"/>
-      <ColorOption id="1" displayName="cor_amarelo" colors="#ffffe14a"/>
+      <ColorOption id="0" displayName="cor_amarelo" colors="#ffffe14a"/>
+      <ColorOption id="1" displayName="cor_branco" colors="#ffffffff"/>
       <ColorOption id="2" displayName="cor_laranja" colors="#ffff8a3a"/>
       <ColorOption id="3" displayName="cor_rosa" colors="#ffff7ab8"/>
       <ColorOption id="4" displayName="cor_verde" colors="#ff7af0a0"/>
@@ -14,17 +14,17 @@
   </UserConfigurations>
   <BitmapFonts>
     <BitmapFont name="n">
-      <Character name="0" resource="n_0" width="60" height="86"/>
-      <Character name="1" resource="n_1" width="60" height="86"/>
-      <Character name="2" resource="n_2" width="60" height="86"/>
-      <Character name="3" resource="n_3" width="60" height="86"/>
-      <Character name="4" resource="n_4" width="60" height="86"/>
-      <Character name="5" resource="n_5" width="60" height="86"/>
-      <Character name="6" resource="n_6" width="60" height="86"/>
-      <Character name="7" resource="n_7" width="60" height="86"/>
-      <Character name="8" resource="n_8" width="60" height="86"/>
-      <Character name="9" resource="n_9" width="60" height="86"/>
-      <Character name=":" resource="n_dp" width="28" height="86"/>
+      <Character name="0" resource="n_0" width="54" height="80"/>
+      <Character name="1" resource="n_1" width="54" height="80"/>
+      <Character name="2" resource="n_2" width="54" height="80"/>
+      <Character name="3" resource="n_3" width="54" height="80"/>
+      <Character name="4" resource="n_4" width="54" height="80"/>
+      <Character name="5" resource="n_5" width="54" height="80"/>
+      <Character name="6" resource="n_6" width="54" height="80"/>
+      <Character name="7" resource="n_7" width="54" height="80"/>
+      <Character name="8" resource="n_8" width="54" height="80"/>
+      <Character name="9" resource="n_9" width="54" height="80"/>
+      <Character name=":" resource="n_dp" width="25" height="80"/>
     </BitmapFont>
   </BitmapFonts>
   <Scene backgroundColor="#ff000000">
@@ -50,6 +50,9 @@
       </PartImage>
       <PartImage x="0" y="0" width="450" height="450">
         <Image resource="cordas"/>
+      </PartImage>
+      <PartImage x="75" y="188" width="300" height="76">
+        <Image resource="placa"/>
       </PartImage>
       <PartText x="88" y="104" width="210" height="30">
         <Text align="CENTER">
@@ -90,13 +93,13 @@
       </PartText>
     </Group>
     <DigitalClock x="0" y="0" width="450" height="450">
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="182" width="450" height="86" tintColor="#ffffffff">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="186" width="450" height="80" tintColor="[CONFIGURATION.accent.0]">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <BitmapFont family="n" size="86"/>
+        <BitmapFont family="n" size="80"/>
       </TimeText>
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="182" width="450" height="86" alpha="0">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="186" width="450" height="80" alpha="0">
         <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Font family="SYNC_TO_DEVICE" size="80" weight="THIN" color="#ff9a9a9a"/>
+        <Font family="SYNC_TO_DEVICE" size="76" weight="THIN" color="#ff9a9a9a"/>
       </TimeText>
     </DigitalClock>
     <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->

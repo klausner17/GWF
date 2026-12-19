@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ciclismo: coroa de bicicleta que gira com os segundos e marcador nas zonas de batimento. Gerado por tools/esportes.py (não edite à mão). -->
+<!-- Ciclismo: coroa de bicicleta na borda e marcador nas zonas de batimento. Gerado por tools/esportes.py (não edite à mão). -->
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
@@ -14,17 +14,17 @@
   </UserConfigurations>
   <BitmapFonts>
     <BitmapFont name="n">
-      <Character name="0" resource="n_0" width="78" height="110"/>
-      <Character name="1" resource="n_1" width="78" height="110"/>
-      <Character name="2" resource="n_2" width="78" height="110"/>
-      <Character name="3" resource="n_3" width="78" height="110"/>
-      <Character name="4" resource="n_4" width="78" height="110"/>
-      <Character name="5" resource="n_5" width="78" height="110"/>
-      <Character name="6" resource="n_6" width="78" height="110"/>
-      <Character name="7" resource="n_7" width="78" height="110"/>
-      <Character name="8" resource="n_8" width="78" height="110"/>
-      <Character name="9" resource="n_9" width="78" height="110"/>
-      <Character name=":" resource="n_dp" width="36" height="110"/>
+      <Character name="0" resource="n_0" width="64" height="90"/>
+      <Character name="1" resource="n_1" width="64" height="90"/>
+      <Character name="2" resource="n_2" width="64" height="90"/>
+      <Character name="3" resource="n_3" width="64" height="90"/>
+      <Character name="4" resource="n_4" width="64" height="90"/>
+      <Character name="5" resource="n_5" width="64" height="90"/>
+      <Character name="6" resource="n_6" width="64" height="90"/>
+      <Character name="7" resource="n_7" width="64" height="90"/>
+      <Character name="8" resource="n_8" width="64" height="90"/>
+      <Character name="9" resource="n_9" width="64" height="90"/>
+      <Character name=":" resource="n_dp" width="28" height="90"/>
     </BitmapFont>
   </BitmapFonts>
   <Scene backgroundColor="#ff000000">
@@ -32,6 +32,9 @@
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <PartImage x="0" y="0" width="450" height="450">
         <Image resource="asfalto"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="coroa"/>
       </PartImage>
       <PartImage x="214" y="46" width="22" height="22">
         <Transform target="x" value="214 + 168 * sin((-110 + clamp((round([HEART_RATE]) - 60) / 130, 0, 1) * 220) * 3.14159 / 180)"/>
@@ -56,20 +59,14 @@
         </Text>
       </PartText>
     </Group>
-    <AnalogClock x="0" y="0" width="450" height="450">
-      <SecondHand resource="coroa" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" tintColor="[CONFIGURATION.accent.1]">
-        <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <Sweep frequency="15"/>
-      </SecondHand>
-    </AnalogClock>
     <DigitalClock x="0" y="0" width="450" height="450">
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="128" width="450" height="110" tintColor="[CONFIGURATION.accent.0]">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="140" width="450" height="90" tintColor="[CONFIGURATION.accent.0]">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
-        <BitmapFont family="n" size="110"/>
+        <BitmapFont family="n" size="90"/>
       </TimeText>
-      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="128" width="450" height="110" alpha="0">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="140" width="450" height="90" alpha="0">
         <Variant mode="AMBIENT" target="alpha" value="255"/>
-        <Font family="SYNC_TO_DEVICE" size="94" weight="THIN" color="#ff9a9a9a"/>
+        <Font family="SYNC_TO_DEVICE" size="80" weight="THIN" color="#ff9a9a9a"/>
       </TimeText>
     </DigitalClock>
     <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->

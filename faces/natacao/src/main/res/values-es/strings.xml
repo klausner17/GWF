@@ -2,8 +2,8 @@
 <resources>
   <string name="watch_face_name">Natación</string>
   <string name="cor_touca">Color del gorro</string>
-  <string name="cor_branco">Blanco</string>
   <string name="cor_amarelo">Amarillo</string>
+  <string name="cor_branco">Blanco</string>
   <string name="cor_laranja">Naranja</string>
   <string name="cor_rosa">Rosa</string>
   <string name="cor_verde">Verde</string>

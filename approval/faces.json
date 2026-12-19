@@ -87,7 +87,7 @@
     "id": "ciclismo",
     "name": "Ciclismo",
     "style": "Digital, coroa e zonas de batimento",
-    "description": "A borda é uma coroa de bicicleta que gira uma volta por minuto, como se você estivesse pedalando. No alto, um marcador corre pelas 5 zonas de batimento (azul até vermelho) conforme o coração acelera. Hora grande em itálico, 2 widgets que você escolhe (como bateria e pôr do sol) e, no meio, o atalho do seu app favorito. Tem 5 cores para a hora e a coroa, incluindo dourado.",
+    "description": "A borda é uma coroa de bicicleta. No alto, um marcador corre pelas 5 zonas de batimento (azul até vermelho) conforme o coração acelera. Hora em itálico, 2 widgets que você escolhe (como bateria e pôr do sol) e, no meio, o atalho do seu app favorito. Tem 5 cores para a hora e a coroa, incluindo dourado.",
     "categories": [
       "Esportivas"
     ],
@@ -226,15 +226,15 @@
     "id": "natacao",
     "name": "Natação",
     "style": "Digital, piscina vista de cima",
-    "description": "Uma piscina vista de cima com cordas de raia coloridas, faixas pretas no fundo e reflexos de luz na água que mudam quando você inclina o braço. Um nadador atravessa a raia em 30 segundos e volta nos outros 30. Hora no meio da raia central, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de cima. Tem 5 cores de touca.",
+    "description": "Uma piscina vista de cima com cordas de raia coloridas, faixas pretas no fundo e reflexos de luz na água que mudam quando você inclina o braço. Um nadador atravessa a raia em 30 segundos e volta nos outros 30. Hora num placar escuro no meio da raia central, na cor da touca, data, batimentos, passos, bateria e o atalho do seu app favorito na raia de cima. Tem 5 cores de touca.",
     "tilt": true,
     "categories": [
       "Esportivas"
     ],
     "colorNames": {
       "cor_touca": "Cor da touca",
-      "cor_branco": "Branca",
       "cor_amarelo": "Amarela",
+      "cor_branco": "Branca",
       "cor_laranja": "Laranja",
       "cor_rosa": "Rosa",
       "cor_verde": "Verde"
@@ -322,7 +322,7 @@
     "id": "tenis",
     "name": "Tênis",
     "style": "Digital, quadra vista de cima",
-    "description": "Uma quadra de tênis vista de cima, com a rede no meio e a bola cruzando de um lado para o outro a cada 2 segundos. A hora fica num placar escuro, com o set do dia (um a cada 6 horas), batimentos, passos e o atalho do seu app favorito. Dá para trocar o piso: saibro, grama, dura azul, dura verde ou roxa.",
+    "description": "Uma quadra de tênis vista de cima, com a rede no meio e a bola indo e voltando pelo corredor lateral a cada 2 segundos. A hora fica num placar escuro, com o set do dia (um a cada 6 horas), batimentos, passos e o atalho do seu app favorito. Dá para trocar o piso: saibro, grama, dura azul, dura verde ou roxa.",
     "categories": [
       "Esportivas"
     ],
