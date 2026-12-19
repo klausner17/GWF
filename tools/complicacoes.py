@@ -79,13 +79,17 @@ SLOTS = {
         dict(id=0, nome="Esquerda", x=104, y=282, w=112, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Direita", x=234, y=282, w=112, h=74, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
         dict(id=2, nome="Atalho de app", x=201, y=366, w=48, h=48, forma="app")]),
+    # Arcos (tools/arcos.py): minimalista, 1 widget embaixo da hora.
+    "arcos": dict(texto="#ffe8e8ea", icone="#ff8c9098", arco="[CONFIGURATION.accent.0]", trilho="#ff25272c",
+                  tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=175, y=284, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
 }
 
 
 # Nomes dos espaços em inglês e espanhol (só para faces que têm values-en/ e values-es/).
 NOMES = {"Esquerda": ("Left", "Izquierda"), "Direita": ("Right", "Derecha"),
          "Atalho de app": ("App shortcut", "Acceso directo"), "Música": ("Music", "Música"),
-         "Anel": ("Ring", "Anillo")}
+         "Anel": ("Ring", "Anillo"), "Embaixo": ("Bottom", "Abajo")}
 
 
 def texto(x, y, w, h, tam, peso, cor, expr, align="CENTER"):

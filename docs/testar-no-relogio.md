@@ -26,6 +26,7 @@ Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main
 | Vidro | [vidro-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/vidro-debug.apk) |
 | Escalada | [escalada-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/escalada-debug.apk) |
 | Embarque | [embarque-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/embarque-debug.apk) |
+| Arcos | [arcos-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/arcos-debug.apk) |
 
 Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
 
@@ -95,7 +96,7 @@ Para atualizar uma face que já está instalada, use `adb install -r orbita-debu
 
 1. Toque e segure no mostrador atual.
 2. Deslize até o fim e toque em **+ Adicionar mostrador**.
-3. Procure a face (Órbita, Maré, Pulso, Código, Costa Neon, Bloco, Vidro, Pista, Bolhas, Tazo, Alien, Breu, Escalada ou Embarque) e toque nela.
+3. Procure a face (Órbita, Maré, Pulso, Código, Costa Neon, Bloco, Vidro, Pista, Bolhas, Tazo, Alien, Breu, Escalada, Embarque ou Arcos) e toque nela.
 
 Também dá para escolher pelo app **Galaxy Wearable** no celular, em *Mostradores*.
 
@@ -117,7 +118,7 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos
 ```
 
 ## Trocar a cor
