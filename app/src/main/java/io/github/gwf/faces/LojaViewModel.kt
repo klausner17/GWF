@@ -24,8 +24,11 @@ data class EstadoLoja(
     val instalada: Instalada? = null,
     /** id da face que está sendo instalada agora. */
     val instalando: String? = null,
-    val mensagem: String? = null
+    /** Erro da última tentativa e de qual face (null = erro ao abrir o app). */
+    val erro: Erro? = null
 )
+
+data class Erro(val faceId: String?, val texto: String)
 
 class LojaViewModel(app: Application) : AndroidViewModel(app) {
     private val catalogo = Catalogo(app)
@@ -51,6 +54,12 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Relê do relógio o que está instalado (ex.: a pessoa aplicou a face à mão e voltou). */
+    fun recarregar() {
+        if (_estado.value.carregando || _estado.value.instalando != null) return
+        viewModelScope.launch { runCatching { atualizarInstalada() } }
+    }
+
     /**
      * Coloca a face no relógio. O Wear OS 6 dá um só espaço por app: se outra face do app
      * já está lá, ela é substituída no mesmo espaço (e, se estava em uso, a nova já entra em uso).
@@ -59,7 +68,7 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
     fun usar(face: Face, podeAtivar: Boolean) {
         if (_estado.value.instalando != null) return
         viewModelScope.launch {
-            _estado.update { it.copy(instalando = face.id, mensagem = null) }
+            _estado.update { it.copy(instalando = face.id, erro = null) }
             try {
                 val atual = _estado.value.instalada
                 val slotId = when {
@@ -67,16 +76,12 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
                     atual.pacote == face.pacote -> atual.slotId
                     else -> substituir(atual.slotId, face)
                 }
-                val texto = when {
-                    push.isWatchFaceActive(face.pacote) -> app().getString(R.string.ativada)
-                    podeAtivar && ativarPeloApp(slotId) -> app().getString(R.string.ativada)
-                    else -> app().getString(R.string.ative_manual, face.nome)
-                }
+                // O estado (em uso ou só instalada) vem do próprio relógio, em atualizarInstalada.
+                if (!push.isWatchFaceActive(face.pacote) && podeAtivar) ativarPeloApp(slotId)
                 atualizarInstalada()
-                _estado.update { it.copy(mensagem = texto) }
             } catch (e: Exception) {
-                erro(e)
-                atualizarInstalada()
+                erro(e, face.id)
+                runCatching { atualizarInstalada() }
             } finally {
                 _estado.update { it.copy(instalando = null) }
             }
@@ -141,10 +146,10 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
         _estado.update { it.copy(instalada = instalada) }
     }
 
-    private fun erro(e: Exception) {
+    private fun erro(e: Exception, faceId: String? = null) {
         Log.e("GwfFaces", "Falha no Watch Face Push", e)
         val motivo = e.message ?: e.javaClass.simpleName
-        _estado.update { it.copy(mensagem = app().getString(R.string.erro, motivo)) }
+        _estado.update { it.copy(erro = Erro(faceId, app().getString(R.string.erro, motivo))) }
     }
 
     private fun app() = getApplication<Application>()
