@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Arcos</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_coral">Coral</string>
+  <string name="cor_menta">Menta</string>
+  <string name="cor_azul">Azul</string>
+  <string name="cor_lavanda">Lavanda</string>
+  <string name="cor_areia">Areia</string>
+  <string name="espaco_0">Embaixo</string>
+</resources>

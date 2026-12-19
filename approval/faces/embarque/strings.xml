@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Embarque</string>
+  <string name="cor_destaque">Cor dos números</string>
+  <string name="cor_creme">Creme</string>
+  <string name="cor_amarelo">Amarelo estação</string>
+  <string name="cor_ambar">Âmbar</string>
+  <string name="cor_verde">Verde sinal</string>
+  <string name="cor_branco">Branco</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Direita</string>
+  <string name="espaco_2">Atalho de app</string>
+</resources>

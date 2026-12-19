@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">MTB</string>
+  <string name="cor_hora">Cor da hora</string>
+  <string name="cor_branco">Branco</string>
+  <string name="cor_ambar">Âmbar</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="cor_lavanda">Lavanda</string>
+  <string name="cor_menta">Menta</string>
+  <string name="espaco_0">Atalho de app</string>
+</resources>

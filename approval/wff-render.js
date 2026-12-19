@@ -19,7 +19,7 @@
   function sources(now, data) {
     const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds() + now.getMilliseconds() / 1000;
     return Object.assign({
-      HOUR_0_23: h, MINUTE: m, SECOND: Math.floor(s), DAY: now.getDate(), MONTH: now.getMonth() + 1,
+      HOUR_0_23: h, HOUR_1_12: h % 12 || 12, MINUTE: m, SECOND: Math.floor(s), DAY: now.getDate(), MONTH: now.getMonth() + 1,
       DAY_OF_WEEK_S: cap(now.toLocaleDateString('pt-BR', { weekday: 'short' })),
       MONTH_S: cap(now.toLocaleDateString('pt-BR', { month: 'short' })),
       HOUR_0_11_MINUTE: (h % 12) + m / 60, MINUTE_SECOND: m + s / 60, SECOND_MILLISECOND: s,
@@ -38,7 +38,7 @@
       return typeof v === 'number' ? String(v) : JSON.stringify(v ?? '');
     });
     const words = out.match(/[a-z]+/g) || [];
-    if (/^[\d\s+\-*/().%,a-z]+$/.test(out) && words.every(w => w in FN)) {
+    if (/^[\d\s+\-*/().%,a-z=<>!&|?:]+$/.test(out) && words.every(w => w in FN)) {
       try { return Function('F', '"use strict";return (' + out.replace(/[a-z]+/g, w => 'F.' + w) + ')')(FN); } catch (e) { return 0; }
     }
     try { return JSON.parse(out); } catch (e) { return out; }
@@ -89,6 +89,13 @@
 
     static async load(baseUrl) {
       const xml = await (await fetch(baseUrl + 'watchface.xml')).text();
+      // Textos de strings.xml (values/, português): o WFF troca o nome da chave pelo texto.
+      let strings = {};
+      try {
+        const sx = await (await fetch(baseUrl + 'strings.xml')).text();
+        const sd = new DOMParser().parseFromString(sx, 'application/xml');
+        for (const e of sd.querySelectorAll('string')) strings[e.getAttribute('name')] = e.textContent.replace(/\\'/g, "'");
+      } catch (e) { strings = {}; }
       const doc = new DOMParser().parseFromString(xml, 'application/xml');
       const names = new Set([...doc.querySelectorAll('[resource]')].map(e => e.getAttribute('resource')).filter(n => !n.startsWith('[')));
       const images = {};
@@ -98,7 +105,9 @@
         img.src = baseUrl + n + '.png';
         images[n] = img;
       })));
-      return new Face(xml, images);
+      const face = new Face(xml, images);
+      face.strings = strings;
+      return face;
     }
 
     // Lê um atributo, aplicando Variant (Always On) e Transform.
@@ -186,6 +195,15 @@
             ctx.translate(px, py); ctx.scale(sx, sy); ctx.translate(-px, -py);
           }
           this.children(ctx, el); break;
+        }
+        case 'Condition': {
+          // Primeiro Compare verdadeiro; se nenhum, o Default.
+          const ex = {};
+          for (const e of el.querySelectorAll(':scope > Expressions > Expression')) ex[e.getAttribute('name')] = !!evalExpr(e.textContent.trim(), this.src);
+          const hit = [...el.children].find(c => c.tagName === 'Compare' && ex[c.getAttribute('expression')])
+            || [...el.children].find(c => c.tagName === 'Default');
+          if (hit) this.children(ctx, hit);
+          break;
         }
         case 'AnalogClock':
           ctx.translate(x, y); this.children(ctx, el); break;
@@ -305,7 +323,9 @@
         let i = 0;
         str = str.replace(/%%|%s/g, m => m === '%%' ? '%' : (params[i++] ?? ''));
       }
-      this.write(ctx, str.trim(), f, text.getAttribute('align') || 'CENTER', x, y, w, h);
+      str = str.trim();
+      if (!tpl && this.strings && str in this.strings) str = this.strings[str];
+      this.write(ctx, str, f, text.getAttribute('align') || 'CENTER', x, y, w, h);
     }
 
     time(ctx, el, x, y, w, h) {

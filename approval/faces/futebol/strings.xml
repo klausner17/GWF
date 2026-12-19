@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Futebol</string>
+  <string name="cor_time">Cores do time</string>
+  <string name="cor_verde_amarelo">Verde e amarelo</string>
+  <string name="cor_vermelho_preto">Vermelho e preto</string>
+  <string name="cor_azul_branco">Azul e branco</string>
+  <string name="cor_tricolor">Tricolor</string>
+  <string name="cor_laranja_roxo">Laranja e roxo</string>
+  <string name="espaco_0">Atalho de app</string>
+</resources>
