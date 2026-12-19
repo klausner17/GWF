@@ -735,7 +735,7 @@ def futebol():
 
 # ================================================================ MUSCULAÇÃO
 
-PLATES = [(96, 18, 86), (116, 18, 86), (136, 12, 58)]   # (distância do centro, largura, altura): 2 iguais + 1 pequena
+PLATES = [(89, 18, 86), (107, 18, 86), (125, 12, 58)]   # (distância do centro, largura, altura): 2 iguais + 1 pequena, coladas
 
 
 @face("musculacao")
@@ -767,11 +767,11 @@ def musculacao():
             db.line([(k(x0), k(cy - h / 2) + j), (k(x1), k(cy - h / 2) + j)], fill=(v, v, v + 6, 255))
     chrome(60, 390, 7)
     for side in (-1, 1):
-        a, b = sorted([C + side * 88, C + side * 160])
+        a, b = sorted([C + side * 88, C + side * 150])
         chrome(a, b, 13, 10)
         a, b = sorted([C + side * 82, C + side * 89])
         chrome(a, b, 22)
-        x = C + side * 150
+        x = C + side * 137
         a, b = sorted([x, x + side * 7])
         chrome(a, b, 24, 20)
     f.save(bar, "barra")
@@ -799,8 +799,6 @@ def musculacao():
         ("cor_vermelho", "Vermelho", "#ffff4a4a"), ("cor_azul", "Azul", "#ff4a9aff"),
         ("cor_amarelo", "Amarela", "#ffffd23a"), ("cor_verde", "Verde", "#ff4adc7a"), ("cor_branco", "Branco", "#ffe8e8ec")])
     A = "[CONFIGURATION.accent.0]"
-    s = "[SECOND_MILLISECOND]"
-    lift = f"-16 * pow(sin(3.14159 * {s} / 4), 2)"       # uma repetição a cada 4 segundos
     plates = []
     for i, (dx, w, h) in reversed(list(enumerate(PLATES))):
         for side in (-1, 1):
@@ -810,7 +808,6 @@ def musculacao():
             plates.append(img(f"friso_{i}", x, y, w, h, A))
     barra = ('    <Group name="barra" x="0" y="0" width="450" height="450">\n'
              '      <Variant mode="AMBIENT" target="alpha" value="0"/>\n'
-             f'      <Transform target="y" value="{lift}"/>\n'
              + img("barra", 0, 240, 450, 120) + "\n" + "\n".join(plates) + "\n    </Group>")
     body = "\n".join([
         group("academia",
@@ -823,10 +820,10 @@ def musculacao():
         clock(0, 110, 450, 104, "n", 104, "#ffffffff", amb_size=90),
         SLOT_MARK,
     ])
-    xml = watchface("Musculação: barra com anilhas pretas que sobe a cada 4 segundos e widget de anel na borda", body, font, cfg)
+    xml = watchface("Musculação: barra com anilhas pretas e widget de anel na borda", body, font, cfg)
     f.write("Musculação", "Digital, barra e anilhas",
             "Uma barra olímpica com 3 anilhas pretas de cada lado (duas grandes e uma pequena) sobre o piso de borracha "
-            "da academia. A barra sobe e desce numa repetição a cada 4 segundos. Hora grande, batimentos e passos. "
+            "da academia. Hora grande, batimentos e passos. "
             "Tem 3 widgets: um anel em volta da borda (bateria, passos ou outro que você escolher), o atalho do seu app "
             "favorito no alto e um espaço para o widget de música acima da barra. 5 cores para o friso das anilhas e o anel.",
             xml, strings)
