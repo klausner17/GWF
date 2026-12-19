@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">MTB</string>
+  <string name="cor_hora">Time color</string>
+  <string name="cor_branco">White</string>
+  <string name="cor_ambar">Amber</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="cor_lavanda">Lavender</string>
+  <string name="cor_menta">Mint</string>
+  <string name="espaco_0">App shortcut</string>
+</resources>

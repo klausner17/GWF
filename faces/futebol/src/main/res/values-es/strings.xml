@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Fútbol</string>
+  <string name="cor_time">Colores del equipo</string>
+  <string name="cor_verde_amarelo">Verde y amarillo</string>
+  <string name="cor_vermelho_preto">Rojo y negro</string>
+  <string name="cor_azul_branco">Azul y blanco</string>
+  <string name="cor_tricolor">Tricolor</string>
+  <string name="cor_laranja_roxo">Naranja y morado</string>
+  <string name="espaco_0">Acceso directo</string>
+</resources>

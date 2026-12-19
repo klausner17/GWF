@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Cycling</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_branco">White</string>
+  <string name="cor_dourado">Gold</string>
+  <string name="cor_vermelho">Red</string>
+  <string name="cor_azul">Blue</string>
+  <string name="cor_verde">Green</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">Right</string>
+  <string name="espaco_2">App shortcut</string>
+</resources>

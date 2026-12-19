@@ -47,7 +47,34 @@ SLOTS = {
         dict(id=0, nome="Azul", x=68, y=298, w=162, h=58, forma="faixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Verde", x=258, y=298, w=118, h=58, forma="faixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
     ]),
+    # Faces de esportes (tools/esportes.py): um espaço redondo para atalho do app favorito.
+    "corrida": dict(texto="#ffffffff", icone="#ffd8e0d8", tam=20, peso="BOLD", slots=[
+        dict(id=0, nome="Atalho de app", x=199, y=312, w=52, h=52, forma="app")]),
+    "caminhada": dict(texto="#fff6f2e6", icone="#ffc9d6c4", tam=20, peso="BOLD", slots=[
+        dict(id=0, nome="Atalho de app", x=201, y=392, w=48, h=48, forma="app")]),
+    "ciclismo": dict(texto="#ffffffff", icone="#ff9a9ea8", arco="#ffffffff", trilho="#ff2c2f36",
+                     tam=22, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=90, y=258, w=100, h=80, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=1, nome="Direita", x=260, y=258, w=100, h=80, forma="caixa", padrao=("SUNRISE_SUNSET", "SHORT_TEXT")),
+        dict(id=2, nome="Atalho de app", x=199, y=272, w=52, h=52, forma="app")]),
+    "mtb": dict(texto="#ffffffff", icone="#ffffe6d6", tam=20, peso="BOLD", slots=[
+        dict(id=0, nome="Atalho de app", x=201, y=20, w=48, h=48, forma="app")]),
+    "futebol": dict(texto="#ffffffff", icone="#ffffffff", tam=20, peso="BOLD", vazio="#99ffffff", slots=[
+        dict(id=0, nome="Atalho de app", x=203, y=392, w=44, h=44, forma="app")]),
+    "musculacao": dict(texto="#ffffffff", icone="#ffc8c8c8", arco="[CONFIGURATION.accent.0]", trilho="#ff2c2e34",
+                       tam=19, peso="BOLD", ambient=True, linha=True, slots=[
+        # anel em volta da borda: widget grande de progresso (vem primeiro, os outros ficam por cima)
+        dict(id=2, nome="Anel", x=0, y=0, w=450, h=450, forma="anel", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=0, nome="Atalho de app", x=201, y=22, w=48, h=48, forma="app"),
+        # entre as anilhas, acima da barra: para o widget do app de música
+        dict(id=1, nome="Música", x=140, y=222, w=170, h=46, forma="pilula", padrao=("EMPTY", "EMPTY"), dica=True)]),
 }
+
+
+# Nomes dos espaços em inglês e espanhol (só para faces que têm values-en/ e values-es/).
+NOMES = {"Esquerda": ("Left", "Izquierda"), "Direita": ("Right", "Derecha"),
+         "Atalho de app": ("App shortcut", "Acceso directo"), "Música": ("Music", "Música"),
+         "Anel": ("Ring", "Anillo")}
 
 
 def texto(x, y, w, h, tam, peso, cor, expr, align="CENTER"):
@@ -66,7 +93,78 @@ def icone(x, y, s, cor, fonte="[COMPLICATION.MONOCHROMATIC_IMAGE]"):
         </PartImage>'''
 
 
+def slot_app(st, s):
+    """Espaço redondo para atalho de app: o ícone do app ocupa o círculo todo.
+    Vazio, mostra um anel tracejado com "+" para a pessoa achar o lugar."""
+    w = s["w"]
+    I = st["icone"]
+    mono = round(w * 0.62)
+    anel = "\n".join(
+        f'          <Arc centerX="{w / 2}" centerY="{w / 2}" width="{w - 4}" height="{w - 4}" startAngle="{a}" endAngle="{a + 18}">\n'
+        f'            <Stroke color="{st.get("vazio", "#66ffffff")}" thickness="2" cap="ROUND"/>\n          </Arc>'
+        for a in range(0, 360, 30))
+    mais = round(w * 0.32)
+    m0 = (w - mais) / 2
+    vazio = f'''        <PartDraw x="0" y="0" width="{w}" height="{w}">
+{anel}
+          <Line startX="{m0}" startY="{w / 2}" endX="{m0 + mais}" endY="{w / 2}">
+            <Stroke color="{st.get("vazio", "#66ffffff")}" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="{w / 2}" startY="{m0}" endX="{w / 2}" endY="{m0 + mais}">
+            <Stroke color="{st.get("vazio", "#66ffffff")}" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>'''
+    tipos = {
+        "SMALL_IMAGE": [f'''        <PartImage x="0" y="0" width="{w}" height="{w}">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>'''],
+        "MONOCHROMATIC_IMAGE": [icone((w - mono) // 2, (w - mono) // 2, mono, st["texto"])],
+        "SHORT_TEXT": [texto(0, 0, w, w, round(w * 0.3), st["peso"], st["texto"], "[COMPLICATION.TEXT]")],
+        "EMPTY": [vazio],
+    }
+    comps = "\n".join(f'      <Complication type="{t}">\n' + "\n".join(p) + "\n      </Complication>" for t, p in tipos.items())
+    return f'''    <ComplicationSlot x="{s["x"]}" y="{s["y"]}" width="{w}" height="{w}" slotId="{s["id"]}" displayName="espaco_{s["id"]}" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="{w}" height="{w}" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SMALL_IMAGE"/>
+{comps}
+    </ComplicationSlot>'''
+
+
+def slot_anel(st, s):
+    """Widget grande em volta da borda: um anel que enche com o valor (bateria, passos, meta...)."""
+    w = s["w"]
+    d = w - 26
+    prov, tipo = s["padrao"]
+    trilho = f'''          <Arc centerX="{w / 2}" centerY="{w / 2}" width="{d}" height="{d}" startAngle="0" endAngle="360">
+            <Stroke color="{st["trilho"]}" thickness="6" cap="ROUND"/>
+          </Arc>'''
+    return f'''    <ComplicationSlot x="{s["x"]}" y="{s["y"]}" width="{w}" height="{w}" slotId="{s["id"]}" displayName="espaco_{s["id"]}" supportedTypes="RANGED_VALUE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="{w}" height="{w}" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="{prov}" defaultSystemProviderType="{tipo}"/>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="{w}" height="{w}">
+{trilho}
+          <Arc centerX="{w / 2}" centerY="{w / 2}" width="{d}" height="{d}" startAngle="0" endAngle="0">
+            <Transform target="endAngle" value="{FRACAO} * 360"/>
+            <Stroke color="{st["arco"]}" thickness="6" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="{w}" height="{w}">
+{trilho}
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>'''
+
+
 def slot(st, s):
+    if s["forma"] == "app":
+        return slot_app(st, s)
+    if s["forma"] == "anel":
+        return slot_anel(st, s)
     w, h = s["w"], s["h"]
     T, I, A, TR, tam, peso = st["texto"], st["icone"], st["arco"], st["trilho"], st["tam"], st["peso"]
     forma = s["forma"]
@@ -123,6 +221,27 @@ def slot(st, s):
           <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
         </PartImage>'''],
     }
+    if s.get("dica"):
+        # vazio: contorno tracejado com "+", para a pessoa achar o espaço em Personalizar
+        r = h // 2
+        tracos = "\n".join(f'''          <Line startX="{x0}" startY="{y}" endX="{x0 + 8}" endY="{y}">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Line>''' for y in (1, h - 1) for x0 in range(r, w - r - 6, 14))
+        tipos["EMPTY"] = [f'''        <PartDraw x="0" y="0" width="{w}" height="{h}">
+          <Arc centerX="{r}" centerY="{r}" width="{h - 2}" height="{h - 2}" startAngle="200" endAngle="340">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="{w - r}" centerY="{r}" width="{h - 2}" height="{h - 2}" startAngle="20" endAngle="160">
+            <Stroke color="#55ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+{tracos}
+          <Line startX="{w / 2 - 8}" startY="{r}" endX="{w / 2 + 8}" endY="{r}">
+            <Stroke color="#77ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="{w / 2}" startY="{r - 8}" endX="{w / 2}" endY="{r + 8}">
+            <Stroke color="#77ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>''']
     comps = "\n".join(f'      <Complication type="{t}">\n' + "\n".join(p) + "\n      </Complication>" for t, p in tipos.items())
     prov, tipo = s["padrao"]
     amb = '\n      <Variant mode="AMBIENT" target="alpha" value="0"/>' if st.get("ambient") else ""
@@ -147,6 +266,13 @@ def main():
         strings = re.sub(r'  <string name="espaco_\d+">[^<]*</string>\n', "", sp.read_text())
         extra = "".join(f'  <string name="espaco_{s["id"]}">{s["nome"]}</string>\n' for s in st["slots"])
         sp.write_text(strings.replace("</resources>", extra + "</resources>"))
+        # Faces traduzidas (values-en, values-es): nomes dos espaços também
+        for i, pasta in enumerate(["values-en", "values-es"]):
+            tp = ROOT / "faces" / face / "src/main/res" / pasta / "strings.xml"
+            if tp.exists():
+                t = re.sub(r'  <string name="espaco_\d+">[^<]*</string>\n', "", tp.read_text())
+                extra = "".join(f'  <string name="espaco_{s["id"]}">{NOMES[s["nome"]][i]}</string>\n' for s in st["slots"])
+                tp.write_text(t.replace("</resources>", extra + "</resources>"))
         ip = ROOT / "faces" / face / "src/main/res/xml/watch_face_info.xml"
         info = ip.read_text()
         if "Editable" not in info:

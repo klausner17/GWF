@@ -53,11 +53,12 @@
     NEXT_EVENT: { label: 'Próximo evento', type: 'SHORT_TEXT', TEXT: '15:30', MONOCHROMATIC_IMAGE: 'calendar' },
     SUNRISE_SUNSET: { label: 'Pôr do sol', type: 'SHORT_TEXT', TEXT: '18:42', MONOCHROMATIC_IMAGE: 'sun' },
     UNREAD_NOTIFICATION_COUNT: { label: 'Notificações', type: 'SHORT_TEXT', TEXT: '3', MONOCHROMATIC_IMAGE: 'bell' },
+    APP_SHORTCUT: { label: 'Atalho de app', type: 'SMALL_IMAGE', SMALL_IMAGE: 'app', MONOCHROMATIC_IMAGE: 'app' },
     EMPTY: { label: 'Vazio', type: 'EMPTY' }
   };
   const ICONS = {};
   function loadIcons(base) {
-    return Promise.all(['steps', 'battery', 'heart', 'calendar', 'sun', 'bell'].map(n => new Promise(res => {
+    return Promise.all(['steps', 'battery', 'heart', 'calendar', 'sun', 'bell', 'app'].map(n => new Promise(res => {
       const img = new Image(); img.onload = img.onerror = () => res(); img.src = base + n + '.png'; ICONS[n] = img;
     })));
   }

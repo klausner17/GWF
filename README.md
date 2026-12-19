@@ -17,6 +17,15 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Tazo** | Digital, imagem lenticular: inclinando o braço o robô troca de desenho |
 | **Alien** | Digital, criatura viva: olho que segue o pulso e pisca, veias no ritmo do coração, gosma escorrendo |
 | **Breu** | Digital, full dark: fundo preto puro, quase nada aceso, 2 widgets |
+| **Corrida** | Digital, pista de atletismo: corredor de luz dá uma volta por minuto, anel da meta de passos |
+| **Caminhada** | Digital, mapa topográfico: 10 pegadas acendem até a meta de passos |
+| **Ciclismo** | Digital, coroa de bicicleta girando e marcador nas zonas de batimento, 2 widgets |
+| **MTB** | Digital, serras ao pôr do sol em camadas que se mexem com o braço |
+| **Futebol** | Digital, placar no gramado com as cores do time e a bola girando |
+| **Musculação** | Digital, barra com anilhas que sobe a cada 4 s e anel de descanso de 1 minuto |
+
+As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
+e textos em português, inglês e espanhol.
 
 ![Prévias](approval/faces/orbita/preview.png)
 
@@ -54,6 +63,7 @@ python3 tools/gen_assets.py      # redesenha mostradores e ponteiros (Pillow)
 python3 tools/bolhas.py          # gera a face Bolhas (formas e XML; numpy + Pillow)
 python3 tools/tazo.py            # gera as imagens da face Tazo
 python3 tools/alien.py           # gera as imagens e o XML da face Alien
+python3 tools/esportes.py        # gera as 6 faces de esportes (imagens, XML e módulo)
 python3 tools/complicacoes.py    # gera os espaços de widget das faces (edite SLOTS lá)
 python3 tools/build_approval.py  # copia as faces para a página de aprovação
 node tools/previews.js           # gera preview.png de cada face (Playwright)

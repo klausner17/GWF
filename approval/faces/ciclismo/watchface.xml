@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ciclismo: coroa de bicicleta na borda e marcador nas zonas de batimento. Gerado por tools/esportes.py (não edite à mão). -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_branco" colors="#ffffffff #ffffffff"/>
+      <ColorOption id="1" displayName="cor_dourado" colors="#ffffe08a #ffffcf6a"/>
+      <ColorOption id="2" displayName="cor_vermelho" colors="#ffff7466 #ffff6a5a"/>
+      <ColorOption id="3" displayName="cor_azul" colors="#ff8cc4ff #ff7ab0ff"/>
+      <ColorOption id="4" displayName="cor_verde" colors="#ff9af0aa #ff80dc96"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <BitmapFonts>
+    <BitmapFont name="n">
+      <Character name="0" resource="n_0" width="64" height="90"/>
+      <Character name="1" resource="n_1" width="64" height="90"/>
+      <Character name="2" resource="n_2" width="64" height="90"/>
+      <Character name="3" resource="n_3" width="64" height="90"/>
+      <Character name="4" resource="n_4" width="64" height="90"/>
+      <Character name="5" resource="n_5" width="64" height="90"/>
+      <Character name="6" resource="n_6" width="64" height="90"/>
+      <Character name="7" resource="n_7" width="64" height="90"/>
+      <Character name="8" resource="n_8" width="64" height="90"/>
+      <Character name="9" resource="n_9" width="64" height="90"/>
+      <Character name=":" resource="n_dp" width="28" height="90"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#ff000000">
+    <Group name="estrada" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="asfalto"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="coroa"/>
+      </PartImage>
+      <PartImage x="214" y="46" width="22" height="22">
+        <Transform target="x" value="214 + 168 * sin((-110 + clamp((round([HEART_RATE]) - 60) / 130, 0, 1) * 220) * 3.14159 / 180)"/>
+        <Transform target="y" value="46 + 168 - 168 * cos((-110 + clamp((round([HEART_RATE]) - 60) / 130, 0, 1) * 220) * 3.14159 / 180)"/>
+        <Image resource="marcador"/>
+      </PartImage>
+      <PartImage x="176" y="88" width="22" height="22" tintColor="#ffff6a6a">
+        <Image resource="ic_coracao"/>
+      </PartImage>
+      <PartText x="204" y="84" width="92" height="30">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffff6a6a">
+            <Template>%s bpm<Parameter expression="round([HEART_RATE])"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="0" y="356" width="450" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="SEMI_BOLD" color="#ffb8bcc4">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="140" width="450" height="90" tintColor="[CONFIGURATION.accent.0]">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <BitmapFont family="n" size="90"/>
+      </TimeText>
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="140" width="450" height="90" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255"/>
+        <Font family="SYNC_TO_DEVICE" size="80" weight="THIN" color="#ff9a9a9a"/>
+      </TimeText>
+    </DigitalClock>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="90" y="258" width="100" height="80" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="100" height="80" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="39" y="10" width="21" height="21" tintColor="#ff9a9ea8">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="31" width="100" height="49">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="100" height="64">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="66" width="80" height="8">
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff2c2f36"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 80, 8, 80)"/>
+            <Fill color="#ffffffff"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="30" y="20" width="40" height="40" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="30" y="20" width="40" height="40">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="260" y="258" width="100" height="80" slotId="1" displayName="espaco_1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="100" height="80" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="39" y="10" width="21" height="21" tintColor="#ff9a9ea8">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="31" width="100" height="49">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="100" height="64">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="66" width="80" height="8">
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff2c2f36"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 80, 8, 80)"/>
+            <Fill color="#ffffffff"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="30" y="20" width="40" height="40" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="30" y="20" width="40" height="40">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="199" y="272" width="52" height="52" slotId="2" displayName="espaco_2" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="52" height="52" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SMALL_IMAGE"/>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="0" y="0" width="52" height="52">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="10" y="10" width="32" height="32" tintColor="#ffffffff">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="52" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="52" height="52">
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="0" endAngle="18">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="30" endAngle="48">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="60" endAngle="78">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="90" endAngle="108">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="120" endAngle="138">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="150" endAngle="168">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="180" endAngle="198">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="210" endAngle="228">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="240" endAngle="258">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="270" endAngle="288">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="300" endAngle="318">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="26.0" centerY="26.0" width="48" height="48" startAngle="330" endAngle="348">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Line startX="17.5" startY="26.0" endX="34.5" endY="26.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="26.0" startY="17.5" endX="26.0" endY="34.5">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Caminhada</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_areia">Areia</string>
+  <string name="cor_folha">Folha</string>
+  <string name="cor_ceu">Céu</string>
+  <string name="cor_pessego">Pêssego</string>
+  <string name="cor_branco">Branco</string>
+  <string name="espaco_0">Atalho de app</string>
+</resources>

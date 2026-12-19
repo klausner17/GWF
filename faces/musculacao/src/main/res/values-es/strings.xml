@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Musculación</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_vermelho">Rojo</string>
+  <string name="cor_azul">Azul</string>
+  <string name="cor_amarelo">Amarillo</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_branco">Blanco</string>
+  <string name="espaco_2">Anillo</string>
+  <string name="espaco_0">Acceso directo</string>
+  <string name="espaco_1">Música</string>
+</resources>
