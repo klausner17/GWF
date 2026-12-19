@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
@@ -96,6 +97,12 @@ fun AppLoja(viewModel: LojaViewModel = viewModel()) {
         }
     }
 
+    // Ao voltar para o app, confere de novo qual face está em uso.
+    LifecycleResumeEffect(Unit) {
+        viewModel.recarregar()
+        onPauseOrDispose { }
+    }
+
     val abrirFace: (Face) -> Unit = { nav.navigate("face/${it.id}") }
 
     SwipeDismissableNavHost(navController = nav, startDestination = "inicio") {
@@ -130,7 +137,7 @@ private fun TelaInicio(
         item { ListHeader { Text(stringResource(R.string.app_name)) } }
         item {
             Texto(
-                estado.mensagem ?: stringResource(
+                estado.erro?.takeIf { it.faceId == null }?.texto ?: stringResource(
                     if (estado.carregando) R.string.carregando else R.string.dica
                 )
             )
@@ -230,8 +237,7 @@ private fun TelaFace(face: Face, estado: EstadoLoja, aoUsar: () -> Unit) {
         if (status == R.string.no_relogio) {
             item { Texto(stringResource(R.string.como_aplicar, face.nome)) }
         }
-        estado.mensagem?.let { item { Texto(it) } }
-        if (face.descricao.isNotBlank()) item { Texto(face.descricao) }
+        estado.erro?.takeIf { it.faceId == face.id }?.let { item { Texto(it.texto) } }
         if (face.categorias.isNotEmpty()) {
             item { Texto(face.categorias.joinToString(" · ")) }
         }
