@@ -9,7 +9,36 @@ permissions:
   contents: write
 
 jobs:
+  # Descobre se a mudança mexe em algo que entra no build. Mudanças só em
+  # docs/, approval/, prévias, guias .md ou scripts geradores não compilam nada.
+  # O job "build" é pulado nesses casos (e um job pulado conta como verde para o PR).
+  mudancas:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      build: ${{ github.event_name == 'workflow_dispatch' || steps.filtro.outputs.build == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filtro
+        with:
+          filters: |
+            build:
+              - 'faces/**'
+              - 'app/**'
+              - 'buildSrc/**'
+              - 'gradle/**'
+              - 'keystore/**'
+              - '*.gradle.kts'
+              - 'gradle.properties'
+              - 'tools/validate.py'
+              - '.github/workflows/**'
+
   build:
+    needs: mudancas
+    if: needs.mudancas.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
