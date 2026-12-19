@@ -27,6 +27,7 @@ faces/<face>/                 uma face = um APK
   face.json                   nome e descrição (para a página de aprovação)
   src/main/res/raw/watchface.xml   o desenho da face
   src/main/res/drawable-nodpi/     mostrador, ponteiros e prévia (PNG)
+app/                          app GWF Faces: todas as faces num só app, para a Play Store
 approval/                     página de aprovação (prévia ao vivo de cada face)
 tools/                        scripts para gerar imagens, prévias e validar
 docs/testar-no-relogio.md     passo a passo para instalar no relógio
@@ -41,6 +42,8 @@ docs/testar-no-relogio.md     passo a passo para instalar no relógio
 3. **Escolher widgets:** Pulso, Pista, Órbita, Vidro e Bloco têm dois espaços onde você escolhe o widget, em *Personalizar*.
 4. **Trocar a cor:** Órbita, Pulso, Código e Pista têm opções de cor. No relógio, toque e segure no mostrador e toque em *Personalizar*.
 5. **Testar no pulso:** siga [docs/testar-no-relogio.md](docs/testar-no-relogio.md).
+6. **Publicar na loja:** o app GWF Faces junta todas as faces (as novas entram sozinhas).
+   Veja [docs/publicar-na-play-store.md](docs/publicar-na-play-store.md).
 
 ## Mexendo nas faces
 
@@ -53,7 +56,8 @@ python3 tools/complicacoes.py    # gera os espaços de widget das faces (edite S
 python3 tools/build_approval.py  # copia as faces para a página de aprovação
 node tools/previews.js           # gera preview.png de cada face (Playwright)
 python3 tools/validate.py        # valida os XML (pip install xmlschema)
-gradle assembleDebug             # gera os APKs (Android SDK, Gradle 9.2+, JDK 17+)
+gradle assembleAvulsaDebug       # gera os APKs das faces (Android SDK, Gradle 9.4+, JDK 17+)
+gradle :app:assembleDebug        # gera o app GWF Faces com todas as faces
 ```
 
 Para criar uma face nova, copie uma pasta de `faces/`, troque o nome do pacote em

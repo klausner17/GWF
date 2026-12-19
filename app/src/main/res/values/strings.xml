@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">GWF Faces</string>
+  <string name="carregando">Carregando…</string>
+  <string name="instalando">Instalando…</string>
+  <string name="em_uso">Em uso</string>
+  <string name="no_relogio">No relógio · toque para usar</string>
+  <string name="toque_para_usar">Toque para usar</string>
+  <string name="dica">Uma face por vez: escolher outra troca a atual.</string>
+  <string name="pronto">Pronto! A face já está no relógio.</string>
+  <string name="ativada">Face ativada.</string>
+  <string name="ative_manual">Face instalada. Para usar, toque e segure o mostrador e escolha %1$s.</string>
+  <string name="erro">Não deu certo: %1$s</string>
+</resources>

@@ -10,10 +10,18 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Usado só pelo validador oficial do Watch Face Push.
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeGroup("com.github.xgouchet") }
+        }
     }
 }
 
 rootProject.name = "GWF"
+
+// App da loja: junta todas as faces num só aplicativo (pasta app/).
+include(":app")
 
 // Cada pasta em faces/ é uma face (um APK).
 file("faces").listFiles()
