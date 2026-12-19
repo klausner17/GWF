@@ -44,7 +44,7 @@ dessa confirmação.
 
 ## 3. Criar
 
-Depois da confirmação, siga `docs/criar-uma-face.md` do passo 2 ao 5:
+Depois da confirmação, siga `docs/criar-uma-face.md` do passo 2 ao 6:
 
 - pasta `faces/<id>/` com `build.gradle.kts`, `face.json`, `watchface.xml`, imagens
   geradas por script em `tools/`;
@@ -52,6 +52,15 @@ Depois da confirmação, siga `docs/criar-uma-face.md` do passo 2 ao 5:
 - widgets via `tools/complicacoes.py`;
 - `validate.py`, `build_approval.py` e `previews.js`;
 - README e `docs/testar-no-relogio.md` atualizados.
+
+## 4. Prévia
+
+Assim que a face estiver pronta, republique a página de aprovação
+(https://claude.ai/artifact/DuBHC5MS8fiKWpPjMTxHWt) e copie o `preview.png` para
+`/mnt/project-files/previas/<id>.png`. Mande à pessoa o link da página e a imagem, e
+explique que ela pode pedir melhorias no campo "O que mudar ou o que gostou" da face
+(marcando *Ajustes*) ou respondendo na conversa, sem instalar nada. Quando ela pedir
+ajustes, leia as notas da página antes de mudar a face.
 
 Passe pelo checklist de `docs/boas-praticas.md` e diga à pessoa qual item, se algum,
 ficou de fora e por quê.

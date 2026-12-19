@@ -71,7 +71,23 @@ node tools/previews.js           # gera preview.png
 Abra a página de aprovação e confira a face normal, o Always On e todas as cores. Depois
 republique os arquivos de `approval/`.
 
-## 5. Publique
+## 5. Mande a prévia (obrigatório)
+
+Toda face criada ou alterada é entregue com uma prévia, para a pessoa pedir melhorias sem
+instalar nada no relógio:
+
+1. Republique a [página de aprovação](https://claude.ai/artifact/DuBHC5MS8fiKWpPjMTxHWt)
+   com a face (ela desenha o `watchface.xml` real, com modo normal, Always On e as cores).
+2. Copie o `preview.png` da face para `/mnt/project-files/previas/<id>.png`.
+3. Na resposta, mande o link da página e a imagem anexada, e diga como pedir melhorias:
+   escrever no campo **"O que mudar ou o que gostou"** da face na página (marcando
+   *Ajustes*), ou responder direto na conversa.
+4. Antes de mexer de novo na face, leia as notas da página (coleção `reviews`, documento
+   com o id da face) e aplique o que foi pedido.
+
+Faça isso antes do merge: a prévia vem primeiro, o APK depois.
+
+## 6. Publique
 
 1. Liste a face no `README.md` e em [testar-no-relogio.md](testar-no-relogio.md).
 2. Passe pelo [checklist antes do merge](boas-praticas.md#checklist-antes-do-merge).

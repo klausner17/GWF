@@ -144,4 +144,6 @@ Confira cada item antes de mesclar o PR de uma face nova ou alterada:
 - [ ] `face.json` com nome, estilo, descrição e categorias.
 - [ ] Face aparece na página de aprovação (`build_approval.py`, `previews.js`) e a página foi
       republicada.
+- [ ] Prévia entregue: link da página de aprovação e `preview.png` em
+      `/mnt/project-files/previas/`, com o convite para mandar melhorias pela nota da página.
 - [ ] Face listada no `README.md` e em [testar-no-relogio.md](testar-no-relogio.md).
