@@ -9,7 +9,7 @@ plugins {
 val pacoteLoja = providers.gradleProperty("gwf.pacoteApp").get()
 
 // Toda pasta em faces/ com build.gradle.kts entra no app, sem precisar listar aqui.
-val faces = rootProject.file("faces").listFiles()
+val todasAsFaces = rootProject.file("faces").listFiles()
     .orEmpty()
     .filter { File(it, "build.gradle.kts").exists() }
     .map { it.name }
@@ -92,10 +92,10 @@ dependencies {
 // Junta as faces (APK "loja" validado + token + prévia + nome) dentro dos assets do app.
 val montarCatalogo = tasks.register<MontarCatalogo>("montarCatalogo") {
     description = "Coloca todas as faces de faces/ dentro do app GWF Faces."
-    this.faces.set(faces)
+    faces.set(todasAsFaces)
     faceInicial.set(providers.gradleProperty("gwf.faceInicial"))
     pastaFaces.set(rootProject.layout.projectDirectory.dir("faces"))
-    for (face in faces) {
+    for (face in todasAsFaces) {
         dependsOn(":$face:prepararLoja")
         entradas.from(rootProject.file("faces/$face/build/loja"))
         entradas.from(rootProject.file("faces/$face/face.json"))
