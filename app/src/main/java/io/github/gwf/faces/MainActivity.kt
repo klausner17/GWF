@@ -211,14 +211,24 @@ private fun TelaFace(face: Face, estado: EstadoLoja, aoUsar: () -> Unit) {
         item {
             Button(
                 onClick = aoUsar,
-                enabled = status != R.string.em_uso && estado.instalando == null && !estado.carregando,
+                enabled = status == R.string.toque_para_usar && estado.instalando == null && !estado.carregando,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                 label = {
                     Text(
-                        stringResource(if (status == R.string.toque_para_usar) R.string.usar_esta_face else status)
+                        stringResource(
+                            when (status) {
+                                R.string.toque_para_usar -> R.string.usar_esta_face
+                                R.string.no_relogio -> R.string.ja_instalada
+                                else -> status
+                            }
+                        )
                     )
                 }
             )
+        }
+        // Instalada mas não aplicada: só a pessoa pode aplicar (o Wear OS não deixa o app).
+        if (status == R.string.no_relogio) {
+            item { Texto(stringResource(R.string.como_aplicar, face.nome)) }
         }
         estado.mensagem?.let { item { Texto(it) } }
         if (face.descricao.isNotBlank()) item { Texto(face.descricao) }
