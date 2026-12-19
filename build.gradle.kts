@@ -11,7 +11,16 @@ plugins {
 // <app>.watchfacepush.<face>, senão o relógio recusa a instalação.
 val pacoteLoja = providers.gradleProperty("gwf.pacoteApp").get()
 // O validador oficial do Watch Face Push (carregado à parte, veja ValidarFaceParaLoja).
-val validador by configurations.creating
+val validador by configurations.creating {
+    isCanBeConsumed = false
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
+        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
+        attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment.STANDARD_JVM))
+        attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
+    }
+}
 dependencies {
     validador("com.google.android.wearable.watchface.validator:validator-push:1.0.0-alpha09")
 }
