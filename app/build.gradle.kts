@@ -83,6 +83,7 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.wear.compose.material3)
     implementation(libs.wear.compose.foundation)
+    implementation(libs.wear.compose.navigation)
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
@@ -100,6 +101,7 @@ val montarCatalogo = tasks.register<MontarCatalogo>("montarCatalogo") {
         entradas.from(rootProject.file("faces/$face/build/loja"))
         entradas.from(rootProject.file("faces/$face/face.json"))
         entradas.from(rootProject.file("faces/$face/src/main/res/drawable-nodpi/preview.png"))
+        entradas.from(rootProject.file("faces/$face/src/main/res/raw/watchface.xml"))
     }
     assets.set(layout.buildDirectory.dir("generated/catalogo/assets"))
     res.set(layout.buildDirectory.dir("generated/catalogo/res"))

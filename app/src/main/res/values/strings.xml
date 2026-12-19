@@ -4,11 +4,18 @@
   <string name="carregando">Carregando…</string>
   <string name="instalando">Instalando…</string>
   <string name="em_uso">Em uso</string>
-  <string name="no_relogio">No relógio · toque para usar</string>
+  <string name="no_relogio">No relógio · ativar</string>
   <string name="toque_para_usar">Toque para usar</string>
   <string name="dica">Uma face por vez: escolher outra troca a atual.</string>
   <string name="pronto">Pronto! A face já está no relógio.</string>
   <string name="ativada">Face ativada.</string>
-  <string name="ative_manual">Face instalada. Para usar, toque e segure o mostrador e escolha %1$s.</string>
+  <string name="ative_manual">%1$s está no relógio. Para usar: toque e segure o mostrador e escolha %1$s. Depois disso, as próximas trocas pelo app já entram em uso sozinhas.</string>
+  <string name="todas_as_faces">Todas as faces</string>
+  <string name="categorias">Categorias</string>
+  <string name="usar_esta_face">Usar esta face</string>
+  <plurals name="n_faces">
+    <item quantity="one">%d face</item>
+    <item quantity="other">%d faces</item>
+  </plurals>
   <string name="erro">Não deu certo: %1$s</string>
 </resources>

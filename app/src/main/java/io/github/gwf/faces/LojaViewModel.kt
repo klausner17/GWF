@@ -20,6 +20,7 @@ data class Instalada(val slotId: String, val pacote: String, val versao: Long, v
 data class EstadoLoja(
     val carregando: Boolean = true,
     val faces: List<Face> = emptyList(),
+    val categorias: List<Pair<String, List<Face>>> = emptyList(),
     val instalada: Instalada? = null,
     /** id da face que está sendo instalada agora. */
     val instalando: String? = null,
@@ -30,6 +31,8 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
     private val catalogo = Catalogo(app)
     private val push: WatchFacePushManager = WatchFacePushManagerFactory.createWatchFacePushManager(app)
 
+    private val preferencias = app.getSharedPreferences("gwf", android.content.Context.MODE_PRIVATE)
+
     private val _estado = MutableStateFlow(EstadoLoja())
     val estado: StateFlow<EstadoLoja> = _estado
 
@@ -37,7 +40,7 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val faces = withContext(Dispatchers.IO) { catalogo.carregar() }
-                _estado.update { it.copy(faces = faces) }
+                _estado.update { it.copy(faces = faces, categorias = catalogo.categorias(faces)) }
                 atualizarInstalada()
                 atualizarSeTiverVersaoNova()
             } catch (e: Exception) {
@@ -49,7 +52,8 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Coloca a face no relógio. Se outra face do app já ocupa o espaço, ela é trocada.
+     * Coloca a face no relógio. O Wear OS 6 dá um só espaço por app: se outra face do app
+     * já está lá, ela é substituída no mesmo espaço (e, se estava em uso, a nova já entra em uso).
      * [podeAtivar] diz se o usuário deu a permissão para o app trocar o mostrador sozinho.
      */
     fun usar(face: Face, podeAtivar: Boolean) {
@@ -59,18 +63,14 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val atual = _estado.value.instalada
                 val slotId = when {
-                    atual?.pacote == face.pacote -> atual.slotId
-                    atual != null -> {
-                        push.removeWatchFace(atual.slotId)
-                        instalar(face)
-                    }
-                    else -> instalar(face)
+                    atual == null -> instalar(face)
+                    atual.pacote == face.pacote -> atual.slotId
+                    else -> substituir(atual.slotId, face)
                 }
-                val texto = if (podeAtivar) {
-                    push.setWatchFaceAsActive(slotId)
-                    app().getString(R.string.ativada)
-                } else {
-                    app().getString(R.string.ative_manual, face.nome)
+                val texto = when {
+                    push.isWatchFaceActive(face.pacote) -> app().getString(R.string.ativada)
+                    podeAtivar && ativarPeloApp(slotId) -> app().getString(R.string.ativada)
+                    else -> app().getString(R.string.ative_manual, face.nome)
                 }
                 atualizarInstalada()
                 _estado.update { it.copy(mensagem = texto) }
@@ -83,11 +83,36 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * O Wear OS só deixa o app ativar a face sozinho UMA vez na vida. Depois disso a pessoa
+     * ativa à mão (tocar e segurar o mostrador), e as trocas seguintes mantêm a face em uso.
+     */
+    private suspend fun ativarPeloApp(slotId: String): Boolean {
+        if (preferencias.getBoolean(ATIVACAO_USADA, false)) return false
+        preferencias.edit().putBoolean(ATIVACAO_USADA, true).apply()
+        return try {
+            push.setWatchFaceAsActive(slotId)
+            true
+        } catch (e: Exception) {
+            Log.w("GwfFaces", "O sistema não deixou ativar pelo app", e)
+            false
+        }
+    }
+
     private suspend fun instalar(face: Face): String {
         val arquivo = withContext(Dispatchers.IO) { catalogo.copiarApk(face.id) }
         return ParcelFileDescriptor.open(arquivo, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
             push.addWatchFace(fd, catalogo.token(face.id)).slotId
         }
+    }
+
+    /** Troca a face do espaço por outra. Se a antiga estava em uso, a nova fica em uso. */
+    private suspend fun substituir(slotId: String, face: Face): String {
+        val arquivo = withContext(Dispatchers.IO) { catalogo.copiarApk(face.id) }
+        ParcelFileDescriptor.open(arquivo, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+            push.updateWatchFace(slotId, fd, catalogo.token(face.id))
+        }
+        return slotId
     }
 
     /** Se o app foi atualizado e trouxe uma versão nova da face instalada, atualiza no relógio. */
@@ -123,4 +148,8 @@ class LojaViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun app() = getApplication<Application>()
+
+    private companion object {
+        const val ATIVACAO_USADA = "ativacao_usada"
+    }
 }

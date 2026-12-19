@@ -12,6 +12,10 @@ data class Face(
     val id: String,
     val nome: String,
     val descricao: String,
+    /** Ex.: "Digital, full dark". */
+    val estilo: String,
+    /** Categorias à mão (face.json "categories") + as automáticas do build. */
+    val categorias: List<String>,
     val pacote: String,
     val versao: Long,
     val previa: ImageBitmap?
@@ -42,10 +46,18 @@ class Catalogo(private val context: Context) {
                 BitmapFactory.decodeStream(entrada, null, opcoes)?.asImageBitmap()
             }
         }.getOrNull()
+        val manuais = json?.optJSONArray("categories")?.let { lista ->
+            (0 until lista.length()).map { lista.getString(it) }
+        }.orEmpty()
+        val automaticas = runCatching {
+            assets.open("faces/${id}_auto.txt").bufferedReader().readLines()
+        }.getOrDefault(emptyList())
         return Face(
             id = id,
             nome = json?.optString("name")?.takeIf { it.isNotBlank() } ?: id,
             descricao = json?.optString("description").orEmpty(),
+            estilo = json?.optString("style").orEmpty(),
+            categorias = (manuais + automaticas).map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
             pacote = info.packageName,
             versao = info.longVersionCode,
             previa = previa
@@ -62,6 +74,20 @@ class Catalogo(private val context: Context) {
         return destino
     }
 
+    /** Categorias na ordem do menu: primeiro as conhecidas, depois as novas em ordem alfabética. */
+    fun categorias(faces: List<Face>): List<Pair<String, List<Face>>> {
+        val todas = faces.flatMap { it.categorias }.distinct()
+        val ordem = ORDEM.filter { it in todas } + (todas - ORDEM.toSet()).sorted()
+        return ordem.map { nome -> nome to faces.filter { nome in it.categorias } }
+    }
+
     fun token(id: String): String =
         assets.open("faces/${id}_token.txt").bufferedReader().readText().trim()
+
+    companion object {
+        private val ORDEM = listOf(
+            "Analógicas", "Digitais", "Minimalistas", "Clássicas", "Esportivas", "Escuras",
+            "Coloridas", "Divertidas", "Mexem com o pulso", "Com widgets", "Troca de cor", "Batimentos"
+        )
+    }
 }
