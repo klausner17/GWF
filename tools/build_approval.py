@@ -18,6 +18,7 @@ for d in sorted((ROOT / "faces").iterdir()):
     dest.mkdir(parents=True)
     res = d / "src/main/res"
     shutil.copy(res / "raw/watchface.xml", dest / "watchface.xml")
+    shutil.copy(res / "values/strings.xml", dest / "strings.xml")  # textos que o XML usa pelo nome
     for png in (res / "drawable-nodpi").glob("*.png"):
         shutil.copy(png, dest / png.name)
     entry = {"id": d.name, **json.loads(meta.read_text())}

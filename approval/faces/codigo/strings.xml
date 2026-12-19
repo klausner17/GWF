@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Código</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_ciano">Ciano</string>
+  <string name="cor_vermelho">Vermelho</string>
+  <string name="cor_ambar">Âmbar</string>
+  <string name="cor_roxo">Roxo</string>
+</resources>

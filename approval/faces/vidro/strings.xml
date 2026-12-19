@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Vidro</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Direita</string>
+</resources>

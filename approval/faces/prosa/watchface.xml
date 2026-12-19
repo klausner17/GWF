@@ -1,0 +1,1290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prosa: minimalista, a hora por extenso. Gerado por tools/prosa.py (não edite à mão, exceto entre os marcadores de complicações). -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_tinta" colors="#ff27497a #ff8ea9d4"/>
+      <ColorOption id="1" displayName="cor_terracota" colors="#ffa3452a #ffd69a82"/>
+      <ColorOption id="2" displayName="cor_musgo" colors="#ff46642f #ffa3c08a"/>
+      <ColorOption id="3" displayName="cor_vinho" colors="#ff7a2742 #ffcf93a6"/>
+      <ColorOption id="4" displayName="cor_grafite" colors="#ff45454a #ffb4b4ba"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#ff000000">
+    <Group name="ativo" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="fundo"/>
+      </PartImage>
+      <PartText x="0" y="108" width="450" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="MEDIUM" color="#ff6b6358">
+            <Template>%s  %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Line startX="207.0" startY="150" endX="243.0" endY="150">
+          <Stroke color="[CONFIGURATION.accent.0]" thickness="3" cap="ROUND"/>
+        </Line>
+      </PartDraw>
+      <Condition>
+        <Expressions>
+          <Expression name="h1"><![CDATA[[HOUR_1_12] == 1]]></Expression>
+          <Expression name="h2"><![CDATA[[HOUR_1_12] == 2]]></Expression>
+          <Expression name="h3"><![CDATA[[HOUR_1_12] == 3]]></Expression>
+          <Expression name="h4"><![CDATA[[HOUR_1_12] == 4]]></Expression>
+          <Expression name="h5"><![CDATA[[HOUR_1_12] == 5]]></Expression>
+          <Expression name="h6"><![CDATA[[HOUR_1_12] == 6]]></Expression>
+          <Expression name="h7"><![CDATA[[HOUR_1_12] == 7]]></Expression>
+          <Expression name="h8"><![CDATA[[HOUR_1_12] == 8]]></Expression>
+          <Expression name="h9"><![CDATA[[HOUR_1_12] == 9]]></Expression>
+          <Expression name="h10"><![CDATA[[HOUR_1_12] == 10]]></Expression>
+          <Expression name="h11"><![CDATA[[HOUR_1_12] == 11]]></Expression>
+          <Expression name="h12"><![CDATA[[HOUR_1_12] == 12]]></Expression>
+        </Expressions>
+        <Compare expression="h1">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_01]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h2">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_02]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h3">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_03]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h4">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_04]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h5">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_05]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h6">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_06]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h7">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_07]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h8">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_08]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h9">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_09]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h10">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_10]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h11">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_11]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h12">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="MEDIUM" color="#ff1f1c19"><![CDATA[hora_12]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+      </Condition>
+      <Condition>
+        <Expressions>
+          <Expression name="m0"><![CDATA[[MINUTE] == 0]]></Expression>
+          <Expression name="m1"><![CDATA[[MINUTE] == 1]]></Expression>
+          <Expression name="m2"><![CDATA[[MINUTE] == 2]]></Expression>
+          <Expression name="m3"><![CDATA[[MINUTE] == 3]]></Expression>
+          <Expression name="m4"><![CDATA[[MINUTE] == 4]]></Expression>
+          <Expression name="m5"><![CDATA[[MINUTE] == 5]]></Expression>
+          <Expression name="m6"><![CDATA[[MINUTE] == 6]]></Expression>
+          <Expression name="m7"><![CDATA[[MINUTE] == 7]]></Expression>
+          <Expression name="m8"><![CDATA[[MINUTE] == 8]]></Expression>
+          <Expression name="m9"><![CDATA[[MINUTE] == 9]]></Expression>
+          <Expression name="m10"><![CDATA[[MINUTE] == 10]]></Expression>
+          <Expression name="m11"><![CDATA[[MINUTE] == 11]]></Expression>
+          <Expression name="m12"><![CDATA[[MINUTE] == 12]]></Expression>
+          <Expression name="m13"><![CDATA[[MINUTE] == 13]]></Expression>
+          <Expression name="m14"><![CDATA[[MINUTE] == 14]]></Expression>
+          <Expression name="m15"><![CDATA[[MINUTE] == 15]]></Expression>
+          <Expression name="m16"><![CDATA[[MINUTE] == 16]]></Expression>
+          <Expression name="m17"><![CDATA[[MINUTE] == 17]]></Expression>
+          <Expression name="m18"><![CDATA[[MINUTE] == 18]]></Expression>
+          <Expression name="m19"><![CDATA[[MINUTE] == 19]]></Expression>
+          <Expression name="m20"><![CDATA[[MINUTE] == 20]]></Expression>
+          <Expression name="m21"><![CDATA[[MINUTE] == 21]]></Expression>
+          <Expression name="m22"><![CDATA[[MINUTE] == 22]]></Expression>
+          <Expression name="m23"><![CDATA[[MINUTE] == 23]]></Expression>
+          <Expression name="m24"><![CDATA[[MINUTE] == 24]]></Expression>
+          <Expression name="m25"><![CDATA[[MINUTE] == 25]]></Expression>
+          <Expression name="m26"><![CDATA[[MINUTE] == 26]]></Expression>
+          <Expression name="m27"><![CDATA[[MINUTE] == 27]]></Expression>
+          <Expression name="m28"><![CDATA[[MINUTE] == 28]]></Expression>
+          <Expression name="m29"><![CDATA[[MINUTE] == 29]]></Expression>
+          <Expression name="m30"><![CDATA[[MINUTE] == 30]]></Expression>
+          <Expression name="m31"><![CDATA[[MINUTE] == 31]]></Expression>
+          <Expression name="m32"><![CDATA[[MINUTE] == 32]]></Expression>
+          <Expression name="m33"><![CDATA[[MINUTE] == 33]]></Expression>
+          <Expression name="m34"><![CDATA[[MINUTE] == 34]]></Expression>
+          <Expression name="m35"><![CDATA[[MINUTE] == 35]]></Expression>
+          <Expression name="m36"><![CDATA[[MINUTE] == 36]]></Expression>
+          <Expression name="m37"><![CDATA[[MINUTE] == 37]]></Expression>
+          <Expression name="m38"><![CDATA[[MINUTE] == 38]]></Expression>
+          <Expression name="m39"><![CDATA[[MINUTE] == 39]]></Expression>
+          <Expression name="m40"><![CDATA[[MINUTE] == 40]]></Expression>
+          <Expression name="m41"><![CDATA[[MINUTE] == 41]]></Expression>
+          <Expression name="m42"><![CDATA[[MINUTE] == 42]]></Expression>
+          <Expression name="m43"><![CDATA[[MINUTE] == 43]]></Expression>
+          <Expression name="m44"><![CDATA[[MINUTE] == 44]]></Expression>
+          <Expression name="m45"><![CDATA[[MINUTE] == 45]]></Expression>
+          <Expression name="m46"><![CDATA[[MINUTE] == 46]]></Expression>
+          <Expression name="m47"><![CDATA[[MINUTE] == 47]]></Expression>
+          <Expression name="m48"><![CDATA[[MINUTE] == 48]]></Expression>
+          <Expression name="m49"><![CDATA[[MINUTE] == 49]]></Expression>
+          <Expression name="m50"><![CDATA[[MINUTE] == 50]]></Expression>
+          <Expression name="m51"><![CDATA[[MINUTE] == 51]]></Expression>
+          <Expression name="m52"><![CDATA[[MINUTE] == 52]]></Expression>
+          <Expression name="m53"><![CDATA[[MINUTE] == 53]]></Expression>
+          <Expression name="m54"><![CDATA[[MINUTE] == 54]]></Expression>
+          <Expression name="m55"><![CDATA[[MINUTE] == 55]]></Expression>
+          <Expression name="m56"><![CDATA[[MINUTE] == 56]]></Expression>
+          <Expression name="m57"><![CDATA[[MINUTE] == 57]]></Expression>
+          <Expression name="m58"><![CDATA[[MINUTE] == 58]]></Expression>
+          <Expression name="m59"><![CDATA[[MINUTE] == 59]]></Expression>
+        </Expressions>
+        <Compare expression="m0">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_00]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m1">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_01]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m2">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_02]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m3">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_03]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m4">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_04]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m5">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_05]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m6">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_06]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m7">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_07]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m8">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_08]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m9">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_09]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m10">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_10]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m11">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_11]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m12">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_12]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m13">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_13]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m14">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_14]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m15">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_15]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m16">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_16]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m17">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_17]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m18">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_18]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m19">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_19]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m20">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_20]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m21">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_21]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m22">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_22]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m23">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_23]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m24">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_24]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m25">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_25]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m26">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_26]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m27">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_27]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m28">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_28]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m29">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_29]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m30">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_30]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m31">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_31]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m32">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_32]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m33">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_33]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m34">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_34]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m35">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_35]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m36">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_36]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m37">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_37]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m38">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_38]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m39">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_39]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m40">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_40]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m41">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_41]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m42">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_42]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m43">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_43]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m44">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_44]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m45">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_45]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m46">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_46]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m47">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_47]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m48">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_48]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m49">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_49]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m50">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_50]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m51">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_51]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m52">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_52]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m53">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_53]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m54">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_54]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m55">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_55]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m56">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_56]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m57">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_57]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m58">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_58]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m59">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="NORMAL" color="[CONFIGURATION.accent.0]"><![CDATA[minuto_59]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+      </Condition>
+      <Condition>
+        <Expressions>
+          <Expression name="periodo_madrugada"><![CDATA[[HOUR_0_23] < 6]]></Expression>
+          <Expression name="periodo_manha"><![CDATA[[HOUR_0_23] < 12]]></Expression>
+          <Expression name="periodo_tarde"><![CDATA[[HOUR_0_23] < 18]]></Expression>
+          <Expression name="periodo_noite"><![CDATA[[HOUR_0_23] < 24]]></Expression>
+        </Expressions>
+        <Compare expression="periodo_madrugada">
+            <PartText x="40" y="292" width="370" height="32">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#ff6b6358"><![CDATA[periodo_madrugada]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="periodo_manha">
+            <PartText x="40" y="292" width="370" height="32">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#ff6b6358"><![CDATA[periodo_manha]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="periodo_tarde">
+            <PartText x="40" y="292" width="370" height="32">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#ff6b6358"><![CDATA[periodo_tarde]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="periodo_noite">
+            <PartText x="40" y="292" width="370" height="32">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#ff6b6358"><![CDATA[periodo_noite]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+      </Condition>
+    </Group>
+    <!-- Always On: fundo preto, só a hora e os minutos em traço leve. Nada se mexe. -->
+    <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Condition>
+        <Expressions>
+          <Expression name="h1"><![CDATA[[HOUR_1_12] == 1]]></Expression>
+          <Expression name="h2"><![CDATA[[HOUR_1_12] == 2]]></Expression>
+          <Expression name="h3"><![CDATA[[HOUR_1_12] == 3]]></Expression>
+          <Expression name="h4"><![CDATA[[HOUR_1_12] == 4]]></Expression>
+          <Expression name="h5"><![CDATA[[HOUR_1_12] == 5]]></Expression>
+          <Expression name="h6"><![CDATA[[HOUR_1_12] == 6]]></Expression>
+          <Expression name="h7"><![CDATA[[HOUR_1_12] == 7]]></Expression>
+          <Expression name="h8"><![CDATA[[HOUR_1_12] == 8]]></Expression>
+          <Expression name="h9"><![CDATA[[HOUR_1_12] == 9]]></Expression>
+          <Expression name="h10"><![CDATA[[HOUR_1_12] == 10]]></Expression>
+          <Expression name="h11"><![CDATA[[HOUR_1_12] == 11]]></Expression>
+          <Expression name="h12"><![CDATA[[HOUR_1_12] == 12]]></Expression>
+        </Expressions>
+        <Compare expression="h1">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_01]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h2">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_02]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h3">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_03]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h4">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_04]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h5">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_05]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h6">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_06]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h7">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_07]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h8">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_08]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h9">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_09]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h10">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_10]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h11">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_11]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="h12">
+            <PartText x="40" y="160" width="370" height="84">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="64" weight="LIGHT" color="#ffcfcac1"><![CDATA[hora_12]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+      </Condition>
+      <Condition>
+        <Expressions>
+          <Expression name="m0"><![CDATA[[MINUTE] == 0]]></Expression>
+          <Expression name="m1"><![CDATA[[MINUTE] == 1]]></Expression>
+          <Expression name="m2"><![CDATA[[MINUTE] == 2]]></Expression>
+          <Expression name="m3"><![CDATA[[MINUTE] == 3]]></Expression>
+          <Expression name="m4"><![CDATA[[MINUTE] == 4]]></Expression>
+          <Expression name="m5"><![CDATA[[MINUTE] == 5]]></Expression>
+          <Expression name="m6"><![CDATA[[MINUTE] == 6]]></Expression>
+          <Expression name="m7"><![CDATA[[MINUTE] == 7]]></Expression>
+          <Expression name="m8"><![CDATA[[MINUTE] == 8]]></Expression>
+          <Expression name="m9"><![CDATA[[MINUTE] == 9]]></Expression>
+          <Expression name="m10"><![CDATA[[MINUTE] == 10]]></Expression>
+          <Expression name="m11"><![CDATA[[MINUTE] == 11]]></Expression>
+          <Expression name="m12"><![CDATA[[MINUTE] == 12]]></Expression>
+          <Expression name="m13"><![CDATA[[MINUTE] == 13]]></Expression>
+          <Expression name="m14"><![CDATA[[MINUTE] == 14]]></Expression>
+          <Expression name="m15"><![CDATA[[MINUTE] == 15]]></Expression>
+          <Expression name="m16"><![CDATA[[MINUTE] == 16]]></Expression>
+          <Expression name="m17"><![CDATA[[MINUTE] == 17]]></Expression>
+          <Expression name="m18"><![CDATA[[MINUTE] == 18]]></Expression>
+          <Expression name="m19"><![CDATA[[MINUTE] == 19]]></Expression>
+          <Expression name="m20"><![CDATA[[MINUTE] == 20]]></Expression>
+          <Expression name="m21"><![CDATA[[MINUTE] == 21]]></Expression>
+          <Expression name="m22"><![CDATA[[MINUTE] == 22]]></Expression>
+          <Expression name="m23"><![CDATA[[MINUTE] == 23]]></Expression>
+          <Expression name="m24"><![CDATA[[MINUTE] == 24]]></Expression>
+          <Expression name="m25"><![CDATA[[MINUTE] == 25]]></Expression>
+          <Expression name="m26"><![CDATA[[MINUTE] == 26]]></Expression>
+          <Expression name="m27"><![CDATA[[MINUTE] == 27]]></Expression>
+          <Expression name="m28"><![CDATA[[MINUTE] == 28]]></Expression>
+          <Expression name="m29"><![CDATA[[MINUTE] == 29]]></Expression>
+          <Expression name="m30"><![CDATA[[MINUTE] == 30]]></Expression>
+          <Expression name="m31"><![CDATA[[MINUTE] == 31]]></Expression>
+          <Expression name="m32"><![CDATA[[MINUTE] == 32]]></Expression>
+          <Expression name="m33"><![CDATA[[MINUTE] == 33]]></Expression>
+          <Expression name="m34"><![CDATA[[MINUTE] == 34]]></Expression>
+          <Expression name="m35"><![CDATA[[MINUTE] == 35]]></Expression>
+          <Expression name="m36"><![CDATA[[MINUTE] == 36]]></Expression>
+          <Expression name="m37"><![CDATA[[MINUTE] == 37]]></Expression>
+          <Expression name="m38"><![CDATA[[MINUTE] == 38]]></Expression>
+          <Expression name="m39"><![CDATA[[MINUTE] == 39]]></Expression>
+          <Expression name="m40"><![CDATA[[MINUTE] == 40]]></Expression>
+          <Expression name="m41"><![CDATA[[MINUTE] == 41]]></Expression>
+          <Expression name="m42"><![CDATA[[MINUTE] == 42]]></Expression>
+          <Expression name="m43"><![CDATA[[MINUTE] == 43]]></Expression>
+          <Expression name="m44"><![CDATA[[MINUTE] == 44]]></Expression>
+          <Expression name="m45"><![CDATA[[MINUTE] == 45]]></Expression>
+          <Expression name="m46"><![CDATA[[MINUTE] == 46]]></Expression>
+          <Expression name="m47"><![CDATA[[MINUTE] == 47]]></Expression>
+          <Expression name="m48"><![CDATA[[MINUTE] == 48]]></Expression>
+          <Expression name="m49"><![CDATA[[MINUTE] == 49]]></Expression>
+          <Expression name="m50"><![CDATA[[MINUTE] == 50]]></Expression>
+          <Expression name="m51"><![CDATA[[MINUTE] == 51]]></Expression>
+          <Expression name="m52"><![CDATA[[MINUTE] == 52]]></Expression>
+          <Expression name="m53"><![CDATA[[MINUTE] == 53]]></Expression>
+          <Expression name="m54"><![CDATA[[MINUTE] == 54]]></Expression>
+          <Expression name="m55"><![CDATA[[MINUTE] == 55]]></Expression>
+          <Expression name="m56"><![CDATA[[MINUTE] == 56]]></Expression>
+          <Expression name="m57"><![CDATA[[MINUTE] == 57]]></Expression>
+          <Expression name="m58"><![CDATA[[MINUTE] == 58]]></Expression>
+          <Expression name="m59"><![CDATA[[MINUTE] == 59]]></Expression>
+        </Expressions>
+        <Compare expression="m0">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_00]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m1">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_01]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m2">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_02]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m3">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_03]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m4">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_04]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m5">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_05]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m6">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_06]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m7">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_07]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m8">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_08]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m9">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_09]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m10">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_10]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m11">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_11]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m12">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_12]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m13">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_13]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m14">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_14]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m15">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_15]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m16">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_16]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m17">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_17]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m18">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_18]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m19">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_19]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m20">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_20]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m21">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_21]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m22">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_22]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m23">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_23]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m24">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_24]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m25">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_25]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m26">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_26]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m27">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_27]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m28">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_28]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m29">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_29]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m30">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_30]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m31">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_31]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m32">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_32]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m33">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_33]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m34">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_34]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m35">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_35]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m36">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_36]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m37">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_37]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m38">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_38]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m39">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_39]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m40">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_40]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m41">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_41]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m42">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_42]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m43">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_43]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m44">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_44]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m45">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_45]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m46">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_46]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m47">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_47]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m48">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_48]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m49">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_49]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m50">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_50]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m51">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_51]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m52">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_52]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m53">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_53]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m54">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_54]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m55">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_55]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m56">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_56]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m57">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_57]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m58">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_58]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+        <Compare expression="m59">
+            <PartText x="20" y="242" width="410" height="50">
+              <Text align="CENTER" ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="LIGHT" color="[CONFIGURATION.accent.1]"><![CDATA[minuto_59]]></Font>
+              </Text>
+            </PartText>
+        </Compare>
+      </Condition>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="175" y="334" width="100" height="72" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="100" height="72" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="40" y="9" width="19" height="19" tintColor="#ff6b6358">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="28" width="100" height="44">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ff1f1c19">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="100" height="56">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ff1f1c19">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="58" width="80" height="8">
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ffd8cfbf"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 80, 8, 80)"/>
+            <Fill color="[CONFIGURATION.accent.0]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="32" y="18" width="36" height="36" tintColor="#ff1f1c19">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="32" y="18" width="36" height="36">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Pista</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_laranja">Laranja</string>
+  <string name="cor_vermelho">Vermelho</string>
+  <string name="cor_amarelo">Amarelo</string>
+  <string name="cor_ciano">Ciano</string>
+  <string name="cor_limao">Verde-limão</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Direita</string>
+</resources>

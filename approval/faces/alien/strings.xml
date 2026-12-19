@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Alien</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_acido">Ácido</string>
+  <string name="cor_sangue">Sangue</string>
+  <string name="cor_toxina">Toxina</string>
+  <string name="cor_ambar">Âmbar</string>
+  <string name="cor_gelo">Gelo</string>
+</resources>
