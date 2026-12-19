@@ -16,8 +16,8 @@ Toda face tem opções de cor que a pessoa troca no relógio, em *Personalizar*.
   que mudam de cor.
 - Imagens que mudam de cor são desenhadas em branco ou cinza e coloridas com `tintColor`.
 - A primeira opção (`defaultValue="0"`) é a cor da prévia e a que mais combina com o tema.
-- Todas as opções precisam ter bom contraste com o fundo. Teste cada uma na página de
-  aprovação.
+- Todas as opções precisam ter bom contraste com o fundo. Confira cada uma na prévia
+  (veja como em [criar-uma-face.md](criar-uma-face.md#4-confira)).
 - Os nomes das cores ficam em `strings.xml` (`cor_*`) e são traduzidos (veja a seção 8).
 
 **Exceção:** quando trocar a cor foge do tema. Exemplos: Costa Neon (o pôr do sol é a
@@ -56,7 +56,7 @@ Toda face tem um modo Always On pensado, não apenas a face normal escurecida.
 - Use contornos ou traços finos e cores apagadas (cinza, ou a cor de destaque com pouco
   brilho).
 - Nada se mexe: sem animação, sem segundos, sem Gyro.
-- Confira o modo Always On na página de aprovação antes do merge.
+- Confira o modo Always On (`preview_ambient.png`) antes do merge.
 
 ## 4. Leitura rápida
 
@@ -142,8 +142,10 @@ Confira cada item antes de mesclar o PR de uma face nova ou alterada:
 - [ ] `strings.xml` em `values/`, `values-en/` e `values-es/`, com as mesmas chaves.
 - [ ] `python3 tools/validate.py` passa (o CI também roda).
 - [ ] `face.json` com nome, estilo, descrição e categorias.
-- [ ] Face aparece na página de aprovação (`build_approval.py`, `previews.js`) e a página foi
-      republicada.
-- [ ] Prévia entregue: link da página de aprovação e `preview.png` em
-      `/mnt/project-files/previas/`, com o convite para mandar melhorias pela nota da página.
+- [ ] `build_approval.py` e `previews.js` rodaram: `preview.png` e `preview_ambient.png`
+      conferidos.
+- [ ] Face animada (segundos, Gyro, animação): prévia animada gerada com
+      `node tools/previa_animada.js <id>` e conferida.
+- [ ] Prévia entregue na conversa: `preview.png` (e o `.gif`, se animada) em
+      `/mnt/project-files/previas/` e anexados na mensagem.
 - [ ] Face listada no `README.md` e em [testar-no-relogio.md](testar-no-relogio.md).

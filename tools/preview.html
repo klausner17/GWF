@@ -12,4 +12,14 @@
     face.draw(document.getElementById('c').getContext('2d'), 450, t, { ambient });
     return document.getElementById('c').toDataURL('image/png');
   };
+  // Um quadro da prévia animada: ms depois de 10:08:32, com o braço inclinado (Gyro).
+  window.renderFrame = async (id, ms, tilt) => {
+    await WFF.loadIcons('../approval/icons/');
+    window._faces = window._faces || {};
+    const face = window._faces[id] || (window._faces[id] = await WFF.Face.load(`../approval/faces/${id}/`));
+    await document.fonts.ready;
+    const t = new Date(new Date(2026, 11, 18, 10, 8, 32).getTime() + ms);
+    face.draw(document.getElementById('c').getContext('2d'), 450, t, { tilt });
+    return document.getElementById('c').toDataURL('image/png');
+  };
 </script></body></html>

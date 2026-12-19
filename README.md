@@ -34,22 +34,23 @@ e textos em português, inglês e espanhol.
 
 ```
 faces/<face>/                 uma face = um APK
-  face.json                   nome e descrição (para a página de aprovação)
+  face.json                   nome, descrição e categorias (usado pelo app GWF Faces)
   src/main/res/raw/watchface.xml   o desenho da face
   src/main/res/drawable-nodpi/     mostrador, ponteiros e prévia (PNG)
 app/                          app GWF Faces: todas as faces num só app, para a Play Store
-approval/                     página de aprovação (prévia ao vivo de cada face)
+approval/                     renderizador local das prévias (preview.png, GIF animado)
 tools/                        scripts para gerar imagens, prévias e validar
 docs/testar-no-relogio.md     passo a passo para instalar no relógio
 docs/boas-praticas.md         regras que toda face segue
 docs/criar-uma-face.md        passo a passo para criar uma face
 ```
 
-1. **Aprovar:** a página `approval/` desenha cada face ao vivo a partir do mesmo
-   `watchface.xml`, com modo normal e Always On, e guarda sua decisão.
+1. **Ver a prévia:** `tools/previews.js` desenha cada face a partir do mesmo
+   `watchface.xml` (modo normal e Always On), e `tools/previa_animada.js` gera um GIF das
+   faces que se mexem.
 2. **Gerar APK:** a cada push que mexe no build (`faces/`, `app/`, Gradle, `keystore/`,
    `tools/validate.py` ou o workflow), o GitHub Actions valida os XML contra o esquema oficial e
-   gera um APK por face. Mudanças só em docs, prévias ou na página de aprovação pulam o build. Na `main`, os APKs vão para a
+   gera um APK por face. Mudanças só em docs, prévias ou scripts pulam o build. Na `main`, os APKs vão para a
    [Release fixa](https://github.com/klausner17/GWF/releases/latest), com links que não mudam:
    `https://github.com/klausner17/GWF/releases/latest/download/<face>-debug.apk`.
 3. **Escolher widgets:** Pulso, Pista, Órbita, Vidro e Bloco têm dois espaços onde você escolhe o widget, em *Personalizar*.
@@ -67,8 +68,9 @@ python3 tools/tazo.py            # gera as imagens da face Tazo
 python3 tools/alien.py           # gera as imagens e o XML da face Alien
 python3 tools/esportes.py        # gera as 6 faces de esportes (imagens, XML e módulo)
 python3 tools/complicacoes.py    # gera os espaços de widget das faces (edite SLOTS lá)
-python3 tools/build_approval.py  # copia as faces para a página de aprovação
+python3 tools/build_approval.py  # copia as faces para approval/faces/ (usado pelas prévias)
 node tools/previews.js           # gera preview.png de cada face (Playwright)
+node tools/previa_animada.js <id> # gera o GIF animado de uma face que se mexe
 python3 tools/validate.py        # valida os XML (pip install xmlschema)
 gradle assembleAvulsaDebug       # gera os APKs das faces (Android SDK, Gradle 9.4+, JDK 17+)
 gradle :app:assembleDebug        # gera o app GWF Faces com todas as faces
