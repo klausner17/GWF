@@ -31,6 +31,8 @@ app/                          app GWF Faces: todas as faces num só app, para a 
 approval/                     página de aprovação (prévia ao vivo de cada face)
 tools/                        scripts para gerar imagens, prévias e validar
 docs/testar-no-relogio.md     passo a passo para instalar no relógio
+docs/boas-praticas.md         regras que toda face segue
+docs/criar-uma-face.md        passo a passo para criar uma face
 ```
 
 1. **Aprovar:** a página `approval/` desenha cada face ao vivo a partir do mesmo
@@ -60,7 +62,9 @@ gradle assembleAvulsaDebug       # gera os APKs das faces (Android SDK, Gradle 9
 gradle :app:assembleDebug        # gera o app GWF Faces com todas as faces
 ```
 
-Para criar uma face nova, copie uma pasta de `faces/`, troque o nome do pacote em
-`build.gradle.kts`, o nome em `strings.xml` e `face.json`, e edite o `watchface.xml`.
+Para criar uma face nova, siga [docs/criar-uma-face.md](docs/criar-uma-face.md) (ou use
+`/nova-face` no Claude Code). Toda face segue as [boas práticas](docs/boas-praticas.md):
+opções de cor, espaços de widget, Always On, leitura rápida e textos em português, inglês
+e espanhol.
 
 Referência do formato: <https://developer.android.com/training/wearables/wff>
