@@ -64,26 +64,38 @@ Limites do Watch Face Format v1 que já encontramos:
 
 ```sh
 python3 tools/validate.py        # XML contra o esquema oficial
-python3 tools/build_approval.py  # copia a face para a página de aprovação
-node tools/previews.js           # gera preview.png
+python3 tools/build_approval.py  # copia a face para approval/faces/ (usado pelas prévias)
+node tools/previews.js           # gera preview.png e preview_ambient.png
 ```
 
-Abra a página de aprovação e confira a face normal, o Always On e todas as cores. Depois
-republique os arquivos de `approval/`.
+Olhe o `preview.png` e o `preview_ambient.png` e confira a face normal, o Always On e o
+contraste. Para conferir as outras cores, troque o `defaultValue` da `ColorConfiguration`
+por um momento, rode `previews.js` de novo e volte o valor.
+
+### Face animada: prévia animada
+
+Se a face se mexe (ponteiro de segundos, Gyro, animação com pausa), uma imagem parada não
+mostra o principal. Gere também uma prévia animada:
+
+```sh
+node tools/previa_animada.js <id>          # 6 s a 10 quadros por segundo
+node tools/previa_animada.js <id> 10 12    # 10 s a 12 quadros por segundo
+```
+
+O script anda o relógio a partir de 10:08:32 e inclina o braço para os dois lados (Gyro).
+Sai em `approval/faces/<id>/preview.gif` (fica fora do git). Abra o GIF e confira se a
+animação está suave, com pausa, e sem nada sobreposto. Para uma animação com pausa longa,
+aumente os segundos até o ciclo inteiro caber no vídeo.
 
 ## 5. Mande a prévia (obrigatório)
 
-Toda face criada ou alterada é entregue com uma prévia, para a pessoa pedir melhorias sem
-instalar nada no relógio:
+Toda face criada ou alterada é entregue com a prévia na própria conversa, para a pessoa
+ver e pedir melhorias sem instalar nada no relógio:
 
-1. Republique a [página de aprovação](https://claude.ai/artifact/DuBHC5MS8fiKWpPjMTxHWt)
-   com a face (ela desenha o `watchface.xml` real, com modo normal, Always On e as cores).
-2. Copie o `preview.png` da face para `/mnt/project-files/previas/<id>.png`.
-3. Na resposta, mande o link da página e a imagem anexada, e diga como pedir melhorias:
-   escrever no campo **"O que mudar ou o que gostou"** da face na página (marcando
-   *Ajustes*), ou responder direto na conversa.
-4. Antes de mexer de novo na face, leia as notas da página (coleção `reviews`, documento
-   com o id da face) e aplique o que foi pedido.
+1. Copie o `preview.png` da face para `/mnt/project-files/previas/<id>.png`. Se a face é
+   animada, copie também o `preview.gif` para `/mnt/project-files/previas/<id>.gif`.
+2. Na mensagem, anexe essas imagens e diga como pedir melhorias: é só responder na
+   conversa.
 
 Faça isso antes do merge: a prévia vem primeiro, o APK depois.
 

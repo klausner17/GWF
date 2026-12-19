@@ -6,5 +6,6 @@ local.properties
 *.iml
 __pycache__/
 
-# Prévias do modo sempre ligado: geradas por tools/previews.js só para a página
+# Prévias geradas só para conferir (Always On e animada): não vão para o repositório
 approval/faces/*/preview_ambient.png
+approval/faces/*/preview.gif

@@ -1,4 +1,4 @@
-// Gera preview.png de cada face (10:08:32), usando o mesmo renderizador da página de aprovação.
+// Gera preview.png de cada face (10:08:32), usando o mesmo renderizador das prévias (approval/wff-render.js).
 // Uso: node tools/previews.js   (precisa do Playwright)
 const { chromium } = require('playwright');
 const fs = require('fs');

@@ -50,17 +50,17 @@ Depois da confirmação, siga `docs/criar-uma-face.md` do passo 2 ao 6:
   geradas por script em `tools/`;
 - `strings.xml` em `values/`, `values-en/` e `values-es/`, com as mesmas chaves;
 - widgets via `tools/complicacoes.py`;
-- `validate.py`, `build_approval.py` e `previews.js`;
+- `validate.py`, `build_approval.py` e `previews.js` (e `previa_animada.js` se a face se mexe);
 - README e `docs/testar-no-relogio.md` atualizados.
 
 ## 4. Prévia
 
-Assim que a face estiver pronta, republique a página de aprovação
-(https://claude.ai/artifact/DuBHC5MS8fiKWpPjMTxHWt) e copie o `preview.png` para
-`/mnt/project-files/previas/<id>.png`. Mande à pessoa o link da página e a imagem, e
-explique que ela pode pedir melhorias no campo "O que mudar ou o que gostou" da face
-(marcando *Ajustes*) ou respondendo na conversa, sem instalar nada. Quando ela pedir
-ajustes, leia as notas da página antes de mudar a face.
+Assim que a face estiver pronta, copie o `preview.png` para
+`/mnt/project-files/previas/<id>.png`. Se a face se mexe (segundos, Gyro, animação),
+gere a prévia animada com `node tools/previa_animada.js <id>` e copie o
+`approval/faces/<id>/preview.gif` para `/mnt/project-files/previas/<id>.gif`. Anexe as
+imagens na mensagem e explique que a pessoa pode pedir melhorias respondendo na conversa,
+sem instalar nada.
 
 Passe pelo checklist de `docs/boas-praticas.md` e diga à pessoa qual item, se algum,
 ficou de fora e por quê.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ícones brancos usados só na prévia da página de aprovação, para simular widgets."""
+"""Ícones brancos usados só nas prévias, para simular widgets."""
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw
