@@ -117,7 +117,7 @@ private fun BotaoFace(
     aoTocar: () -> Unit
 ) {
     val noRelogio = instalada?.pacote == face.pacote
-    val emUso = noRelogio && instalada?.ativa == true
+    val emUso = instalada != null && noRelogio && instalada.ativa
     val status = when {
         instalando -> stringResource(R.string.instalando)
         emUso -> stringResource(R.string.em_uso)

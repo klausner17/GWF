@@ -59,6 +59,8 @@ jobs:
             cp "$d/build/outputs/apk/avulsa/debug/$f-avulsa-debug.apk" "apks/$f-debug.apk"
           done
           cp app/build/outputs/apk/debug/app-debug.apk apks/gwf-faces-debug.apk
+          echo "Faces dentro do app GWF Faces:"
+          unzip -l apks/gwf-faces-debug.apk 'assets/*'
           ls -l apks
 
       - uses: actions/upload-artifact@v4
