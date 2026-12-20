@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Gnomon</string>
+  <string name="cor_destaque">Color del metal</string>
+  <string name="cor_ouro">Oro</string>
+  <string name="cor_cobre">Cobre</string>
+  <string name="cor_patina">Pátina</string>
+  <string name="cor_prata">Plata</string>
+  <string name="cor_lapis">Lapislázuli</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

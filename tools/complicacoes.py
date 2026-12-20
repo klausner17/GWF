@@ -121,6 +121,11 @@ SLOTS = {
                     tam=22, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=134, y=318, w=110, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=260, y=328, w=56, h=56, forma="app")]),
+    # Gnômon (tools/gnomon.py): relógio de sol, widget embaixo à esquerda e atalho de app à direita.
+    "gnomon": dict(texto="#ffeadec4", icone="#ff9c968a", arco="[CONFIGURATION.accent.0]", trilho="#ff3a3e43",
+                   tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=120, y=266, w=98, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=258, y=274, w=56, h=56, forma="app")]),
 }
 
 
