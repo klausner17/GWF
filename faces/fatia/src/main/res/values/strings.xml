@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Fatia</string>
+  <string name="cor_destaque">Sabor</string>
+  <string name="cor_calabresa">Calabresa</string>
+  <string name="cor_pimentao">Pimentão</string>
+  <string name="cor_azeitona">Azeitona</string>
+  <string name="cor_cogumelo">Cogumelo</string>
+  <string name="cor_cebola">Cebola roxa</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Atalho de app</string>
+</resources>

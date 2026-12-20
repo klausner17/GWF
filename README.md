@@ -35,6 +35,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Tacada** | Analógico esportivo de golfe: green em faixas visto de cima, bolinhas de golfe nas horas, buraco com bandeira às 12, segundos com uma bolinha que dá a volta, 5 cores de bandeira, 1 widget e atalho de app |
 | **Aquário** | Digital divertido: aquário com a hora no meio da água, um peixinho que atravessa a tela a cada 15 s balançando o rabo, bolhinhas entre as passadas, 5 combinações de água e peixe, 1 widget e atalho de app em pedras na areia |
 | **Gnômon** | Analógico clássico: relógio de sol numa placa de ardósia, com linhas das horas gravadas e algarismos romanos; o ponteiro das horas é o gnômon de metal com a sua sombra, minutos em lança cor de creme, segundos num pontinho de sol na borda, 5 cores de metal, 1 widget e atalho de app |
+| **Fatia** | Digital divertido: pizza de 12 fatias numa tábua, com a hora em algarismos cor de queijo num prato escuro no meio; uma fatia some a cada 5 minutos e a pizza volta inteira na hora cheia, vapor da fatia da vez a cada 12 s, 5 sabores (cor da cobertura), 1 widget e atalho de app |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.

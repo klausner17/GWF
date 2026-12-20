@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Porción</string>
+  <string name="cor_destaque">Sabor</string>
+  <string name="cor_calabresa">Pepperoni</string>
+  <string name="cor_pimentao">Pimiento</string>
+  <string name="cor_azeitona">Aceituna</string>
+  <string name="cor_cogumelo">Champiñón</string>
+  <string name="cor_cebola">Cebolla morada</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
