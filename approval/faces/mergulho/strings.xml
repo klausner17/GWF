@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Mergulho</string>
+  <string name="cor_aro">Cor do aro</string>
+  <string name="cor_laranja">Laranja</string>
+  <string name="cor_oceano">Oceano</string>
+  <string name="cor_recife">Recife</string>
+  <string name="cor_vermelho">Vermelho</string>
+  <string name="cor_amarelo">Amarelo</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Atalho de app</string>
+</resources>

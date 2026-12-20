@@ -45,6 +45,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Luar** | Analógico clássico com fase da lua: mostrador sunburst, índices de metal aplicados e ponteiros em folha; às 6 h, a janela clássica da lua com um disco de céu estrelado que gira conforme a fase de verdade; 5 combinações de mostrador e metal, 1 widget e atalho de app em mostradores rebaixados |
 | **Salto** | Minimalista de hora saltante: uma placa lisa com uma única janela no alto, onde um tambor de papel claro mostra a hora de 1 a 12 em algarismos escuros; os minutos são um marcador curto que corre pela escala fina perto da borda, sem ponteiros; 5 cores de placa e marcador, 1 widget |
 | **Ponto** | Digital minimalista de painel de pontos: uma grade escura de pontinhos apagados, como um letreiro de LED desligado, e a hora acende alguns deles em algarismos de 5 × 7 pontos alinhados à grade; os dois-pontos respiram a cada segundo; data em cima; 5 cores de pontos, 1 widget |
+| **Mergulho** | Analógico esportivo de mergulhador: mostrador escuro de águas profundas com feixes de luz fracos, aro de mergulho com escala de 60 minutos e o trecho de 0 a 15 destacado, índices e ponteiros em espada cheios de lume, segundos com pirulito; a cada 30 s sobem três bolhinhas; no Always On só o contorno do lume em verde apagado; 5 cores, 1 widget e atalho de app |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.
