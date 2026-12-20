@@ -18,6 +18,27 @@
     }
   },
   {
+    "id": "alvo",
+    "name": "Alvo",
+    "style": "Digital esportivo, tiro com arco",
+    "description": "Tiro com arco no pulso: no alto, um alvo de cinco faixas preso num fardo redondo de palha, sobre o fundo escuro do estande. Embaixo, a hora em algarismos largos cor de creme, a data e, no pé, um widget e o atalho de app. A cada 20 segundos uma flecha chega voando do alto à direita, crava perto do centro, treme um pouco, fica ali alguns segundos e some; a cada vez acerta um ponto um pouco diferente. São 5 combinações de cores para as faixas do alvo e as penas da flecha: Olímpico, Brasa, Neon, Gelo e Mata. No Always On ficam só o contorno fino das faixas, a hora em traço fino e a data.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cores do alvo",
+      "cor_olimpico": "Olímpico",
+      "cor_brasa": "Brasa",
+      "cor_neon": "Neon",
+      "cor_gelo": "Gelo",
+      "cor_mata": "Mata"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "aquario",
     "name": "Aquário",
     "style": "Digital divertido, aquário",

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Diana</string>
+  <string name="cor_destaque">Colores de la diana</string>
+  <string name="cor_olimpico">Olímpico</string>
+  <string name="cor_brasa">Brasa</string>
+  <string name="cor_neon">Neón</string>
+  <string name="cor_gelo">Hielo</string>
+  <string name="cor_mata">Bosque</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

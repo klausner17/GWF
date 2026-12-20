@@ -192,6 +192,11 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, vazio="#88f1eadb", slots=[
         dict(id=0, nome="Esquerda", x=106, y=316, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=276, y=332, w=52, h=52, forma="app")]),
+    # Alvo (tools/alvo.py): tiro com arco, widget e atalho de app embaixo da data.
+    "alvo": dict(texto="#fff6f2e6", icone="#ff9aa4aa", arco="[CONFIGURATION.accent.0]", trilho="#ff2c3236",
+                 tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=118, y=322, w=100, h=68, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=262, y=328, w=56, h=56, forma="app")]),
 }
 
 

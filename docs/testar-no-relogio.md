@@ -50,6 +50,7 @@ Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main
 | Cristal | [cristal-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/cristal-debug.apk) |
 | Esmalte | [esmalte-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/esmalte-debug.apk) |
 | Tecla | [tecla-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/tecla-debug.apk) |
+| Alvo | [alvo-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/alvo-debug.apk) |
 
 Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
 
@@ -141,7 +142,7 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar, .salto, .ponto, .mergulho, .cristal, .esmalte, .tecla
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar, .salto, .ponto, .mergulho, .cristal, .esmalte, .tecla, .alvo
 ```
 
 ## Trocar a cor
