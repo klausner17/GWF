@@ -197,6 +197,11 @@ SLOTS = {
                  tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=118, y=322, w=100, h=68, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=262, y=328, w=56, h=56, forma="app")]),
+    # Balão (tools/balao.py): balão de ar quente, widget e atalho de app nos morros, embaixo.
+    "balao": dict(texto="#fff6eedc", icone="#ffb4aca0", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
+                  tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=120, y=326, w=100, h=68, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=258, y=332, w=56, h=56, forma="app")]),
 }
 
 

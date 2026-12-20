@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Balloon</string>
+  <string name="cor_destaque">Balloon color</string>
+  <string name="cor_aurora">Dawn</string>
+  <string name="cor_girassol">Sunflower</string>
+  <string name="cor_menta">Mint</string>
+  <string name="cor_lavanda">Lavender</string>
+  <string name="cor_ceu">Blue sky</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">App shortcut</string>
+</resources>

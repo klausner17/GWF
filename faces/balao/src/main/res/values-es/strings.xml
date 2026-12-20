@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Globo</string>
+  <string name="cor_destaque">Color del globo</string>
+  <string name="cor_aurora">Aurora</string>
+  <string name="cor_girassol">Girasol</string>
+  <string name="cor_menta">Menta</string>
+  <string name="cor_lavanda">Lavanda</string>
+  <string name="cor_ceu">Cielo azul</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
