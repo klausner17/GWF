@@ -102,6 +102,11 @@ SLOTS = {
         dict(id=0, nome="Esquerda", x=106, y=292, w=108, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Direita", x=236, y=292, w=108, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
         dict(id=2, nome="Atalho de app", x=201, y=372, w=48, h=48, forma="app")]),
+    # Delírio (tools/delirio.py): psicodélica, widget e atalho de app no portal, embaixo da hora.
+    "delirio": dict(texto="#fffdf8ff", icone="[CONFIGURATION.accent.0]", arco="[CONFIGURATION.accent.0]", trilho="#ff2a2236",
+                    tam=22, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=137, y=266, w=100, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=261, y=275, w=52, h=52, forma="app")]),
 }
 
 

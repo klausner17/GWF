@@ -7,4 +7,7 @@
   <string name="cor_prata">Prata</string>
   <string name="cor_rose">Ouro rosé</string>
   <string name="cor_jade">Jade</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Direita</string>
+  <string name="espaco_2">Atalho de app</string>
 </resources>

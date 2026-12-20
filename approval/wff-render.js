@@ -226,6 +226,13 @@
         case 'PartImage': {
           const res = el.querySelector('Image').getAttribute('resource');
           const img = res.startsWith('[') ? ICONS[evalExpr(res, this.src)] : this.images[res];
+          // Giro e escala (atributo, Transform e Gyro somados), em volta do pivô.
+          const ang = this.attr(el, 'angle', 0) + (gv('angle') || 0);
+          const sx = this.attr(el, 'scaleX', 1) * (gv('scaleX') ?? 1), sy = this.attr(el, 'scaleY', 1) * (gv('scaleY') ?? 1);
+          if (ang || sx !== 1 || sy !== 1) {
+            const px = x + w * this.attr(el, 'pivotX', 0.5), py = y + h * this.attr(el, 'pivotY', 0.5);
+            ctx.translate(px, py); ctx.rotate(ang * Math.PI / 180); ctx.scale(sx, sy); ctx.translate(-px, -py);
+          }
           this.image(ctx, img, x, y, w, h, el.getAttribute('tintColor'));
           break;
         }
