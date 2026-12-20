@@ -111,6 +111,11 @@ SLOTS = {
                     tam=22, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=137, y=266, w=100, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=261, y=275, w=52, h=52, forma="app")]),
+    # Tacada (tools/tacada.py): golfe analógico, widget às 3 e atalho de app às 6.
+    "tacada": dict(texto="#fff3edde", icone="#ffb4c8b0", arco="[CONFIGURATION.accent.0]", trilho="#66000000",
+                   tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Direita", x=276, y=190, w=96, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=199, y=292, w=52, h=52, forma="app")]),
 }
 
 

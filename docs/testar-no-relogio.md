@@ -33,6 +33,7 @@ Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main
 | Leque | [leque-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/leque-debug.apk) |
 | Delírio | [delirio-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/delirio-debug.apk) |
 | Forma | [forma-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/forma-debug.apk) |
+| Tacada | [tacada-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/tacada-debug.apk) |
 
 Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
 
@@ -124,7 +125,7 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada
 ```
 
 ## Trocar a cor
