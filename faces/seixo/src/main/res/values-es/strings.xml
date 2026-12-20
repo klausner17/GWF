@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Seixo</string>
+  <string name="cor_destaque">Color de acento</string>
+  <string name="cor_musgo">Musgo</string>
+  <string name="cor_terracota">Terracota</string>
+  <string name="cor_indigo">Índigo</string>
+  <string name="cor_ameixa">Ciruela</string>
+</resources>
