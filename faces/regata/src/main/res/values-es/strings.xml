@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Regata</string>
+  <string name="cor_boias">Color de las boyas</string>
+  <string name="cor_laranja">Naranja</string>
+  <string name="cor_amarelo">Amarillo</string>
+  <string name="cor_vermelho">Rojo</string>
+  <string name="cor_lima">Lima</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

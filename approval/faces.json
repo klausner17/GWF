@@ -585,6 +585,27 @@
     }
   },
   {
+    "id": "regata",
+    "name": "Regata",
+    "style": "Analógico esportivo, vela",
+    "description": "Um relógio de ponteiros para quem veleja: o mostrador é o mar azul-marinho visto de cima, com marolas leves, e o aro escuro marca os minutos como o de uma bússola de barco. As horas são boias de regata (uma triangular às 12), ligadas pela linha tracejada do percurso, e os segundos são um veleirinho que dá a volta na prova deixando a esteira. Ponteiros cor de creme. Widget à esquerda e atalho de app à direita. As boias e a vela têm 5 cores (laranja, amarelo, vermelho, lima e rosa); o mar fica sempre azul, porque é o tema. No Always On ficam só os traços das horas, o contorno das boias e os ponteiros vazados.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_boias": "Cor das boias",
+      "cor_laranja": "Laranja",
+      "cor_amarelo": "Amarelo",
+      "cor_vermelho": "Vermelho",
+      "cor_lima": "Lima",
+      "cor_rosa": "Rosa"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "seixo",
     "name": "Seixo",
     "style": "Analógico minimalista, jardim zen",
