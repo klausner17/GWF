@@ -81,6 +81,27 @@
     }
   },
   {
+    "id": "balao",
+    "name": "Balão",
+    "style": "Digital divertido, balão de ar quente",
+    "description": "Um passeio de balão no pulso: no alto, um balão de ar quente de gomos listrados com o cesto de vime pendurado, num céu de fim de tarde com nuvens fofas, estrelinhas, um balãozinho ao longe e morros escuros embaixo. A hora fica no meio, em algarismos gordinhos cor de creme, com a data logo abaixo. A cada 20 segundos o queimador acende: a chama brilha, o balão se ilumina por dentro e sobe um pouquinho, depois desce devagar e fica parado. Nos morros ficam um widget e o atalho de app. São 5 cores (gomos e céu): Aurora, Girassol, Menta, Lavanda e Céu azul. No Always On ficam só o contorno fino do balão, a hora em traço fino e a data.",
+    "categories": [
+      "Divertidas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor do balão",
+      "cor_aurora": "Aurora",
+      "cor_girassol": "Girassol",
+      "cor_menta": "Menta",
+      "cor_lavanda": "Lavanda",
+      "cor_ceu": "Céu azul"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "bloco",
     "name": "Bloco",
     "style": "Digital, neobrutalismo",
