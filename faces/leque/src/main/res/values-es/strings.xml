@@ -7,4 +7,7 @@
   <string name="cor_prata">Plata</string>
   <string name="cor_rose">Oro rosa</string>
   <string name="cor_jade">Jade</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Derecha</string>
+  <string name="espaco_2">Acceso directo</string>
 </resources>

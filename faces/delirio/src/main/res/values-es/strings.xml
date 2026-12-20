@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Delirio</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_acido">Ácido</string>
+  <string name="cor_uv">Luz negra</string>
+  <string name="cor_laser">Láser</string>
+  <string name="cor_chiclete">Chicle</string>
+  <string name="cor_fogo">Fuego</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

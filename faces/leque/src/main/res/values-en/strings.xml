@@ -7,4 +7,7 @@
   <string name="cor_prata">Silver</string>
   <string name="cor_rose">Rose gold</string>
   <string name="cor_jade">Jade</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">Right</string>
+  <string name="espaco_2">App shortcut</string>
 </resources>

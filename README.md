@@ -30,6 +30,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Seixo** | Analógico minimalista: jardim zen de areia com anéis de ancinho, seixos como marcas das horas, ponteiros de carvão, 4 cores e 1 widget |
 | **Couro** | Analógico clássico: mostrador de couro granulado com costura de sela, bastões e ponteiros de latão, data às 3, 5 combinações de couro e linha, 1 widget e atalho de app |
 | **Leque** | Digital clássico art déco: leque de raios, hora em algarismos altos de metal com fio gravado entre linhas duplas em degrau, 5 metais, 2 widgets e atalho de app |
+| **Delírio** | Digital psicodélica para rave: espiral de arco-íris que gira e vira outra ao inclinar (lenticular), mandala de olhos, drop a cada 30 s no ritmo do coração, hora em cores separadas, 5 cores, 1 widget e atalho de app |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.
