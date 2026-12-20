@@ -11,6 +11,7 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import com.luciad.imageio.webp.CompressionType
 import com.luciad.imageio.webp.WebPImageWriterSpi
 import com.luciad.imageio.webp.WebPWriteParam
 import java.io.File
@@ -35,7 +36,7 @@ private fun previaEmWebp(png: File, webp: File) {
     val escritor = WebPImageWriterSpi().createWriterInstance()
     val parametros = WebPWriteParam(escritor.locale).apply {
         compressionMode = ImageWriteParam.MODE_EXPLICIT
-        compressionType = compressionTypes[WebPWriteParam.LOSSY_COMPRESSION]
+        compressionType = CompressionType.Lossy
         compressionQuality = 0.8f
     }
     try {
