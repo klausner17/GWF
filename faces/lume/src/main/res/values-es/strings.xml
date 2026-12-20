@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Lume</string>
+  <string name="cor_destaque">Color del neón</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="cor_ciano">Cian</string>
+  <string name="cor_ambar">Ámbar</string>
+  <string name="cor_lima">Lima</string>
+  <string name="cor_violeta">Violeta</string>
+  <string name="espaco_0">Abajo</string>
+</resources>

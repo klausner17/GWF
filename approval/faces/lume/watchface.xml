@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lume: digital minimalista, a hora em tubo de néon que pisca de leve a cada 20 s.
+     Gerado por tools/lume.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_rosa" colors="#ffff3d8b #ffffd6e7 #ffc0608a"/>
+      <ColorOption id="1" displayName="cor_ciano" colors="#ff22c8ff #ffd9f6ff #ff5aa6c0"/>
+      <ColorOption id="2" displayName="cor_ambar" colors="#ffff9426 #ffffe7c4 #ffc08a46"/>
+      <ColorOption id="3" displayName="cor_lima" colors="#ff6cff4a #ffe0ffd6 #ff70ae60"/>
+      <ColorOption id="4" displayName="cor_violeta" colors="#ffa76bff #ffeddfff #ff957ec2"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <BitmapFonts>
+    <BitmapFont name="brilho">
+      <Character name="0" resource="b_0" width="56" height="96"/>
+      <Character name="1" resource="b_1" width="56" height="96"/>
+      <Character name="2" resource="b_2" width="56" height="96"/>
+      <Character name="3" resource="b_3" width="56" height="96"/>
+      <Character name="4" resource="b_4" width="56" height="96"/>
+      <Character name="5" resource="b_5" width="56" height="96"/>
+      <Character name="6" resource="b_6" width="56" height="96"/>
+      <Character name="7" resource="b_7" width="56" height="96"/>
+      <Character name="8" resource="b_8" width="56" height="96"/>
+      <Character name="9" resource="b_9" width="56" height="96"/>
+      <Character name=":" resource="b_dp" width="26" height="96"/>
+    </BitmapFont>
+    <BitmapFont name="tubo">
+      <Character name="0" resource="t_0" width="56" height="96"/>
+      <Character name="1" resource="t_1" width="56" height="96"/>
+      <Character name="2" resource="t_2" width="56" height="96"/>
+      <Character name="3" resource="t_3" width="56" height="96"/>
+      <Character name="4" resource="t_4" width="56" height="96"/>
+      <Character name="5" resource="t_5" width="56" height="96"/>
+      <Character name="6" resource="t_6" width="56" height="96"/>
+      <Character name="7" resource="t_7" width="56" height="96"/>
+      <Character name="8" resource="t_8" width="56" height="96"/>
+      <Character name="9" resource="t_9" width="56" height="96"/>
+      <Character name=":" resource="t_dp" width="26" height="96"/>
+    </BitmapFont>
+    <BitmapFont name="apagado">
+      <Character name="0" resource="a_0" width="56" height="96"/>
+      <Character name="1" resource="a_1" width="56" height="96"/>
+      <Character name="2" resource="a_2" width="56" height="96"/>
+      <Character name="3" resource="a_3" width="56" height="96"/>
+      <Character name="4" resource="a_4" width="56" height="96"/>
+      <Character name="5" resource="a_5" width="56" height="96"/>
+      <Character name="6" resource="a_6" width="56" height="96"/>
+      <Character name="7" resource="a_7" width="56" height="96"/>
+      <Character name="8" resource="a_8" width="56" height="96"/>
+      <Character name="9" resource="a_9" width="56" height="96"/>
+      <Character name=":" resource="a_dp" width="26" height="96"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#ff000000">
+    <!-- Parede escura: luz suave do néon e os dois fios do letreiro -->
+    <Group name="parede" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.0]">
+        <Image resource="halo"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="fios"/>
+      </PartImage>
+      <PartText x="0" y="128" width="450" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="#ff9a9aa2">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- Néon aceso: brilho na cor escolhida e o miolo claro do tubo; pisca de leve a cada 20 s -->
+    <Group name="brilho" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Group name="brilho_pisca" x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="255 - 230 * clamp((([SECOND_MILLISECOND] % 20) - 0.08) * 1000, 0, 1) * clamp((0.22 - ([SECOND_MILLISECOND] % 20)) * 1000, 0, 1) - 230 * clamp((([SECOND_MILLISECOND] % 20) - 0.32) * 1000, 0, 1) * clamp((0.52 - ([SECOND_MILLISECOND] % 20)) * 1000, 0, 1) - 138 * clamp((([SECOND_MILLISECOND] % 20) - 0.68) * 1000, 0, 1) * clamp((0.84 - ([SECOND_MILLISECOND] % 20)) * 1000, 0, 1)"/>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="178" width="450" height="96" tintColor="[CONFIGURATION.accent.0]">
+          <BitmapFont family="brilho" size="96"/>
+        </TimeText>
+      </DigitalClock>
+      </Group>
+    </Group>
+    <Group name="tubo" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Group name="tubo_pisca" x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="255 - 150 * clamp((([SECOND_MILLISECOND] % 20) - 0.08) * 1000, 0, 1) * clamp((0.22 - ([SECOND_MILLISECOND] % 20)) * 1000, 0, 1) - 150 * clamp((([SECOND_MILLISECOND] % 20) - 0.32) * 1000, 0, 1) * clamp((0.52 - ([SECOND_MILLISECOND] % 20)) * 1000, 0, 1) - 90 * clamp((([SECOND_MILLISECOND] % 20) - 0.68) * 1000, 0, 1) * clamp((0.84 - ([SECOND_MILLISECOND] % 20)) * 1000, 0, 1)"/>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="178" width="450" height="96" tintColor="[CONFIGURATION.accent.1]">
+          <BitmapFont family="tubo" size="96"/>
+        </TimeText>
+      </DigitalClock>
+      </Group>
+    </Group>
+    <!-- Always On: só o traço do tubo, apagado, e a data -->
+    <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartText x="0" y="128" width="450" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="#ff6e6e74">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="178" width="450" height="96" tintColor="[CONFIGURATION.accent.2]">
+          <BitmapFont family="apagado" size="96"/>
+        </TimeText>
+      </DigitalClock>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="175" y="300" width="100" height="74" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="100" height="74" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="40" y="9" width="19" height="19" tintColor="#ff7a7a82">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="28" width="100" height="46">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="100" height="58">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="60" width="80" height="8">
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff222226"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 80, 8, 80)"/>
+            <Fill color="[CONFIGURATION.accent.0]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="31" y="18" width="37" height="37" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="31" y="18" width="37" height="37">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>

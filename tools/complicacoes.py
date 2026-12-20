@@ -131,6 +131,10 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=142, y=244, w=98, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=256, y=251, w=52, h=52, forma="app")]),
+    # Lume (tools/lume.py): minimalista, um widget embaixo da hora.
+    "lume": dict(texto="[CONFIGURATION.accent.1]", icone="#ff7a7a82", arco="[CONFIGURATION.accent.0]", trilho="#ff222226",
+                 tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=175, y=300, w=100, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
 }
 
 
