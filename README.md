@@ -41,6 +41,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Colmeia** | Digital divertido: um favo de mel com alvéolos cheios de mel e uma placa hexagonal no meio com a hora em algarismos gordinhos cor de creme; a borda da placa escorre em gotinhas e uma abelhinha atravessa a tela a cada 15 s, 5 cores de mel, 1 widget e atalho de app |
 | **Varal** | Analógico divertido: um varal redondo num céu de fim de tarde, com 12 peças de roupa presas por prendedores marcando as horas; os ponteiros são prendedores de madeira e, a cada 20 s, uma rajada de vento faz as roupas balançarem, 5 pares de cores, 1 widget e atalho de app |
 | **Regata** | Analógico esportivo: o mar azul-marinho visto de cima, com boias de regata marcando as horas (uma triangular às 12) ligadas pela linha tracejada do percurso; os segundos são um veleirinho que dá a volta na prova deixando a esteira, ponteiros cor de creme, 5 cores para boias e vela, 1 widget e atalho de app |
+| **Sorte** | Digital divertido: um biscoito da sorte dourado partido em duas metades, com a pontinha do papel saindo do meio, sobre fundo de laca com pó de ouro; hora em algarismos com serifa cor de creme e a data num papelzinho da sorte; a cada 20 s o biscoito se abre um pouco e estrelinhas piscam; 5 cores de laca, 1 widget e atalho de app |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.
