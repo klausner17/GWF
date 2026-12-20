@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Cristal</string>
+  <string name="cor_destaque">Cor do visor</string>
+  <string name="cor_verde">Verde clássico</string>
+  <string name="cor_prata">Prata</string>
+  <string name="cor_ambar">Âmbar</string>
+  <string name="cor_azul">Luz azul</string>
+  <string name="cor_negativo">Negativo</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Atalho de app</string>
+</resources>
