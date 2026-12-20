@@ -11,16 +11,44 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import com.luciad.imageio.webp.CompressionType
+import com.luciad.imageio.webp.WebPImageWriterSpi
+import com.luciad.imageio.webp.WebPWriteParam
 import java.io.File
+import javax.imageio.IIOImage
+import javax.imageio.ImageIO
+import javax.imageio.ImageWriteParam
 
 /**
  * Monta o catálogo que vai dentro do app da loja:
- *  - assets/faces/<face>.apk, <face>_token.txt, <face>.png (prévia) e <face>.json (nome, descrição
+ *  - assets/faces/<face>.apk, <face>_token.txt, <face>.webp (prévia) e <face>.json (nome, descrição
  *    e as categorias escolhidas à mão em "categories")
  *  - assets/faces/<face>_auto.txt: categorias descobertas no watchface.xml (analógica, widgets...)
  *  - assets/faces/catalogo.txt: a ordem das faces, uma por linha
  *  - assets/default_watchface.apk + res/values/wf_token.xml: a face que vem instalada com o app
  */
+/**
+ * Prévia da lista do app: o preview.png da face vira WebP com perda (qualidade 80).
+ * Fica umas 9 vezes menor e não dá para ver diferença. O preview.png da face não muda.
+ */
+private fun previaEmWebp(png: File, webp: File) {
+    val imagem = ImageIO.read(png) ?: throw GradleException("Não consegui ler a prévia $png")
+    val escritor = WebPImageWriterSpi().createWriterInstance()
+    val parametros = WebPWriteParam(escritor.locale).apply {
+        compressionMode = ImageWriteParam.MODE_EXPLICIT
+        compressionType = CompressionType.Lossy
+        compressionQuality = 0.8f
+    }
+    try {
+        ImageIO.createImageOutputStream(webp).use { saida ->
+            escritor.output = saida
+            escritor.write(null, IIOImage(imagem, null, null), parametros)
+        }
+    } finally {
+        escritor.dispose()
+    }
+}
+
 /** Categorias que toda face ganha sozinha, conforme o que aparece no watchface.xml dela. */
 private val CATEGORIAS_AUTOMATICAS = listOf(
     "<AnalogClock" to "Analógicas",
@@ -67,7 +95,7 @@ abstract class MontarCatalogo : DefaultTask() {
             loja.resolve("$face.apk").copyTo(File(destino, "$face.apk"))
             loja.resolve("${face}_token.txt").copyTo(File(destino, "${face}_token.txt"))
             pasta.resolve("src/main/res/drawable-nodpi/preview.png").takeIf { it.exists() }
-                ?.copyTo(File(destino, "$face.png"))
+                ?.let { previaEmWebp(it, File(destino, "$face.webp")) }
             pasta.resolve("face.json").takeIf { it.exists() }?.copyTo(File(destino, "$face.json"))
             val xml = pasta.resolve("src/main/res/raw/watchface.xml").takeIf { it.exists() }?.readText().orEmpty()
             val auto = CATEGORIAS_AUTOMATICAS.filter { (marca, _) -> marca in xml }.map { it.second }.distinct()

@@ -17,4 +17,7 @@ dependencies {
     // (configuração "validador" no build.gradle.kts da raiz), porque as dependências
     // dele brigam com as do Android Gradle Plugin.
     compileOnly("com.google.android.wearable.watchface.validator:validator-push:1.0.0-alpha09")
+
+    // Converte as prévias das faces para WebP dentro do app GWF Faces (bem menores que PNG).
+    implementation("com.github.usefulness:webp-imageio:0.11.0")
 }

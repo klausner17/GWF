@@ -41,7 +41,7 @@ class Catalogo(private val context: Context) {
             JSONObject(assets.open("faces/$id.json").bufferedReader().readText())
         }.getOrNull()
         val previa = runCatching {
-            assets.open("faces/$id.png").use { entrada ->
+            assets.open("faces/$id.webp").use { entrada ->
                 val opcoes = BitmapFactory.Options().apply { inSampleSize = 2 }
                 BitmapFactory.decodeStream(entrada, null, opcoes)?.asImageBitmap()
             }
