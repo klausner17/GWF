@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Tecla</string>
+  <string name="cor_destaque">Tinta y cuerpo</string>
+  <string name="cor_preto">Negro clásico</string>
+  <string name="cor_verde">Verde inglés</string>
+  <string name="cor_vinho">Vino</string>
+  <string name="cor_marinho">Azul marino</string>
+  <string name="cor_violeta">Violeta</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
