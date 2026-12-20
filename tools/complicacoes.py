@@ -182,6 +182,11 @@ SLOTS = {
                     tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=118, y=318, w=104, h=64, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=268, y=322, w=56, h=56, forma="app")]),
+    # Esmalte (tools/esmalte.py): relógio de bolso, widget no círculo pintado das 9 h e atalho de app no das 3 h.
+    "esmalte": dict(texto="[CONFIGURATION.accent.1]", icone="[CONFIGURATION.accent.1]", arco="[CONFIGURATION.accent.2]",
+                    trilho="#33808080", vazio="[CONFIGURATION.accent.1]", tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=85, y=181, w=88, h=88, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=293, y=197, w=56, h=56, forma="app")]),
 }
 
 
