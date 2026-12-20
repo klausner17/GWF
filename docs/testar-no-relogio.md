@@ -43,6 +43,7 @@ Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main
 | Varal | [varal-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/varal-debug.apk) |
 | Regata | [regata-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/regata-debug.apk) |
 | Sorte | [sorte-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/sorte-debug.apk) |
+| Luar | [luar-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/luar-debug.apk) |
 
 Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
 
@@ -134,7 +135,7 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar
 ```
 
 ## Trocar a cor

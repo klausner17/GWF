@@ -159,6 +159,11 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=128, y=310, w=100, h=68, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=252, y=316, w=56, h=56, forma="app")]),
+    # Luar (tools/luar.py): fase da lua, widget no mostrador rebaixado das 9 h e atalho de app no das 3 h.
+    "luar": dict(texto="#ffeee6d4", icone="#ffa8a296", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
+                 tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=63, y=175, w=100, h=100, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=309, y=197, w=56, h=56, forma="app")]),
 }
 
 
