@@ -311,7 +311,7 @@ def roupas_xml(dims):
         px, py = int(round(x - w2 / 2)), int(round(y - 5))
         piv = 5 / h2
         tinta = f"[CONFIGURATION.accent.{i % 2}]"
-        for res, extra in [(f"{peca}", f' tintColor="{tinta}"'), (f"{peca}_detalhe", "")]:
+        for res, extra in [(f"roupa_{peca}", f' tintColor="{tinta}"'), (f"roupa_{peca}_detalhe", "")]:
             linhas.append(
                 f'      <PartImage x="{px}" y="{py}" width="{w2}" height="{h2}" pivotX="0.5" pivotY="{piv:.4f}"{extra}>\n'
                 f'        <Transform target="angle" value="{balanco(i)}"/>\n'
@@ -440,8 +440,8 @@ def main():
     dims = {}
     for peca in TAM:
         cor, det, (w2, h2) = roupa(peca)
-        save(cor, peca)
-        save(det, f"{peca}_detalhe")
+        save(cor, f"roupa_{peca}")  # prefixo: "short" é palavra reservada do Java
+        save(det, f"roupa_{peca}_detalhe")
         dims[peca] = (w2, h2)
     save(botao("cor"), "botao")
     save(botao("luz"), "botao_luz")

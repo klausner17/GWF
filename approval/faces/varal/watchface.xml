@@ -25,99 +25,99 @@
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <PartImage x="200" y="50" width="50" height="52" pivotX="0.5" pivotY="0.0962" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 20.00) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 20.00) % 20) / 3.0, 0, 1))"/>
-        <Image resource="camiseta"/>
+        <Image resource="roupa_camiseta"/>
       </PartImage>
       <PartImage x="200" y="50" width="50" height="52" pivotX="0.5" pivotY="0.0962">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 20.00) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 20.00) % 20) / 3.0, 0, 1))"/>
-        <Image resource="camiseta_detalhe"/>
+        <Image resource="roupa_camiseta_detalhe"/>
       </PartImage>
       <PartImage x="294" y="73" width="32" height="46" pivotX="0.5" pivotY="0.1087" tintColor="[CONFIGURATION.accent.1]">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.88) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.88) % 20) / 3.0, 0, 1))"/>
-        <Image resource="meia"/>
+        <Image resource="roupa_meia"/>
       </PartImage>
       <PartImage x="294" y="73" width="32" height="46" pivotX="0.5" pivotY="0.1087">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.88) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.88) % 20) / 3.0, 0, 1))"/>
-        <Image resource="meia_detalhe"/>
+        <Image resource="roupa_meia_detalhe"/>
       </PartImage>
       <PartImage x="353" y="135" width="38" height="50" pivotX="0.5" pivotY="0.1000" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.76) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.76) % 20) / 3.0, 0, 1))"/>
-        <Image resource="toalha"/>
+        <Image resource="roupa_toalha"/>
       </PartImage>
       <PartImage x="353" y="135" width="38" height="50" pivotX="0.5" pivotY="0.1000">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.76) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.76) % 20) / 3.0, 0, 1))"/>
-        <Image resource="toalha_detalhe"/>
+        <Image resource="roupa_toalha_detalhe"/>
       </PartImage>
       <PartImage x="373" y="220" width="44" height="56" pivotX="0.5" pivotY="0.0893" tintColor="[CONFIGURATION.accent.1]">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.64) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.64) % 20) / 3.0, 0, 1))"/>
-        <Image resource="vestido"/>
+        <Image resource="roupa_vestido"/>
       </PartImage>
       <PartImage x="373" y="220" width="44" height="56" pivotX="0.5" pivotY="0.0893">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.64) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.64) % 20) / 3.0, 0, 1))"/>
-        <Image resource="vestido_detalhe"/>
+        <Image resource="roupa_vestido_detalhe"/>
       </PartImage>
       <PartImage x="352" y="305" width="40" height="44" pivotX="0.5" pivotY="0.1136" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.52) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.52) % 20) / 3.0, 0, 1))"/>
-        <Image resource="short"/>
+        <Image resource="roupa_short"/>
       </PartImage>
       <PartImage x="352" y="305" width="40" height="44" pivotX="0.5" pivotY="0.1136">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.52) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.52) % 20) / 3.0, 0, 1))"/>
-        <Image resource="short_detalhe"/>
+        <Image resource="roupa_short_detalhe"/>
       </PartImage>
       <PartImage x="294" y="367" width="32" height="46" pivotX="0.5" pivotY="0.1087" tintColor="[CONFIGURATION.accent.1]">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.40) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.40) % 20) / 3.0, 0, 1))"/>
-        <Image resource="meia"/>
+        <Image resource="roupa_meia"/>
       </PartImage>
       <PartImage x="294" y="367" width="32" height="46" pivotX="0.5" pivotY="0.1087">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.40) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.40) % 20) / 3.0, 0, 1))"/>
-        <Image resource="meia_detalhe"/>
+        <Image resource="roupa_meia_detalhe"/>
       </PartImage>
       <PartImage x="200" y="390" width="50" height="52" pivotX="0.5" pivotY="0.0962" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.28) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.28) % 20) / 3.0, 0, 1))"/>
-        <Image resource="camiseta"/>
+        <Image resource="roupa_camiseta"/>
       </PartImage>
       <PartImage x="200" y="390" width="50" height="52" pivotX="0.5" pivotY="0.0962">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.28) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.28) % 20) / 3.0, 0, 1))"/>
-        <Image resource="camiseta_detalhe"/>
+        <Image resource="roupa_camiseta_detalhe"/>
       </PartImage>
       <PartImage x="121" y="367" width="38" height="50" pivotX="0.5" pivotY="0.1000" tintColor="[CONFIGURATION.accent.1]">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.16) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.16) % 20) / 3.0, 0, 1))"/>
-        <Image resource="toalha"/>
+        <Image resource="roupa_toalha"/>
       </PartImage>
       <PartImage x="121" y="367" width="38" height="50" pivotX="0.5" pivotY="0.1000">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 19.16) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.16) % 20) / 3.0, 0, 1))"/>
-        <Image resource="toalha_detalhe"/>
+        <Image resource="roupa_toalha_detalhe"/>
       </PartImage>
       <PartImage x="62" y="305" width="32" height="46" pivotX="0.5" pivotY="0.1087" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.04) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.04) % 20) / 3.0, 0, 1))"/>
-        <Image resource="meia"/>
+        <Image resource="roupa_meia"/>
       </PartImage>
       <PartImage x="62" y="305" width="32" height="46" pivotX="0.5" pivotY="0.1087">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 19.04) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 19.04) % 20) / 3.0, 0, 1))"/>
-        <Image resource="meia_detalhe"/>
+        <Image resource="roupa_meia_detalhe"/>
       </PartImage>
       <PartImage x="33" y="220" width="44" height="56" pivotX="0.5" pivotY="0.0893" tintColor="[CONFIGURATION.accent.1]">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 18.92) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 18.92) % 20) / 3.0, 0, 1))"/>
-        <Image resource="vestido"/>
+        <Image resource="roupa_vestido"/>
       </PartImage>
       <PartImage x="33" y="220" width="44" height="56" pivotX="0.5" pivotY="0.0893">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 18.92) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 18.92) % 20) / 3.0, 0, 1))"/>
-        <Image resource="vestido_detalhe"/>
+        <Image resource="roupa_vestido_detalhe"/>
       </PartImage>
       <PartImage x="58" y="135" width="40" height="44" pivotX="0.5" pivotY="0.1136" tintColor="[CONFIGURATION.accent.0]">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 18.80) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 18.80) % 20) / 3.0, 0, 1))"/>
-        <Image resource="short"/>
+        <Image resource="roupa_short"/>
       </PartImage>
       <PartImage x="58" y="135" width="40" height="44" pivotX="0.5" pivotY="0.1136">
         <Transform target="angle" value="11 * sin((([SECOND_MILLISECOND] + 18.80) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 18.80) % 20) / 3.0, 0, 1))"/>
-        <Image resource="short_detalhe"/>
+        <Image resource="roupa_short_detalhe"/>
       </PartImage>
       <PartImage x="119" y="73" width="42" height="42" pivotX="0.5" pivotY="0.1190" tintColor="[CONFIGURATION.accent.1]">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 18.68) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 18.68) % 20) / 3.0, 0, 1))"/>
-        <Image resource="bandana"/>
+        <Image resource="roupa_bandana"/>
       </PartImage>
       <PartImage x="119" y="73" width="42" height="42" pivotX="0.5" pivotY="0.1190">
         <Transform target="angle" value="9 * sin((([SECOND_MILLISECOND] + 18.68) % 20) * 7.5) * sin(3.1416 * clamp((([SECOND_MILLISECOND] + 18.68) % 20) / 3.0, 0, 1))"/>
-        <Image resource="bandana_detalhe"/>
+        <Image resource="roupa_bandana_detalhe"/>
       </PartImage>
       <PartText x="0" y="118" width="450" height="30">
         <Text align="CENTER">
