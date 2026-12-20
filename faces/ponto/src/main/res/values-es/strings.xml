@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Punto</string>
+  <string name="cor_destaque">Color de los puntos</string>
+  <string name="cor_ambar">Ámbar</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_ciano">Cian</string>
+  <string name="cor_vermelho">Rojo</string>
+  <string name="cor_branco">Blanco</string>
+  <string name="espaco_0">Abajo</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Dot</string>
+  <string name="cor_destaque">Dot color</string>
+  <string name="cor_ambar">Amber</string>
+  <string name="cor_verde">Green</string>
+  <string name="cor_ciano">Cyan</string>
+  <string name="cor_vermelho">Red</string>
+  <string name="cor_branco">White</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
