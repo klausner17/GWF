@@ -803,6 +803,27 @@
     ]
   },
   {
+    "id": "tecla",
+    "name": "Tecla",
+    "style": "Digital clássico, máquina de escrever",
+    "description": "Uma máquina de escrever antiga, de corpo laqueado com filete dourado. A hora está datilografada numa folha creme que sai do rolo de borracha, com tipos de máquina de tinta um pouco irregular, e a data vem acima, batida na metade vermelha da fita. A cada 15 segundos uma haste de tipo sobe, bate na fita e volta. Na frente da máquina, duas teclas redondas: um widget e o atalho de app. As 5 opções trocam a tinta e a laca: Preto clássico, Verde inglês, Vinho, Azul-marinho e Violeta. No Always On só a hora e a data ficam em cinza, no fundo preto.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Tinta e corpo",
+      "cor_preto": "Preto clássico",
+      "cor_verde": "Verde inglês",
+      "cor_vinho": "Vinho",
+      "cor_marinho": "Azul-marinho",
+      "cor_violeta": "Violeta"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "varal",
     "name": "Varal",
     "style": "Analógico divertido, varal de roupas",
