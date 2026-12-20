@@ -154,6 +154,11 @@ SLOTS = {
                    tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=132, y=254, w=96, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=254, y=264, w=56, h=56, forma="app")]),
+    # Sorte (tools/sorte.py): biscoito da sorte, widget à esquerda e atalho de app à direita, embaixo.
+    "sorte": dict(texto="#fff6eedc", icone="#ffc8b49a", arco="[CONFIGURATION.accent.0]", trilho="#40000000",
+                  tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=128, y=310, w=100, h=68, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=252, y=316, w=56, h=56, forma="app")]),
 }
 
 
