@@ -177,6 +177,11 @@ SLOTS = {
                      tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=104, y=192, w=92, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=270, y=197, w=56, h=56, forma="app")]),
+    # Cristal (tools/cristal.py): LCD retrô, widget e atalho de app na caixa, embaixo do visor.
+    "cristal": dict(texto="#ffe8eae4", icone="#ff9a9e98", arco="[CONFIGURATION.accent.2]", trilho="#ff34363a",
+                    tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=118, y=318, w=104, h=64, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=268, y=322, w=56, h=56, forma="app")]),
 }
 
 

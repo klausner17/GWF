@@ -47,6 +47,7 @@ Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main
 | Salto | [salto-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/salto-debug.apk) |
 | Ponto | [ponto-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/ponto-debug.apk) |
 | Mergulho | [mergulho-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/mergulho-debug.apk) |
+| Cristal | [cristal-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/cristal-debug.apk) |
 
 Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
 
@@ -138,7 +139,7 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar, .salto, .ponto, .mergulho
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar, .salto, .ponto, .mergulho, .cristal
 ```
 
 ## Trocar a cor

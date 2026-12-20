@@ -238,6 +238,27 @@
     }
   },
   {
+    "id": "cristal",
+    "name": "Cristal",
+    "style": "Digital clássico, cristal líquido",
+    "description": "Um relógio digital de pulso dos anos 80: caixa de resina escura e um visor de cristal líquido no meio, com moldura de metal. Os algarismos são de 7 segmentos, um pouco inclinados, e os segmentos apagados aparecem bem de leve atrás, como num LCD de verdade. Em cima ficam o dia da semana e o dia do mês, ao lado da hora os segundos menores, e os dois-pontos piscam a cada segundo. Embaixo do visor há um widget e o atalho de app. São 5 cores de visor: Verde clássico, Prata, Âmbar, Luz azul e Negativo. No Always On o visor apaga e só a hora e a data ficam em segmentos cinza.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor do visor",
+      "cor_verde": "Verde clássico",
+      "cor_prata": "Prata",
+      "cor_ambar": "Âmbar",
+      "cor_azul": "Luz azul",
+      "cor_negativo": "Negativo"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "delirio",
     "name": "Delírio",
     "style": "Digital psicodélica, para rave",
@@ -540,7 +561,7 @@
       "cor_amarelo": "Amarelo"
     },
     "slotNames": {
-      "espaco_0": "Esquerda",
+      "espaco_0": "Nove horas",
       "espaco_1": "Seis horas"
     }
   },
