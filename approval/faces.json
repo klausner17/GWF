@@ -322,6 +322,27 @@
     }
   },
   {
+    "id": "gnomon",
+    "name": "Gnômon",
+    "style": "Analógico clássico, relógio de sol",
+    "description": "Um relógio de sol de jardim no pulso: placa de ardósia escura com as linhas das horas gravadas e algarismos romanos cor de creme. O ponteiro das horas é o gnômon, a lâmina de metal do relógio de sol, que projeta a sua sombra na pedra; os minutos são uma lança fina cor de creme e os segundos, um pontinho de sol que corre pela trilha da borda. No centro, um sol de metal. São 5 cores de metal (ouro, cobre, pátina, prata e lápis-lazúli), 1 widget à esquerda e 1 atalho de app à direita, e no Always On ficam só os algarismos em cinza e os ponteiros vazados.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor do metal",
+      "cor_ouro": "Ouro",
+      "cor_cobre": "Cobre",
+      "cor_patina": "Pátina",
+      "cor_prata": "Prata",
+      "cor_lapis": "Lápis-lazúli"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "leque",
     "name": "Leque",
     "style": "Digital clássico, art déco",
