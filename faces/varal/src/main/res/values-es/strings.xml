@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Tendedero</string>
+  <string name="cor_destaque">Color de la ropa</string>
+  <string name="cor_praia">Playa</string>
+  <string name="cor_limonada">Limonada</string>
+  <string name="cor_algodao">Algodón de azúcar</string>
+  <string name="cor_marinheiro">Marinero</string>
+  <string name="cor_tangerina">Mandarina</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

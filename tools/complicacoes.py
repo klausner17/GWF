@@ -144,6 +144,11 @@ SLOTS = {
     "recorte": dict(texto="#fff1e8d6", icone="#ffcdc2ae", arco="#fff1e8d6", trilho="#40000000",
                     tam=22, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=175, y=292, w=100, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Varal (tools/varal.py): widget à esquerda e atalho de app à direita, abaixo do centro.
+    "varal": dict(texto="#fff4ecdc", icone="#ffaeb8c8", arco="[CONFIGURATION.accent.0]", trilho="#ff2a3a52",
+                  tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=116, y=262, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=260, y=270, w=56, h=56, forma="app")]),
 }
 
 
