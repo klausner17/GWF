@@ -86,7 +86,10 @@ SLOTS = {
     # Prosa (tools/prosa.py): minimalista, papel claro, 1 widget embaixo do período.
     "prosa": dict(texto="#ff1f1c19", icone="#ff6b6358", arco="[CONFIGURATION.accent.0]", trilho="#ffd8cfbf",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
-        dict(id=0, nome="Embaixo", x=175, y=334, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+        dict(id=0, nome="Embaixo", x=175, y=334, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),    # Seixo (tools/seixo.py): minimalista analógico, areia clara, 1 widget às 6 horas.
+    "seixo": dict(texto="#ff2a2724", icone="#ff6f6656", arco="[CONFIGURATION.accent.0]", trilho="#ffc6b99f",
+                  tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=175, y=290, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
 }
 
 
