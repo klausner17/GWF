@@ -86,10 +86,16 @@ SLOTS = {
     # Prosa (tools/prosa.py): minimalista, papel claro, 1 widget embaixo do período.
     "prosa": dict(texto="#ff1f1c19", icone="#ff6b6358", arco="[CONFIGURATION.accent.0]", trilho="#ffd8cfbf",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
-        dict(id=0, nome="Embaixo", x=175, y=334, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),    # Seixo (tools/seixo.py): minimalista analógico, areia clara, 1 widget às 6 horas.
+        dict(id=0, nome="Embaixo", x=175, y=334, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Seixo (tools/seixo.py): minimalista analógico, areia clara, 1 widget às 6 horas.
     "seixo": dict(texto="#ff2a2724", icone="#ff6f6656", arco="[CONFIGURATION.accent.0]", trilho="#ffc6b99f",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=175, y=290, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Couro (tools/couro.py): clássico analógico, widget às 9 e atalho de app às 6.
+    "couro": dict(texto="#fff3e8d2", icone="#ffcbb894", arco="[CONFIGURATION.accent.1]", trilho="#66000000",
+                  tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=78, y=190, w=96, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=1, nome="Atalho de app", x=199, y=292, w=52, h=52, forma="app")]),
 }
 
 

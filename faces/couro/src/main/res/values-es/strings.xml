@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Cuero</string>
+  <string name="cor_destaque">Cuero y hilo</string>
+  <string name="cor_havana">Habano</string>
+  <string name="cor_preto">Negro y naranja</string>
+  <string name="cor_verde">Verde inglés</string>
+  <string name="cor_marinho">Marino</string>
+  <string name="cor_bordo">Burdeos</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

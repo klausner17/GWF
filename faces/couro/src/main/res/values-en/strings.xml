@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Leather</string>
+  <string name="cor_destaque">Leather and thread</string>
+  <string name="cor_havana">Havana</string>
+  <string name="cor_preto">Black and orange</string>
+  <string name="cor_verde">British green</string>
+  <string name="cor_marinho">Navy</string>
+  <string name="cor_bordo">Burgundy</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">App shortcut</string>
+</resources>
