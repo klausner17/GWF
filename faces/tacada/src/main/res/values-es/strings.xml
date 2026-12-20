@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Golpe</string>
+  <string name="cor_bandeira">Color de la bandera</string>
+  <string name="cor_vermelho">Rojo</string>
+  <string name="cor_amarelo">Amarillo</string>
+  <string name="cor_laranja">Naranja</string>
+  <string name="cor_azul">Azul</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="espaco_0">Derecha</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
