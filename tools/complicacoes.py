@@ -126,6 +126,11 @@ SLOTS = {
                    tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=120, y=266, w=98, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=258, y=274, w=56, h=56, forma="app")]),
+    # Fatia (tools/fatia.py): pizza, widget e atalho de app no prato, embaixo da hora.
+    "fatia": dict(texto="#fff3e6c8", icone="#ff9a9488", arco="[CONFIGURATION.accent.1]", trilho="#ff34373d",
+                  tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=142, y=244, w=98, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=256, y=251, w=52, h=52, forma="app")]),
 }
 
 
