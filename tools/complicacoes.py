@@ -91,6 +91,10 @@ SLOTS = {
     "seixo": dict(texto="#ff2a2724", icone="#ff6f6656", arco="[CONFIGURATION.accent.0]", trilho="#ffc6b99f",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=175, y=290, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Forma (tools/forma.py): minimalista analógico de formas geométricas, 1 widget redondo às 6 horas.
+    "forma": dict(texto="#ffeee6d6", icone="#ff8c877e", arco="[CONFIGURATION.accent.0]", trilho="#ff34343a",
+                  tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=180, y=280, w=90, h=90, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
     # Couro (tools/couro.py): clássico analógico, widget às 9 e atalho de app às 6.
     "couro": dict(texto="#fff3e8d2", icone="#ffcbb894", arco="[CONFIGURATION.accent.1]", trilho="#66000000",
                   tam=20, peso="BOLD", ambient=True, slots=[
