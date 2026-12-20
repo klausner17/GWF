@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Abanico</string>
+  <string name="cor_destaque">Metal</string>
+  <string name="cor_ouro">Oro</string>
+  <string name="cor_champanhe">Champán</string>
+  <string name="cor_prata">Plata</string>
+  <string name="cor_rose">Oro rosa</string>
+  <string name="cor_jade">Jade</string>
+</resources>
