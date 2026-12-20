@@ -408,6 +408,27 @@
     }
   },
   {
+    "id": "luar",
+    "name": "Luar",
+    "style": "Analógico clássico, fase da lua",
+    "description": "Um relógio clássico de fase da lua: mostrador sunburst que pega a luz, índices de metal aplicados e ponteiros em folha. Às 6 horas fica a janela da lua: um disco de céu estrelado com duas luas de metal gira devagar atrás dela, e as corcovas da janela vão escondendo a lua conforme a fase de verdade (lua cheia no meio, lua nova escondida). Às 9 e às 3 há dois mostradores rebaixados com 1 widget e 1 atalho de app. São 5 combinações de mostrador e metal (meia-noite, grafite, bordô, floresta e gelo), e no Always On ficam só os índices e a janela em contorno e os ponteiros em cinza.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cores",
+      "cor_meia_noite": "Meia-noite",
+      "cor_grafite": "Grafite",
+      "cor_bordo": "Bordô",
+      "cor_floresta": "Floresta",
+      "cor_gelo": "Gelo"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "lume",
     "name": "Lume",
     "style": "Digital minimalista, tubo de néon",

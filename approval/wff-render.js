@@ -24,7 +24,8 @@
       MONTH_S: cap(now.toLocaleDateString('pt-BR', { month: 'short' })),
       HOUR_0_11_MINUTE: (h % 12) + m / 60, MINUTE_SECOND: m + s / 60, SECOND_MILLISECOND: s,
       ACCELEROMETER_ANGLE_X: 0, ACCELEROMETER_ANGLE_Y: 0, HEART_RATE: 72,
-      STEP_COUNT: 6842, STEP_GOAL: 10000, STEP_PERCENT: 68, BATTERY_PERCENT: 76
+      STEP_COUNT: 6842, STEP_GOAL: 10000, STEP_PERCENT: 68, BATTERY_PERCENT: 76,
+      MOON_PHASE_POSITION: 11 // dias desde a lua nova (0 a 28); exemplo: lua crescente quase cheia
     }, data || {});
   }
 
