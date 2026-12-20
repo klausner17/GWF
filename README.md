@@ -37,6 +37,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Gnômon** | Analógico clássico: relógio de sol numa placa de ardósia, com linhas das horas gravadas e algarismos romanos; o ponteiro das horas é o gnômon de metal com a sua sombra, minutos em lança cor de creme, segundos num pontinho de sol na borda, 5 cores de metal, 1 widget e atalho de app |
 | **Fatia** | Digital divertido: pizza de 12 fatias numa tábua, com a hora em algarismos cor de queijo num prato escuro no meio; uma fatia some a cada 5 minutos e a pizza volta inteira na hora cheia, vapor da fatia da vez a cada 12 s, 5 sabores (cor da cobertura), 1 widget e atalho de app |
 | **Lume** | Digital minimalista: a hora em tubo de néon de traço único, pendurado por dois fios numa parede escura, com miolo claro e brilho na cor escolhida; o néon dá uma piscadinha a cada 20 s, 5 cores de néon, 1 widget |
+| **Recorte** | Digital minimalista: a hora recortada numa folha de papel colorido, com o papel creme de baixo aparecendo pelos furos e a sombra da borda caindo para dentro; um furinho redondo marca os segundos na borda, 5 cores de papel, 1 widget |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.

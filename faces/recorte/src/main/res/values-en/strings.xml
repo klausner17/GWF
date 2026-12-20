@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Cutout</string>
+  <string name="cor_destaque">Paper color</string>
+  <string name="cor_terracota">Terracotta</string>
+  <string name="cor_petroleo">Petrol</string>
+  <string name="cor_oliva">Olive</string>
+  <string name="cor_ameixa">Plum</string>
+  <string name="cor_grafite">Graphite</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
