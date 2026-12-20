@@ -386,6 +386,27 @@
     }
   },
   {
+    "id": "lume",
+    "name": "Lume",
+    "style": "Digital minimalista, tubo de néon",
+    "description": "A hora escrita em tubo de néon, com algarismos de traço único, como um letreiro pendurado por dois fios finos numa parede escura. O tubo tem o miolo claro e um brilho na cor escolhida, que acende de leve a parede atrás. A cada 20 segundos o néon dá uma piscadinha de menos de 1 segundo, como um tubo de verdade. Em cima fica a data e embaixo um widget. São 5 cores de néon: Rosa, Ciano, Âmbar, Lima e Violeta. No Always On sobra só o traço do tubo, apagado, e a data.",
+    "categories": [
+      "Minimalistas",
+      "Escuras"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor do néon",
+      "cor_rosa": "Rosa",
+      "cor_ciano": "Ciano",
+      "cor_ambar": "Âmbar",
+      "cor_lima": "Lima",
+      "cor_violeta": "Violeta"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
+    }
+  },
+  {
     "id": "mare",
     "name": "Maré",
     "style": "Analógico clássico",
