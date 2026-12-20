@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Esmalte</string>
+  <string name="cor_destaque">Colores</string>
+  <string name="cor_branco">Blanco</string>
+  <string name="cor_marfim">Marfil</string>
+  <string name="cor_negro">Negro</string>
+  <string name="cor_azul">Azul real</string>
+  <string name="cor_salmao">Salmón</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
