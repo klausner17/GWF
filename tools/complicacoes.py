@@ -149,6 +149,11 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=116, y=262, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=260, y=270, w=56, h=56, forma="app")]),
+    # Regata (tools/regata.py): vela, widget à esquerda e atalho de app à direita, abaixo do centro.
+    "regata": dict(texto="#fff4efe2", icone="#ff9fb8cc", arco="[CONFIGURATION.accent.0]", trilho="#ff0c2036",
+                   tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=132, y=254, w=96, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=254, y=264, w=56, h=56, forma="app")]),
 }
 
 
