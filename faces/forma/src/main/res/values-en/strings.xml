@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Form</string>
+  <string name="cor_destaque">Accent color</string>
+  <string name="cor_vermelho">Red</string>
+  <string name="cor_azul">Blue</string>
+  <string name="cor_amarelo">Yellow</string>
+  <string name="cor_verde">Green</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
