@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Salto</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_ardosia">Pizarra y naranja</string>
+  <string name="cor_noite">Azul noche</string>
+  <string name="cor_musgo">Musgo</string>
+  <string name="cor_vinho">Vino</string>
+  <string name="cor_areia">Arena</string>
+  <string name="espaco_0">Abajo</string>
+</resources>

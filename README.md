@@ -43,6 +43,7 @@ oficial do Wear OS: cada face é um XML com imagens, sem código.
 | **Regata** | Analógico esportivo: o mar azul-marinho visto de cima, com boias de regata marcando as horas (uma triangular às 12) ligadas pela linha tracejada do percurso; os segundos são um veleirinho que dá a volta na prova deixando a esteira, ponteiros cor de creme, 5 cores para boias e vela, 1 widget e atalho de app |
 | **Sorte** | Digital divertido: um biscoito da sorte dourado partido em duas metades, com a pontinha do papel saindo do meio, sobre fundo de laca com pó de ouro; hora em algarismos com serifa cor de creme e a data num papelzinho da sorte; a cada 20 s o biscoito se abre um pouco e estrelinhas piscam; 5 cores de laca, 1 widget e atalho de app |
 | **Luar** | Analógico clássico com fase da lua: mostrador sunburst, índices de metal aplicados e ponteiros em folha; às 6 h, a janela clássica da lua com um disco de céu estrelado que gira conforme a fase de verdade; 5 combinações de mostrador e metal, 1 widget e atalho de app em mostradores rebaixados |
+| **Salto** | Minimalista de hora saltante: uma placa lisa com uma única janela no alto, onde um tambor de papel claro mostra a hora de 1 a 12 em algarismos escuros; os minutos são um marcador curto que corre pela escala fina perto da borda, sem ponteiros; 5 cores de placa e marcador, 1 widget |
 
 As faces de esportes têm um espaço redondo para o **atalho do seu app favorito** (em *Personalizar*)
 e textos em português, inglês e espanhol.

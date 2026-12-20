@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Jump</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_ardosia">Slate and orange</string>
+  <string name="cor_noite">Midnight blue</string>
+  <string name="cor_musgo">Moss</string>
+  <string name="cor_vinho">Wine</string>
+  <string name="cor_areia">Sand</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
