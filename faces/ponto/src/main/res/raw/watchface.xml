@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ponto: digital minimalista, painel de pontos que acende.
+     Gerado por tools/ponto.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_ambar" colors="#ffffb23a #ff4a3414"/>
+      <ColorOption id="1" displayName="cor_verde" colors="#ff62f08e #ff163f27"/>
+      <ColorOption id="2" displayName="cor_ciano" colors="#ff56d6ff #ff123a48"/>
+      <ColorOption id="3" displayName="cor_vermelho" colors="#ffff6a55 #ff471a15"/>
+      <ColorOption id="4" displayName="cor_branco" colors="#fff0f0f0 #ff353535"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <BitmapFonts>
+    <BitmapFont name="aceso">
+      <Character name="0" resource="a_0" width="60" height="70"/>
+      <Character name="1" resource="a_1" width="60" height="70"/>
+      <Character name="2" resource="a_2" width="60" height="70"/>
+      <Character name="3" resource="a_3" width="60" height="70"/>
+      <Character name="4" resource="a_4" width="60" height="70"/>
+      <Character name="5" resource="a_5" width="60" height="70"/>
+      <Character name="6" resource="a_6" width="60" height="70"/>
+      <Character name="7" resource="a_7" width="60" height="70"/>
+      <Character name="8" resource="a_8" width="60" height="70"/>
+      <Character name="9" resource="a_9" width="60" height="70"/>
+    </BitmapFont>
+    <BitmapFont name="anel">
+      <Character name="0" resource="n_0" width="60" height="70"/>
+      <Character name="1" resource="n_1" width="60" height="70"/>
+      <Character name="2" resource="n_2" width="60" height="70"/>
+      <Character name="3" resource="n_3" width="60" height="70"/>
+      <Character name="4" resource="n_4" width="60" height="70"/>
+      <Character name="5" resource="n_5" width="60" height="70"/>
+      <Character name="6" resource="n_6" width="60" height="70"/>
+      <Character name="7" resource="n_7" width="60" height="70"/>
+      <Character name="8" resource="n_8" width="60" height="70"/>
+      <Character name="9" resource="n_9" width="60" height="70"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#ff000000">
+    <!-- Painel: pontinhos apagados na cor escura da opção, e a hora acesa por cima -->
+    <Group name="painel" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="grade"/>
+      </PartImage>
+      <PartText x="0" y="138" width="450" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="BOLD" color="[CONFIGURATION.accent.0]">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="START" x="100" y="180" width="120" height="70" tintColor="[CONFIGURATION.accent.0]">
+          <BitmapFont family="aceso" size="70"/>
+        </TimeText>
+      </DigitalClock>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="mm" align="START" x="240" y="180" width="120" height="70" tintColor="[CONFIGURATION.accent.0]">
+          <BitmapFont family="aceso" size="70"/>
+        </TimeText>
+      </DigitalClock>
+      <PartImage x="220" y="180" width="10" height="70" tintColor="[CONFIGURATION.accent.0]">
+        <Transform target="alpha" value="90 + 165 * clamp(abs(([SECOND_MILLISECOND] % 2) - 1) * 4 - 1.5, 0, 1)"/>
+        <Image resource="a_dp"/>
+      </PartImage>
+    </Group>
+    <!-- Always On: sem grade, a hora em anéis finos cinza e a data -->
+    <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartText x="0" y="138" width="450" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="BOLD" color="#ff7a7a7e">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="START" x="100" y="180" width="120" height="70">
+          <BitmapFont family="anel" size="70"/>
+        </TimeText>
+      </DigitalClock>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="mm" align="START" x="240" y="180" width="120" height="70">
+          <BitmapFont family="anel" size="70"/>
+        </TimeText>
+      </DigitalClock>
+      <PartImage x="220" y="180" width="10" height="70">
+        <Image resource="n_dp"/>
+      </PartImage>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="175" y="284" width="100" height="76" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="100" height="76" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="40" y="9" width="20" height="20" tintColor="#ff9a9aa0">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="29" width="100" height="47">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ffe6e6e6">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="100" height="60">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="#ffe6e6e6">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="62" width="80" height="8">
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#ff2a2a2e"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 80, 8, 80)"/>
+            <Fill color="[CONFIGURATION.accent.0]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="31" y="19" width="38" height="38" tintColor="#ffe6e6e6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="31" y="19" width="38" height="38">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>

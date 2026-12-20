@@ -144,6 +144,10 @@ SLOTS = {
     "lume": dict(texto="[CONFIGURATION.accent.1]", icone="#ff7a7a82", arco="[CONFIGURATION.accent.0]", trilho="#ff222226",
                  tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=175, y=300, w=100, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Ponto (tools/ponto.py): minimalista, painel de pontos, um widget embaixo da hora.
+    "ponto": dict(texto="#ffe6e6e6", icone="#ff9a9aa0", arco="[CONFIGURATION.accent.0]", trilho="#ff2a2a2e",
+                  tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=175, y=284, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
     # Recorte (tools/recorte.py): minimalista, um widget embaixo da hora, em creme sobre o papel.
     "recorte": dict(texto="#fff1e8d6", icone="#ffcdc2ae", arco="#fff1e8d6", trilho="#40000000",
                     tam=22, peso="BOLD", ambient=True, slots=[
