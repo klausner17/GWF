@@ -258,6 +258,23 @@
     }
   },
   {
+    "id": "leque",
+    "name": "Leque",
+    "style": "Digital clássico, art déco",
+    "description": "Um relógio digital no estilo art déco dos anos 20: fundo de laca preta com riscas finas, um leque de raios no alto, a data logo abaixo e a hora em algarismos altos e finos de metal, com um fio gravado no meio do traço, entre duas linhas duplas com pontas em degrau. Embaixo, dois quadros chanfrados com widgets e o atalho do seu app favorito. São 5 metais (ouro, champanhe, prata, ouro rosé e jade), e no Always On fica só a hora em contorno fino.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Metal",
+      "cor_ouro": "Ouro",
+      "cor_champanhe": "Champanhe",
+      "cor_prata": "Prata",
+      "cor_rose": "Ouro rosé",
+      "cor_jade": "Jade"
+    }
+  },
+  {
     "id": "mare",
     "name": "Maré",
     "style": "Analógico clássico",

@@ -96,6 +96,12 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=78, y=190, w=96, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
         dict(id=1, nome="Atalho de app", x=199, y=292, w=52, h=52, forma="app")]),
+    # Leque (tools/leque.py): clássico digital art déco, 2 quadros embaixo da hora e atalho de app.
+    "leque": dict(texto="#ffece4d0", icone="#ffa89c84", arco="[CONFIGURATION.accent.0]", trilho="#ff2c2a26",
+                  tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=106, y=292, w=108, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Direita", x=236, y=292, w=108, h=70, forma="caixa", padrao=("WATCH_BATTERY", "RANGED_VALUE")),
+        dict(id=2, nome="Atalho de app", x=201, y=372, w=48, h=48, forma="app")]),
 }
 
 
