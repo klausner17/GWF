@@ -410,6 +410,27 @@
     }
   },
   {
+    "id": "fliperama",
+    "name": "Fliperama",
+    "style": "Digital divertido, mesa de pinball",
+    "description": "Uma partida de fliperama no pulso: a mesa de pinball vista de cima, com raios estampados, trilhos cromados e lâmpadas de raia. No alto, o placar escuro acende a hora em algarismos inclinados que brilham, com a data embaixo. No meio, três bumpers redondos com estrela na tampa e, embaixo, os dois flippers, com a bolinha de metal parada no da esquerda. A cada 20 segundos o flipper bate: a bolinha sobe, acerta o bumper de baixo, que pisca, e volta rolando. Nas laterais ficam um widget e o atalho de app. São 5 cores (luzes, flippers e mesa): Clássico, Neon, Lima, Brasa e Gelo. No Always On ficam só a hora em traço apagado, a data e o contorno fino dos flippers e bumpers.",
+    "categories": [
+      "Divertidas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor da mesa",
+      "cor_classico": "Clássico",
+      "cor_neon": "Neon",
+      "cor_lima": "Lima",
+      "cor_brasa": "Brasa",
+      "cor_gelo": "Gelo"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "forma",
     "name": "Forma",
     "style": "Analógico minimalista, geometria",

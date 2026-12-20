@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fliperama: digital divertido, mesa de pinball; o flipper bate a cada 20 s.
+     Gerado por tools/fliperama.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_classico" colors="#ffffb02e #ffff4f6d #ff1b2a6b"/>
+      <ColorOption id="1" displayName="cor_neon" colors="#ff3ef2ff #ffff4fd8 #ff2a1350"/>
+      <ColorOption id="2" displayName="cor_lima" colors="#ffc6ff3d #ff3dd6ff #ff0f3b2c"/>
+      <ColorOption id="3" displayName="cor_brasa" colors="#ffffd24a #ffff6a2e #ff4a1616"/>
+      <ColorOption id="4" displayName="cor_gelo" colors="#ffffffff #ff7fb8ff #ff1c2733"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <BitmapFonts>
+    <BitmapFont name="placar">
+      <Character name="0" resource="d_0" width="38" height="60"/>
+      <Character name="1" resource="d_1" width="38" height="60"/>
+      <Character name="2" resource="d_2" width="38" height="60"/>
+      <Character name="3" resource="d_3" width="38" height="60"/>
+      <Character name="4" resource="d_4" width="38" height="60"/>
+      <Character name="5" resource="d_5" width="38" height="60"/>
+      <Character name="6" resource="d_6" width="38" height="60"/>
+      <Character name="7" resource="d_7" width="38" height="60"/>
+      <Character name="8" resource="d_8" width="38" height="60"/>
+      <Character name="9" resource="d_9" width="38" height="60"/>
+      <Character name=":" resource="d_dp" width="16" height="60"/>
+    </BitmapFont>
+    <BitmapFont name="placar_amb">
+      <Character name="0" resource="f_0" width="38" height="60"/>
+      <Character name="1" resource="f_1" width="38" height="60"/>
+      <Character name="2" resource="f_2" width="38" height="60"/>
+      <Character name="3" resource="f_3" width="38" height="60"/>
+      <Character name="4" resource="f_4" width="38" height="60"/>
+      <Character name="5" resource="f_5" width="38" height="60"/>
+      <Character name="6" resource="f_6" width="38" height="60"/>
+      <Character name="7" resource="f_7" width="38" height="60"/>
+      <Character name="8" resource="f_8" width="38" height="60"/>
+      <Character name="9" resource="f_9" width="38" height="60"/>
+      <Character name=":" resource="f_dp" width="16" height="60"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#ff000000">
+    <!-- Mesa na cor escolhida, lâmpadas, bumpers, flippers e o placar -->
+    <Group name="mesa" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Rectangle x="0" y="0" width="450" height="450">
+          <Fill color="[CONFIGURATION.accent.2]"/>
+        </Rectangle>
+      </PartDraw>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="mesa"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="luzes"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="luzes_det"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="painel"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.0]" alpha="150">
+        <Image resource="painel_luz"/>
+      </PartImage>
+      <PartImage x="151" y="180" width="68" height="68">
+        <Image resource="bumper_base"/>
+      </PartImage>
+      <PartImage x="151" y="180" width="68" height="68" tintColor="[CONFIGURATION.accent.0]">
+        <Image resource="bumper_tampa"/>
+      </PartImage>
+      <PartImage x="151" y="180" width="68" height="68">
+        <Image resource="bumper_det"/>
+      </PartImage>
+      <PartImage x="231" y="180" width="68" height="68">
+        <Image resource="bumper_base"/>
+      </PartImage>
+      <PartImage x="231" y="180" width="68" height="68" tintColor="[CONFIGURATION.accent.0]">
+        <Image resource="bumper_tampa"/>
+      </PartImage>
+      <PartImage x="231" y="180" width="68" height="68">
+        <Image resource="bumper_det"/>
+      </PartImage>
+      <PartImage x="191" y="230" width="68" height="68">
+        <Image resource="bumper_base"/>
+      </PartImage>
+      <PartImage x="191" y="230" width="68" height="68" tintColor="[CONFIGURATION.accent.0]">
+        <Image resource="bumper_tampa"/>
+      </PartImage>
+      <PartImage x="191" y="230" width="68" height="68">
+        <Image resource="bumper_det"/>
+      </PartImage>
+      <!-- o bumper de baixo pisca quando a bolinha acerta -->
+      <PartImage x="191" y="230" width="68" height="68" alpha="0">
+        <Transform target="alpha" value="255 * (clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.34) * 40, 0, 1) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.38) / 0.4, 0, 1)))"/>
+        <Image resource="bumper_flash"/>
+      </PartImage>
+      <!-- Flippers: o da esquerda bate a cada 20 s (0,8 s) -->
+      <PartImage x="216" y="330" width="102" height="36" angle="-28" pivotX="0.8235" pivotY="0.5">
+        <Image resource="flipper_sombra_d"/>
+      </PartImage>
+      <PartImage x="216" y="330" width="102" height="36" angle="-28" pivotX="0.8235" pivotY="0.5" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="flipper_d"/>
+      </PartImage>
+      <PartImage x="216" y="330" width="102" height="36" angle="-28" pivotX="0.8235" pivotY="0.5">
+        <Image resource="flipper_det_d"/>
+      </PartImage>
+      <PartImage x="132" y="330" width="102" height="36" angle="28" pivotX="0.1765" pivotY="0.5">
+        <Transform target="angle" value="28 - 46 * (clamp((([SECOND_MILLISECOND] + 6) % 20) / 0.12, 0, 1) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.5) / 0.3, 0, 1)))"/>
+        <Image resource="flipper_sombra"/>
+      </PartImage>
+      <PartImage x="132" y="330" width="102" height="36" angle="28" pivotX="0.1765" pivotY="0.5" tintColor="[CONFIGURATION.accent.1]">
+        <Transform target="angle" value="28 - 46 * (clamp((([SECOND_MILLISECOND] + 6) % 20) / 0.12, 0, 1) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.5) / 0.3, 0, 1)))"/>
+        <Image resource="flipper"/>
+      </PartImage>
+      <PartImage x="132" y="330" width="102" height="36" angle="28" pivotX="0.1765" pivotY="0.5">
+        <Transform target="angle" value="28 - 46 * (clamp((([SECOND_MILLISECOND] + 6) % 20) / 0.12, 0, 1) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.5) / 0.3, 0, 1)))"/>
+        <Image resource="flipper_det"/>
+      </PartImage>
+      <!-- Bolinha: sobe até o bumper de baixo e volta rolando para o flipper -->
+      <PartImage x="191" y="346" width="22" height="22">
+        <Transform target="x" value="191 + 13.6 * ((1 - (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.06) / 0.3, 0, 1)) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.06) / 0.3, 0, 1))) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.36) / 0.74, 0, 1) * clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.36) / 0.74, 0, 1)))"/>
+        <Transform target="y" value="346 + -54.8 * ((1 - (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.06) / 0.3, 0, 1)) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.06) / 0.3, 0, 1))) * (1 - clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.36) / 0.74, 0, 1) * clamp(((([SECOND_MILLISECOND] + 6) % 20) - 0.36) / 0.74, 0, 1)))"/>
+        <Image resource="bola"/>
+      </PartImage>
+      <PartText x="112" y="142" width="226" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="[CONFIGURATION.accent.0]">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- Always On: contorno dos flippers e bumpers e a data apagada -->
+    <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="contorno"/>
+      </PartImage>
+      <PartText x="112" y="142" width="226" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="MEDIUM" color="#ff8e8e8e">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="52" y="198" width="84" height="84" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="84" height="84" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="31" y="10" width="22" height="22" tintColor="#ffb4aca0">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="84" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff6eedc">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="84" height="84">
+          <Arc centerX="42.0" centerY="42.0" width="68" height="68" startAngle="-135" endAngle="135">
+            <Stroke color="#40ffffff" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="42.0" centerY="42.0" width="68" height="68" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 270"/>
+            <Stroke color="[CONFIGURATION.accent.0]" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+        <PartImage x="32" y="17" width="20" height="20" tintColor="#ffb4aca0">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="84" height="29">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff6eedc">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="21" y="21" width="42" height="42" tintColor="#fff6eedc">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="21" y="21" width="42" height="42">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="327" y="208" width="64" height="64" slotId="1" displayName="espaco_1" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="64" height="64" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SMALL_IMAGE"/>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="0" y="0" width="64" height="64">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="12" y="12" width="40" height="40" tintColor="#fff6eedc">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="64" height="64">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#fff6eedc">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="64" height="64">
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="0" endAngle="18">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="30" endAngle="48">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="60" endAngle="78">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="90" endAngle="108">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="120" endAngle="138">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="150" endAngle="168">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="180" endAngle="198">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="210" endAngle="228">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="240" endAngle="258">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="270" endAngle="288">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="300" endAngle="318">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="32.0" centerY="32.0" width="60" height="60" startAngle="330" endAngle="348">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Line startX="22.0" startY="32.0" endX="42.0" endY="32.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="32.0" startY="22.0" endX="32.0" endY="42.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="112" y="84" width="226" height="60" tintColor="[CONFIGURATION.accent.0]">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <BitmapFont family="placar" size="60"/>
+      </TimeText>
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="112" y="84" width="226" height="60" tintColor="#ffa6a6a6" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255"/>
+        <BitmapFont family="placar_amb" size="60"/>
+      </TimeText>
+    </DigitalClock>
+  </Scene>
+</WatchFace>

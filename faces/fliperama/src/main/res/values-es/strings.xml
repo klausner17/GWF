@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Pinball</string>
+  <string name="cor_destaque">Color de la mesa</string>
+  <string name="cor_classico">Clásico</string>
+  <string name="cor_neon">Neón</string>
+  <string name="cor_lima">Lima</string>
+  <string name="cor_brasa">Brasa</string>
+  <string name="cor_gelo">Hielo</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
