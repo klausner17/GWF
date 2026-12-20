@@ -543,6 +543,26 @@
     }
   },
   {
+    "id": "recorte",
+    "name": "Recorte",
+    "style": "Digital minimalista, papel recortado",
+    "description": "A tela é uma folha de papel colorido, e a hora é recortada nela: pelos furos dos algarismos aparece uma folha cor de creme mais embaixo, com a sombra da borda do recorte caindo para dentro. Um furinho redondo dá a volta perto da borda marcando os segundos. Em cima fica a data e embaixo um widget. São 5 cores de papel: Terracota, Petróleo, Oliva, Ameixa e Grafite. No Always On sobra só o contorno do recorte, em cinza, e a data.",
+    "categories": [
+      "Minimalistas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor do papel",
+      "cor_terracota": "Terracota",
+      "cor_petroleo": "Petróleo",
+      "cor_oliva": "Oliva",
+      "cor_ameixa": "Ameixa",
+      "cor_grafite": "Grafite"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
+    }
+  },
+  {
     "id": "seixo",
     "name": "Seixo",
     "style": "Analógico minimalista, jardim zen",
