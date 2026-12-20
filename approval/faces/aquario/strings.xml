@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Aquário</string>
+  <string name="cor_destaque">Água e peixe</string>
+  <string name="cor_oceano">Oceano</string>
+  <string name="cor_turquesa">Turquesa</string>
+  <string name="cor_lagoa">Lagoa</string>
+  <string name="cor_noite">Noite</string>
+  <string name="cor_coral">Coral</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Atalho de app</string>
+</resources>

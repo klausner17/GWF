@@ -116,6 +116,11 @@ SLOTS = {
                    tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Direita", x=276, y=190, w=96, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=199, y=292, w=52, h=52, forma="app")]),
+    # Aquário (tools/aquario.py): widget e atalho de app em duas pedras na areia.
+    "aquario": dict(texto="#fff2f6f8", icone="#ffa8b8c4", arco="[CONFIGURATION.accent.1]", trilho="#ff24282e",
+                    tam=22, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=134, y=318, w=110, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=260, y=328, w=56, h=56, forma="app")]),
 }
 
 
