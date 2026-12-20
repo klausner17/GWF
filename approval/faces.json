@@ -459,6 +459,27 @@
     ]
   },
   {
+    "id": "mergulho",
+    "name": "Mergulho",
+    "style": "Analógico esportivo, mergulho",
+    "description": "Um relógio de ponteiros de mergulhador: mostrador escuro de águas profundas, com feixes de luz bem fracos vindos de cima, e o aro de mergulho em volta, com a escala de 60 minutos, o triângulo às 12 e o trecho de 0 a 15 minutos destacado. As horas são índices grandes de luminescência (bolinhas, barras às 3, 6 e 9 e um triângulo às 12), os ponteiros são espadas cheias de lume e os segundos têm o pirulito clássico na cor de destaque. A cada 30 s sobem três bolhinhas pelo meio do mostrador. Widget às 9 h e atalho de app às 3 h. 5 combinações de destaque, aro e mostrador (laranja, oceano, recife, vermelho e amarelo). No Always On, fundo preto e só o contorno do lume aceso, em verde apagado.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_aro": "Cor do aro",
+      "cor_laranja": "Laranja",
+      "cor_oceano": "Oceano",
+      "cor_recife": "Recife",
+      "cor_vermelho": "Vermelho",
+      "cor_amarelo": "Amarelo"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "mtb",
     "name": "MTB",
     "style": "Digital, serra ao pôr do sol",
@@ -519,7 +540,7 @@
       "cor_amarelo": "Amarelo"
     },
     "slotNames": {
-      "espaco_0": "Nove horas",
+      "espaco_0": "Esquerda",
       "espaco_1": "Seis horas"
     }
   },

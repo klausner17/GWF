@@ -172,6 +172,11 @@ SLOTS = {
                  tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=63, y=175, w=100, h=100, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=309, y=197, w=56, h=56, forma="app")]),
+    # Mergulho (tools/mergulho.py): relógio de mergulho, widget às 9 h e atalho de app às 3 h.
+    "mergulho": dict(texto="#ffeef1de", icone="#ff9fb0bf", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
+                     tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=104, y=192, w=92, h=66, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=270, y=197, w=56, h=56, forma="app")]),
 }
 
 
