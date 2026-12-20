@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Colmena</string>
+  <string name="cor_destaque">Color de la miel</string>
+  <string name="cor_mel">Miel</string>
+  <string name="cor_ambar">Ámbar</string>
+  <string name="cor_laranjeira">Azahar</string>
+  <string name="cor_lavanda">Lavanda</string>
+  <string name="cor_menta">Menta</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
