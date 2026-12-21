@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Marble</string>
+  <string name="cor_destaque">Stone and metal</string>
+  <string name="cor_branco">White</string>
+  <string name="cor_negro">Black</string>
+  <string name="cor_verde">Green</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="cor_azul">Blue</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
