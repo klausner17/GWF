@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Acervo</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_ouro">Ouro</string>
+  <string name="cor_menta">Menta</string>
+  <string name="cor_coral">Coral</string>
+  <string name="cor_lilas">Lilás</string>
+  <string name="cor_gelo">Gelo</string>
+  <string name="espaco_0">Embaixo</string>
+</resources>
