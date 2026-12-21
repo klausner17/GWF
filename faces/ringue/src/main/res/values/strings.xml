@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Ringue</string>
+  <string name="cor_destaque">Cores do ringue</string>
+  <string name="cor_campeao">Campeão</string>
+  <string name="cor_ouro">Ouro</string>
+  <string name="cor_eletrico">Elétrico</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Atalho de app</string>
+</resources>

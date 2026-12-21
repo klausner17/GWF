@@ -938,6 +938,27 @@
     }
   },
   {
+    "id": "ringue",
+    "name": "Ringue",
+    "style": "Digital esportivo, ringue de boxe",
+    "description": "Boxe no pulso: um ringue visto de cima, iluminado no meio da arena escura, com três cordas de cada lado, quatro postes com protetores (canto vermelho, canto azul e dois neutros) e um círculo pintado no centro da lona. No meio, a hora em algarismos itálicos firmes cor de creme, a data em cima e uma fileira de 12 luzinhas de cronômetro de round que acendem uma a cada 5 segundos. Fora das cordas, no alto, o gongo toca a cada 20 segundos: balança rápido com dois tracinhos de som e para. Widget e atalho de app no canto de baixo da lona. São 5 cores para as cordas, as luzinhas e a lona: Campeão, Ouro, Elétrico, Verde e Rosa. No Always On ficam só o contorno fino das cordas, a hora em traço fino e a data.",
+    "categories": [
+      "Esportivas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cores do ringue",
+      "cor_campeao": "Campeão",
+      "cor_ouro": "Ouro",
+      "cor_eletrico": "Elétrico",
+      "cor_verde": "Verde",
+      "cor_rosa": "Rosa"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "salto",
     "name": "Salto",
     "style": "Minimalista, hora saltante",
