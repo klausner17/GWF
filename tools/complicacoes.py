@@ -281,6 +281,11 @@ SLOTS = {
                    tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=118, y=272, w=100, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=262, y=279, w=56, h=56, forma="app")]),
+    # Boliche (tools/boliche.py): pista de boliche, widget e atalho de app ao lado da pista.
+    "boliche": dict(texto="#fff4eee2", icone="#ffb4b0bc", arco="[CONFIGURATION.accent.1]", trilho="#40ffffff",
+                    tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=38, y=196, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=342, y=210, w=56, h=56, forma="app")]),
 }
 
 

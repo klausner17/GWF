@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Boliche</string>
+  <string name="cor_destaque">Colores de la pista</string>
+  <string name="cor_cereja">Cereza</string>
+  <string name="cor_galaxia">Galaxia</string>
+  <string name="cor_oceano">Océano</string>
+  <string name="cor_jade">Jade</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
