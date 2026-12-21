@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Burin</string>
+  <string name="cor_destaque">Colors</string>
+  <string name="cor_prata">Silver</string>
+  <string name="cor_champanhe">Champagne</string>
+  <string name="cor_salmao">Salmon</string>
+  <string name="cor_ardosia">Slate</string>
+  <string name="cor_azul">Midnight blue</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">App shortcut</string>
+</resources>
