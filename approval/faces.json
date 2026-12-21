@@ -554,6 +554,27 @@
     }
   },
   {
+    "id": "lousa",
+    "name": "Lousa",
+    "style": "Digital clássico, lousa de café",
+    "description": "A hora escrita a giz na lousa de um café: uma lousa redonda com moldura de madeira torneada, poeira de giz e restos de escrita apagada. No alto, uma xícara de café desenhada a giz colorido, com três fiozinhos de vapor que sobem e somem a cada 20 segundos. No meio, a hora em letra de mão com as falhas do giz, um sublinhado em onda e a data. Embaixo, um widget e o atalho de app em contornos feitos a giz, como num cardápio. São 5 opções: Verde, Grafite, Ardósia, Giz amarelo e Giz rosa. No Always On ficam a hora em traço fino cinza, a data e o contorno da xícara.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor do giz",
+      "cor_verde": "Verde",
+      "cor_grafite": "Grafite",
+      "cor_ardosia": "Ardósia",
+      "cor_amarelo": "Giz amarelo",
+      "cor_rosa": "Giz rosa"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "luar",
     "name": "Luar",
     "style": "Analógico clássico, fase da lua",

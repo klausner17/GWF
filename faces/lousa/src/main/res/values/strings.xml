@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Lousa</string>
+  <string name="cor_destaque">Cor do giz</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_grafite">Grafite</string>
+  <string name="cor_ardosia">Ardósia</string>
+  <string name="cor_amarelo">Giz amarelo</string>
+  <string name="cor_rosa">Giz rosa</string>
+  <string name="espaco_0">Esquerda</string>
+  <string name="espaco_1">Atalho de app</string>
+</resources>
