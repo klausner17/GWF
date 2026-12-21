@@ -218,6 +218,11 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=120, y=326, w=100, h=68, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=258, y=332, w=56, h=56, forma="app")]),
+    # Chiclete (tools/chiclete.py): máquina de chicletes, widget à esquerda e atalho de app à direita do globo.
+    "chiclete": dict(texto="#fff6eedc", icone="#ffb4aca0", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
+                     tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=38, y=194, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=342, y=208, w=56, h=56, forma="app")]),
     # Vitrola (tools/vitrola.py): disco de vinil, widget às 9 h e atalho de app às 3 h, dos lados do selo.
     "vitrola": dict(texto="#fff3ebdc", icone="#ffa9a49a", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                     tam=20, peso="BOLD", ambient=True, slots=[
