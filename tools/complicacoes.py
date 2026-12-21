@@ -123,6 +123,11 @@ SLOTS = {
     "acervo": dict(texto="[CONFIGURATION.accent.1]", icone="[CONFIGURATION.accent.0]", arco="[CONFIGURATION.accent.0]",
                    trilho="#ff2a2a30", tam=20, peso="MEDIUM", ambient=True, linha=True, slots=[
         dict(id=0, nome="Embaixo", x=173, y=258, w=104, h=44, forma="pilula", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Guindaste (tools/guindaste.py): widget e atalho de app no tapume embaixo da laje.
+    "guindaste": dict(texto="#fff1ece2", icone="[CONFIGURATION.accent.0]", arco="[CONFIGURATION.accent.0]",
+                      trilho="#ff3a3a42", tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=128, y=341, w=100, h=56, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=256, y=343, w=52, h=52, forma="app")]),
     # Salto (tools/salto.py): minimalista de hora saltante, 1 widget embaixo.
     "salto": dict(texto="#fff1ece2", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
