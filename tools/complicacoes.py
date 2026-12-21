@@ -221,6 +221,11 @@ SLOTS = {
                  tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=78, y=183, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=302, y=197, w=56, h=56, forma="app")]),
+    # Lousa (tools/lousa.py): lousa de café, widget e atalho de app em contornos de giz, embaixo.
+    "lousa": dict(texto="[CONFIGURATION.accent.0]", icone="#ffc8c8c0", arco="[CONFIGURATION.accent.2]", trilho="#40ffffff",
+                  tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=124, y=304, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=258, y=312, w=56, h=56, forma="app")]),
 }
 
 
