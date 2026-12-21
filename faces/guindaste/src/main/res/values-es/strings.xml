@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Grúa</string>
+  <string name="cor_destaque">Color de la grúa</string>
+  <string name="cor_amarelo">Amarillo obra</string>
+  <string name="cor_laranja">Naranja</string>
+  <string name="cor_vermelho">Rojo</string>
+  <string name="cor_azul">Azul</string>
+  <string name="cor_verde">Verde</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
