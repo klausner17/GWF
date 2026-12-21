@@ -115,6 +115,10 @@ SLOTS = {
     "sombra": dict(texto="[CONFIGURATION.accent.1]", icone="[CONFIGURATION.accent.1]", arco="[CONFIGURATION.accent.1]",
                    trilho="#33000000", tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=175, y=300, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Binário (tools/binario.py): minimalista digital de hora em bits, 1 widget embaixo; texto na cor da hora.
+    "binario": dict(texto="[CONFIGURATION.accent.3]", icone="[CONFIGURATION.accent.0]", arco="[CONFIGURATION.accent.0]",
+                    trilho="[CONFIGURATION.accent.2]", tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=175, y=316, w=100, h=74, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
     # Salto (tools/salto.py): minimalista de hora saltante, 1 widget embaixo.
     "salto": dict(texto="#fff1ece2", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                   tam=22, peso="MEDIUM", ambient=True, slots=[

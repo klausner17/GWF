@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Binario</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_menta">Menta</string>
+  <string name="cor_ambar">Ámbar</string>
+  <string name="cor_ciano">Cian</string>
+  <string name="cor_coral">Coral</string>
+  <string name="cor_papel">Papel</string>
+  <string name="espaco_0">Abajo</string>
+</resources>
