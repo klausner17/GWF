@@ -103,6 +103,10 @@ SLOTS = {
     "regua": dict(texto="[CONFIGURATION.accent.0]", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.2]", trilho="#40ffffff",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=175, y=318, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Tinta (tools/tinta.py): minimalista analógico de pincelada, 1 widget redondo às 6 horas; texto na cor da tinta.
+    "tinta": dict(texto="[CONFIGURATION.accent.1]", icone="[CONFIGURATION.accent.1]", arco="[CONFIGURATION.accent.2]",
+                  trilho="#33808080", vazio="[CONFIGURATION.accent.1]", tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=180, y=284, w=90, h=90, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
     # Salto (tools/salto.py): minimalista de hora saltante, 1 widget embaixo.
     "salto": dict(texto="#fff1ece2", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                   tam=22, peso="MEDIUM", ambient=True, slots=[

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Ink</string>
+  <string name="cor_destaque">Paper and ink</string>
+  <string name="cor_arroz">Rice</string>
+  <string name="cor_cha">Tea</string>
+  <string name="cor_nevoa">Mist</string>
+  <string name="cor_indigo">Indigo</string>
+  <string name="cor_noite">Night</string>
+</resources>
