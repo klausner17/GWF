@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Sombra</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_terracota">Terracota</string>
+  <string name="cor_petroleo">Petróleo</string>
+  <string name="cor_ameixa">Ciruela</string>
+  <string name="cor_oliva">Oliva</string>
+  <string name="cor_grafite">Grafito</string>
+  <string name="espaco_0">Abajo</string>
+</resources>
