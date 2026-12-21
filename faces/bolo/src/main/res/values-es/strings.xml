@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Pastel</string>
+  <string name="cor_destaque">Sabor</string>
+  <string name="cor_morango">Fresa</string>
+  <string name="cor_chocolate">Chocolate</string>
+  <string name="cor_menta">Menta</string>
+  <string name="cor_mirtilo">Arándano</string>
+  <string name="cor_caramelo">Caramelo</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

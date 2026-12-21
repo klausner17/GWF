@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Cake</string>
+  <string name="cor_destaque">Flavor</string>
+  <string name="cor_morango">Strawberry</string>
+  <string name="cor_chocolate">Chocolate</string>
+  <string name="cor_menta">Mint</string>
+  <string name="cor_mirtilo">Blueberry</string>
+  <string name="cor_caramelo">Caramel</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">App shortcut</string>
+</resources>
