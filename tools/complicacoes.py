@@ -95,6 +95,10 @@ SLOTS = {
     "forma": dict(texto="#ffeee6d6", icone="#ff8c877e", arco="[CONFIGURATION.accent.0]", trilho="#ff34343a",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=180, y=280, w=90, h=90, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Fio (tools/fio.py): minimalista analógico de linha de costura, 1 widget redondo às 6 horas.
+    "fio": dict(texto="#fff2e9d6", icone="#ff9c968a", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
+                tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=180, y=268, w=90, h=90, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
     # Salto (tools/salto.py): minimalista de hora saltante, 1 widget embaixo.
     "salto": dict(texto="#fff1ece2", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                   tam=22, peso="MEDIUM", ambient=True, slots=[

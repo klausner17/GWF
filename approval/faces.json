@@ -410,6 +410,26 @@
     }
   },
   {
+    "id": "fio",
+    "name": "Fio",
+    "style": "Analógico minimalista, linha de costura",
+    "description": "Um relógio de ponteiros feito de linha de costura: um pano escuro de trama fina com uma volta de alinhavo, pontos em cruz nas horas e uma cruz dupla colorida às 12. Os ponteiros são fios esticados que saem de um botão de quatro furos: o das horas é um fio grosso e torcido na cor escolhida, o dos minutos é um fio fino e claro. Os segundos são uma agulhinha que corre por dentro do alinhavo puxando um rabinho de linha. 1 widget redondo embaixo e 5 cores (carmim, mostarda, anil, musgo e rosa), cada uma com o seu pano. No Always On ficam só as cruzes das horas e os fios em traço fino.",
+    "categories": [
+      "Minimalistas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor da linha",
+      "cor_carmim": "Carmim",
+      "cor_mostarda": "Mostarda",
+      "cor_anil": "Anil",
+      "cor_musgo": "Musgo",
+      "cor_rosa": "Rosa"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
+    }
+  },
+  {
     "id": "fliperama",
     "name": "Fliperama",
     "style": "Digital divertido, mesa de pinball",

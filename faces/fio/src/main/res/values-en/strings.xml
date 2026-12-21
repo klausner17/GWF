@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Thread</string>
+  <string name="cor_destaque">Thread color</string>
+  <string name="cor_carmim">Crimson</string>
+  <string name="cor_mostarda">Mustard</string>
+  <string name="cor_anil">Indigo</string>
+  <string name="cor_musgo">Moss</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
