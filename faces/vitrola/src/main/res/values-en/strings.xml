@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Turntable</string>
+  <string name="cor_destaque">Label color</string>
+  <string name="cor_tomate">Tomato</string>
+  <string name="cor_mostarda">Mustard</string>
+  <string name="cor_menta">Mint</string>
+  <string name="cor_lavanda">Lavender</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">App shortcut</string>
+</resources>
