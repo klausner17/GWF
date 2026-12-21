@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Seta</string>
+  <string name="cor_destaque">Sombrero</string>
+  <string name="cor_morango">Fresa</string>
+  <string name="cor_abobora">Calabaza</string>
+  <string name="cor_ameixa">Ciruela</string>
+  <string name="cor_lago">Lago</string>
+  <string name="cor_limao">Limón</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
