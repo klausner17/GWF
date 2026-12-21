@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Mármore</string>
+  <string name="cor_destaque">Pedra e metal</string>
+  <string name="cor_branco">Branco</string>
+  <string name="cor_negro">Negro</string>
+  <string name="cor_verde">Verde</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="cor_azul">Azul</string>
+  <string name="espaco_0">Embaixo</string>
+</resources>

@@ -647,6 +647,26 @@
     ]
   },
   {
+    "id": "marmore",
+    "name": "Mármore",
+    "style": "Analógico minimalista, mármore polido",
+    "description": "Um relógio de ponteiros sobre uma placa de mármore polido, com um veio largo na diagonal, veios finos e nuvens suaves da pedra. Só doze bastões finos de metal marcam as horas (duplo nas 12), e os dois ponteiros são bastões finos de metal com uma aresta de luz e uma sombra leve em volta, para se destacarem dos veios. A face fica parada, sem segundos. 1 widget redondo embaixo, dentro de um anel de metal, e 5 pedras: branco com dourado envelhecido, negro, verde e azul com dourado ou prata, e rosa com cobre. No Always On ficam só os bastões em cinza apagado e os ponteiros em cinza claro.",
+    "categories": [
+      "Minimalistas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Pedra e metal",
+      "cor_branco": "Branco",
+      "cor_negro": "Negro",
+      "cor_verde": "Verde",
+      "cor_rosa": "Rosa",
+      "cor_azul": "Azul"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
+    }
+  },
+  {
     "id": "mergulho",
     "name": "Mergulho",
     "style": "Analógico esportivo, mergulho",
@@ -1025,6 +1045,9 @@
       "cor_nevoa": "Névoa",
       "cor_indigo": "Índigo",
       "cor_noite": "Noite"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
     }
   },
   {

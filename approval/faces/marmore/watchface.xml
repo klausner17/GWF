@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mármore: analógico minimalista numa placa de mármore polido. Gerado por tools/marmore.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_branco" colors="#ffe8e6e1 #ff6f7680 #ff765a22 #ff34373c"/>
+      <ColorOption id="1" displayName="cor_negro" colors="#ff17181b #ffd9d6cf #ffd8b25e #ffe6e1d6"/>
+      <ColorOption id="2" displayName="cor_verde" colors="#ff1d3a2f #ffc9d8cd #ffd8b25e #ffe6eee8"/>
+      <ColorOption id="3" displayName="cor_rosa" colors="#ffe6cfc8 #ff9a6a60 #ff7a4634 #ff4a3430"/>
+      <ColorOption id="4" displayName="cor_azul" colors="#ff1c2940 #ffb9c6d8 #ffd3d8df #ffe3e8ef"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#ff000000">
+    <!-- Pedra na cor escolhida, veios, nuvens e brilho; bastões de metal com sombra -->
+    <Group name="pedra" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Rectangle x="0" y="0" width="450" height="450">
+          <Fill color="[CONFIGURATION.accent.0]"/>
+        </Rectangle>
+      </PartDraw>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="veios"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="nuvens"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="bastoes_sombra"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="anel_sombra"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.2]">
+        <Image resource="bastoes"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.2]">
+        <Image resource="anel"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="bastoes_luz"/>
+      </PartImage>
+    </Group>
+    <!-- Always On: só os bastões, em cinza apagado -->
+    <Group name="pedra_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="#ff6e6e6e">
+        <Image resource="bastoes"/>
+      </PartImage>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="180" y="284" width="90" height="90" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="90" height="90" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="33" y="11" width="23" height="23" tintColor="[CONFIGURATION.accent.3]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="34" width="90" height="56">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.3]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="90" height="90">
+          <Arc centerX="45.0" centerY="45.0" width="74" height="74" startAngle="-135" endAngle="135">
+            <Stroke color="#33808080" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="45.0" centerY="45.0" width="74" height="74" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 270"/>
+            <Stroke color="[CONFIGURATION.accent.2]" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+        <PartImage x="35" y="18" width="20" height="20" tintColor="[CONFIGURATION.accent.3]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="34" width="90" height="31">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.3]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="22" y="22" width="45" height="45" tintColor="[CONFIGURATION.accent.3]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="22" y="22" width="45" height="45">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+    <!-- Ponteiros finos de metal: sombra suave, corpo na cor do metal, aresta de luz -->
+    <Group name="ponteiros" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_sombra" x="214" y="114" width="22" height="134" pivotX="0.5" pivotY="0.828358">
+        </HourHand>
+        <MinuteHand resource="minuto_sombra" x="215" y="60" width="20" height="192" pivotX="0.5" pivotY="0.859375">
+        </MinuteHand>
+      </AnalogClock>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora" x="214" y="114" width="22" height="134" pivotX="0.5" pivotY="0.828358" tintColor="[CONFIGURATION.accent.2]">
+        </HourHand>
+        <MinuteHand resource="minuto" x="215" y="60" width="20" height="192" pivotX="0.5" pivotY="0.859375" tintColor="[CONFIGURATION.accent.2]">
+        </MinuteHand>
+      </AnalogClock>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_luz" x="214" y="114" width="22" height="134" pivotX="0.5" pivotY="0.828358">
+        </HourHand>
+        <MinuteHand resource="minuto_luz" x="215" y="60" width="20" height="192" pivotX="0.5" pivotY="0.859375">
+        </MinuteHand>
+      </AnalogClock>
+      <PartImage x="216" y="216" width="18" height="18" tintColor="[CONFIGURATION.accent.2]">
+        <Image resource="botao"/>
+      </PartImage>
+      <PartImage x="216" y="216" width="18" height="18">
+        <Image resource="botao_luz"/>
+      </PartImage>
+    </Group>
+    <!-- Always On: ponteiros em cinza claro -->
+    <Group name="ponteiros_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora" x="214" y="114" width="22" height="134" pivotX="0.5" pivotY="0.828358" tintColor="#ffc8c8c8">
+        </HourHand>
+        <MinuteHand resource="minuto" x="215" y="60" width="20" height="192" pivotX="0.5" pivotY="0.859375" tintColor="#ffdcdcdc">
+        </MinuteHand>
+      </AnalogClock>
+      <PartImage x="216" y="216" width="18" height="18" tintColor="#ff8a8a8a">
+        <Image resource="botao"/>
+      </PartImage>
+    </Group>
+  </Scene>
+</WatchFace>
