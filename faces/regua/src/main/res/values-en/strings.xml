@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Ruler</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_grafite">Graphite</string>
+  <string name="cor_marinho">Navy</string>
+  <string name="cor_floresta">Forest</string>
+  <string name="cor_vinho">Wine</string>
+  <string name="cor_noite">Night</string>
+  <string name="espaco_0">Bottom</string>
+</resources>
