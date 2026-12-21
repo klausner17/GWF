@@ -202,6 +202,11 @@ SLOTS = {
                     tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=118, y=318, w=104, h=64, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=268, y=322, w=56, h=56, forma="app")]),
+    # Buril (tools/buril.py): guilhochê, widget no mostradorzinho rebaixado das 9 h e atalho de app no disco das 6 h.
+    "buril": dict(texto="[CONFIGURATION.accent.1]", icone="[CONFIGURATION.accent.1]", arco="[CONFIGURATION.accent.2]",
+                  trilho="#33808080", vazio="[CONFIGURATION.accent.1]", tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=91, y=183, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=197, y=291, w=56, h=56, forma="app")]),
     # Esmalte (tools/esmalte.py): relógio de bolso, widget no círculo pintado das 9 h e atalho de app no das 3 h.
     "esmalte": dict(texto="[CONFIGURATION.accent.1]", icone="[CONFIGURATION.accent.1]", arco="[CONFIGURATION.accent.2]",
                     trilho="#33808080", vazio="[CONFIGURATION.accent.1]", tam=20, peso="BOLD", ambient=True, slots=[

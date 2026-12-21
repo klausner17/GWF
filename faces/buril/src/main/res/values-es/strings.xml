@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Buril</string>
+  <string name="cor_destaque">Colores</string>
+  <string name="cor_prata">Plata</string>
+  <string name="cor_champanhe">Champán</string>
+  <string name="cor_salmao">Salmón</string>
+  <string name="cor_ardosia">Pizarra</string>
+  <string name="cor_azul">Azul noche</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
