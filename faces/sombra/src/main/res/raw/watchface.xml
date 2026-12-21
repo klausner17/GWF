@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sombra: digital minimalista, sombra longa que aponta o minuto. Gerado por tools/sombra.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_terracota" colors="#ff9a3a24 #fffff2e4 #ff4a160a"/>
+      <ColorOption id="1" displayName="cor_petroleo" colors="#ff0f4d5c #ffeefbfb #ff03222a"/>
+      <ColorOption id="2" displayName="cor_ameixa" colors="#ff4b2452 #fffcecff #ff1e0b22"/>
+      <ColorOption id="3" displayName="cor_oliva" colors="#ff4a571d #fffbf7dc #ff1f2606"/>
+      <ColorOption id="4" displayName="cor_grafite" colors="#ff2a2c31 #ffffcf5c #ff0b0c0e"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <BitmapFonts>
+    <BitmapFont name="hora">
+      <Character name="0" resource="h_0" width="50" height="80"/>
+      <Character name="1" resource="h_1" width="50" height="80"/>
+      <Character name="2" resource="h_2" width="50" height="80"/>
+      <Character name="3" resource="h_3" width="50" height="80"/>
+      <Character name="4" resource="h_4" width="50" height="80"/>
+      <Character name="5" resource="h_5" width="50" height="80"/>
+      <Character name="6" resource="h_6" width="50" height="80"/>
+      <Character name="7" resource="h_7" width="50" height="80"/>
+      <Character name="8" resource="h_8" width="50" height="80"/>
+      <Character name="9" resource="h_9" width="50" height="80"/>
+      <Character name=":" resource="h_dp" width="24" height="80"/>
+    </BitmapFont>
+    <BitmapFont name="hora_fina">
+      <Character name="0" resource="ha_0" width="50" height="80"/>
+      <Character name="1" resource="ha_1" width="50" height="80"/>
+      <Character name="2" resource="ha_2" width="50" height="80"/>
+      <Character name="3" resource="ha_3" width="50" height="80"/>
+      <Character name="4" resource="ha_4" width="50" height="80"/>
+      <Character name="5" resource="ha_5" width="50" height="80"/>
+      <Character name="6" resource="ha_6" width="50" height="80"/>
+      <Character name="7" resource="ha_7" width="50" height="80"/>
+      <Character name="8" resource="ha_8" width="50" height="80"/>
+      <Character name="9" resource="ha_9" width="50" height="80"/>
+      <Character name=":" resource="ha_dp" width="24" height="80"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#ff000000">
+    <!-- Modo normal: fundo liso, luz, sombra longa (muda a cada minuto), data e hora -->
+    <Group name="mostrador" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Rectangle x="0" y="0" width="450" height="450">
+          <Fill color="[CONFIGURATION.accent.0]"/>
+        </Rectangle>
+      </PartDraw>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="relevo"/>
+      </PartImage>
+      <!-- o pontinho de luz, do lado oposto ao minuto -->
+      <Group name="luz" x="207" y="207" width="36" height="36">
+        <Transform target="x" value="207 - 196 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="207 + 196 * cos([MINUTE] * 0.1047198)"/>
+        <PartImage x="0" y="0" width="36" height="36" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="luz"/>
+        </PartImage>
+      </Group>
+      <Group name="sombra_24" x="0" y="0" width="450" height="450" alpha="8">
+        <Transform target="x" value="43.2 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-43.2 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_23" x="0" y="0" width="450" height="450" alpha="8">
+        <Transform target="x" value="41.4 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-41.4 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_22" x="0" y="0" width="450" height="450" alpha="9">
+        <Transform target="x" value="39.6 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-39.6 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_21" x="0" y="0" width="450" height="450" alpha="11">
+        <Transform target="x" value="37.8 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-37.8 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_20" x="0" y="0" width="450" height="450" alpha="13">
+        <Transform target="x" value="36 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-36 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_19" x="0" y="0" width="450" height="450" alpha="16">
+        <Transform target="x" value="34.2 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-34.2 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_18" x="0" y="0" width="450" height="450" alpha="19">
+        <Transform target="x" value="32.4 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-32.4 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_17" x="0" y="0" width="450" height="450" alpha="23">
+        <Transform target="x" value="30.6 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-30.6 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_16" x="0" y="0" width="450" height="450" alpha="27">
+        <Transform target="x" value="28.8 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-28.8 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_15" x="0" y="0" width="450" height="450" alpha="31">
+        <Transform target="x" value="27 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-27 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_14" x="0" y="0" width="450" height="450" alpha="36">
+        <Transform target="x" value="25.2 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-25.2 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_13" x="0" y="0" width="450" height="450" alpha="41">
+        <Transform target="x" value="23.4 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-23.4 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_12" x="0" y="0" width="450" height="450" alpha="47">
+        <Transform target="x" value="21.6 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-21.6 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_11" x="0" y="0" width="450" height="450" alpha="53">
+        <Transform target="x" value="19.8 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-19.8 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_10" x="0" y="0" width="450" height="450" alpha="60">
+        <Transform target="x" value="18 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-18 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_9" x="0" y="0" width="450" height="450" alpha="67">
+        <Transform target="x" value="16.2 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-16.2 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_8" x="0" y="0" width="450" height="450" alpha="74">
+        <Transform target="x" value="14.4 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-14.4 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_7" x="0" y="0" width="450" height="450" alpha="82">
+        <Transform target="x" value="12.6 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-12.6 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_6" x="0" y="0" width="450" height="450" alpha="90">
+        <Transform target="x" value="10.8 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-10.8 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_5" x="0" y="0" width="450" height="450" alpha="98">
+        <Transform target="x" value="9 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-9 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_4" x="0" y="0" width="450" height="450" alpha="107">
+        <Transform target="x" value="7.2 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-7.2 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_3" x="0" y="0" width="450" height="450" alpha="116">
+        <Transform target="x" value="5.4 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-5.4 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_2" x="0" y="0" width="450" height="450" alpha="125">
+        <Transform target="x" value="3.6 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-3.6 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <Group name="sombra_1" x="0" y="0" width="450" height="450" alpha="135">
+        <Transform target="x" value="1.8 * sin([MINUTE] * 0.1047198)"/>
+        <Transform target="y" value="-1.8 * cos([MINUTE] * 0.1047198)"/>
+        <DigitalClock x="0" y="0" width="450" height="450">
+          <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.2]">
+            <BitmapFont family="hora" size="80"/>
+          </TimeText>
+        </DigitalClock>
+      </Group>
+      <PartText x="125" y="96" width="200" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80" tintColor="[CONFIGURATION.accent.1]">
+          <BitmapFont family="hora" size="80"/>
+        </TimeText>
+      </DigitalClock>
+    </Group>
+    <!-- Always On: só a hora em traço fino e a data, em cinza, sem sombra -->
+    <Group name="mostrador_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartText x="125" y="96" width="200" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="#ff8c8c92">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="165" width="450" height="80">
+          <BitmapFont family="hora_fina" size="80"/>
+        </TimeText>
+      </DigitalClock>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="175" y="300" width="100" height="76" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingBox x="0" y="0" width="100" height="76" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="40" y="9" width="20" height="20" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="29" width="100" height="47">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="0" width="100" height="60">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="22" weight="MEDIUM" color="[CONFIGURATION.accent.1]">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartDraw x="10" y="62" width="80" height="8">
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Fill color="#33000000"/>
+          </RoundRectangle>
+          <RoundRectangle x="0" y="0" width="80" height="8" cornerRadiusX="4" cornerRadiusY="4">
+            <Transform target="width" value="clamp(((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 80, 8, 80)"/>
+            <Fill color="[CONFIGURATION.accent.1]"/>
+          </RoundRectangle>
+        </PartDraw>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="31" y="19" width="38" height="38" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="31" y="19" width="38" height="38">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>

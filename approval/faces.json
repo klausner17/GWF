@@ -999,6 +999,26 @@
     }
   },
   {
+    "id": "sombra",
+    "name": "Sombra",
+    "style": "Digital minimalista, sombra longa",
+    "description": "Um fundo liso com a hora no meio, em algarismos firmes e claros, e atrás dela uma sombra longa e chapada que se apaga aos poucos. A sombra aponta para o minuto, como um ponteiro escondido (para cima às :00, para a direita às :15, para baixo às :30), e um pontinho de luz perto da borda, do lado oposto, mostra de onde vem o sol. Tudo muda só uma vez por minuto. Em cima, a data pequena; embaixo, 1 widget. São 5 cores (Terracota, Petróleo, Ameixa, Oliva e Grafite com hora âmbar), e no Always On ficam só a hora em traço fino e a data, em cinza, sem sombra.",
+    "categories": [
+      "Minimalistas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_terracota": "Terracota",
+      "cor_petroleo": "Petróleo",
+      "cor_ameixa": "Ameixa",
+      "cor_oliva": "Oliva",
+      "cor_grafite": "Grafite"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
+    }
+  },
+  {
     "id": "sorte",
     "name": "Sorte",
     "style": "Digital divertido, biscoito da sorte",
