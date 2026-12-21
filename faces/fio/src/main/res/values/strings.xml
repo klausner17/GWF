@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Fio</string>
+  <string name="cor_destaque">Cor da linha</string>
+  <string name="cor_carmim">Carmim</string>
+  <string name="cor_mostarda">Mostarda</string>
+  <string name="cor_anil">Anil</string>
+  <string name="cor_musgo">Musgo</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="espaco_0">Embaixo</string>
+</resources>

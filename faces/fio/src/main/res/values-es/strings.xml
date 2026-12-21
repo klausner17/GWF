@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Hilo</string>
+  <string name="cor_destaque">Color del hilo</string>
+  <string name="cor_carmim">Carmín</string>
+  <string name="cor_mostarda">Mostaza</string>
+  <string name="cor_anil">Añil</string>
+  <string name="cor_musgo">Musgo</string>
+  <string name="cor_rosa">Rosa</string>
+  <string name="espaco_0">Abajo</string>
+</resources>
