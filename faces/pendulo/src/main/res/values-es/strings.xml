@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Péndulo</string>
+  <string name="cor_destaque">Colores</string>
+  <string name="cor_nogueira">Nogal</string>
+  <string name="cor_cerejeira">Cerezo</string>
+  <string name="cor_carvalho">Roble</string>
+  <string name="cor_ebano">Ébano</string>
+  <string name="cor_verde">Verde inglés</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
