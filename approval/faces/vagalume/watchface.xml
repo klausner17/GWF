@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vagalume: analógico divertido numa noite de verão. Gerado por tools/vagalume.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_verao" colors="#ff15294a #ffd9f25c"/>
+      <ColorOption id="1" displayName="cor_ambar" colors="#ff2a1d40 #ffffb84d"/>
+      <ColorOption id="2" displayName="cor_menta" colors="#ff0f2f31 #ff86ffc8"/>
+      <ColorOption id="3" displayName="cor_gelo" colors="#ff131b36 #ffa6dcff"/>
+      <ColorOption id="4" displayName="cor_rosa" colors="#ff2b1533 #ffffa0d4"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#ff000000">
+    <!-- Céu na cor escolhida, estrelinhas, capim, potes de vidro e a plaquinha da data -->
+    <Group name="noite" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Rectangle x="0" y="0" width="450" height="450">
+          <Fill color="[CONFIGURATION.accent.0]"/>
+        </Rectangle>
+      </PartDraw>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="ceu"/>
+      </PartImage>
+      <!-- Vaga-lumes soltos: acendem um de cada vez, num ciclo de 9 s -->
+      <Group name="soltos" x="0" y="0" width="450" height="450">
+        <PartImage x="148" y="101" width="30" height="30" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="solto"/>
+          <Transform target="alpha" value="10 + 200 * sin(clamp(((([SECOND_MILLISECOND] + 6) % 9) - 0.4) / 1.1, 0, 1) * 180)"/>
+        </PartImage>
+        <PartImage x="273" y="85" width="30" height="30" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="solto"/>
+          <Transform target="alpha" value="10 + 200 * sin(clamp(((([SECOND_MILLISECOND] + 6) % 9) - 5.2) / 1.1, 0, 1) * 180)"/>
+        </PartImage>
+        <PartImage x="303" y="135" width="30" height="30" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="solto"/>
+          <Transform target="alpha" value="10 + 200 * sin(clamp(((([SECOND_MILLISECOND] + 6) % 9) - 2.6) / 1.1, 0, 1) * 180)"/>
+        </PartImage>
+        <PartImage x="91" y="297" width="30" height="30" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="solto"/>
+          <Transform target="alpha" value="10 + 200 * sin(clamp(((([SECOND_MILLISECOND] + 6) % 9) - 7.0) / 1.1, 0, 1) * 180)"/>
+        </PartImage>
+        <PartImage x="335" y="287" width="30" height="30" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="solto"/>
+          <Transform target="alpha" value="10 + 200 * sin(clamp(((([SECOND_MILLISECOND] + 6) % 9) - 3.8) / 1.1, 0, 1) * 180)"/>
+        </PartImage>
+        <PartImage x="247" y="341" width="30" height="30" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="solto"/>
+          <Transform target="alpha" value="10 + 200 * sin(clamp(((([SECOND_MILLISECOND] + 6) % 9) - 1.4) / 1.1, 0, 1) * 180)"/>
+        </PartImage>
+      </Group>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="placa"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="capim"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="potes"/>
+      </PartImage>
+      <PartText x="177" y="294" width="96" height="26">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#ff3a2414">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <!-- Marcas das horas: vaga-lumes acesos -->
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+        <Image resource="brilho"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="corpos"/>
+      </PartImage>
+      <!-- A cada 20 s os vaga-lumes das horas piscam em onda, um depois do outro -->
+      <Group name="onda" x="0" y="0" width="450" height="450">
+        <PartImage x="194" y="26" width="62" height="62" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 0.30) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="284" y="55" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 0.52) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="345" y="116" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 0.74) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="362" y="194" width="62" height="62" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 0.96) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="345" y="284" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 1.18) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="284" y="345" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 1.40) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="194" y="362" width="62" height="62" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 1.62) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="116" y="345" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 1.84) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="55" y="284" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 2.06) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="26" y="194" width="62" height="62" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 2.28) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="55" y="116" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 2.50) / 0.45, 0, 1)"/>
+        </PartImage>
+        <PartImage x="116" y="55" width="50" height="50" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="halo"/>
+          <Transform target="alpha" value="255 * clamp(1 - abs((([SECOND_MILLISECOND] + 6) % 20) - 2.72) / 0.45, 0, 1)"/>
+        </PartImage>
+      </Group>
+    </Group>
+    <!-- Always On: só as marcas em pontinhos cinza -->
+    <Group name="noite_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="brilho_ambient"/>
+      </PartImage>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="78" y="183" width="84" height="84" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="84" height="84" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="31" y="10" width="22" height="22" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="84" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff0ecd6">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="84" height="84">
+          <Arc centerX="42.0" centerY="42.0" width="68" height="68" startAngle="-135" endAngle="135">
+            <Stroke color="#40ffffff" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="42.0" centerY="42.0" width="68" height="68" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 270"/>
+            <Stroke color="[CONFIGURATION.accent.1]" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+        <PartImage x="32" y="17" width="20" height="20" tintColor="[CONFIGURATION.accent.1]">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="84" height="29">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff0ecd6">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="21" y="21" width="42" height="42" tintColor="#fff0ecd6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="21" y="21" width="42" height="42">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="316" y="197" width="56" height="56" slotId="1" displayName="espaco_1" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="56" height="56" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SMALL_IMAGE"/>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="0" y="0" width="56" height="56">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="10" y="10" width="35" height="35" tintColor="#fff0ecd6">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="56" height="56">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="17" weight="BOLD" color="#fff0ecd6">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="56" height="56">
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="0" endAngle="18">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="30" endAngle="48">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="60" endAngle="78">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="90" endAngle="108">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="120" endAngle="138">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="150" endAngle="168">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="180" endAngle="198">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="210" endAngle="228">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="240" endAngle="258">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="270" endAngle="288">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="300" endAngle="318">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="330" endAngle="348">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Line startX="19.0" startY="28.0" endX="37.0" endY="28.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="28.0" startY="19.0" endX="28.0" endY="37.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+    <!-- Ponteiros: folhas de capim cor de luar, com um vaga-lume pousado no dos minutos -->
+    <Group name="folhas" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_folha" x="196" y="113" width="58" height="136" pivotX="0.5" pivotY="0.823529"/>
+      </AnalogClock>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <MinuteHand resource="minuto_folha" x="199" y="59" width="51" height="190" pivotX="0.5" pivotY="0.873684"/>
+      </AnalogClock>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <MinuteHand resource="minuto_luz" x="199" y="59" width="51" height="190" pivotX="0.5" pivotY="0.873684" tintColor="[CONFIGURATION.accent.1]"/>
+      </AnalogClock>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <MinuteHand resource="minuto_bicho" x="199" y="59" width="51" height="190" pivotX="0.5" pivotY="0.873684"/>
+      </AnalogClock>
+      <PartImage x="210" y="210" width="30" height="30">
+        <Image resource="miolo"/>
+      </PartImage>
+    </Group>
+    <!-- Always On: folhas em contorno fino -->
+    <Group name="folhas_ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_ambient" x="196" y="113" width="58" height="136" pivotX="0.5" pivotY="0.823529"/>
+      </AnalogClock>
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <MinuteHand resource="minuto_ambient" x="199" y="59" width="51" height="190" pivotX="0.5" pivotY="0.873684"/>
+      </AnalogClock>
+      <PartImage x="210" y="210" width="30" height="30">
+        <Image resource="miolo_ambient"/>
+      </PartImage>
+    </Group>
+  </Scene>
+</WatchFace>
