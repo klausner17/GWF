@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Ampolla</string>
+  <string name="cor_destaque">Color del brillo</string>
+  <string name="cor_ambar">Ámbar</string>
+  <string name="cor_brasa">Brasa</string>
+  <string name="cor_argonio">Argón</string>
+  <string name="cor_gelo">Hielo</string>
+  <string name="cor_verde">Verde</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>

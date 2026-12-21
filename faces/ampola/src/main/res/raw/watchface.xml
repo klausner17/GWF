@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ampola: digital clássico, a hora em quatro válvulas de algarismos.
+     Gerado por tools/ampola.py. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="cor_destaque" defaultValue="0">
+      <ColorOption id="0" displayName="cor_ambar" colors="#ffffe2b0 #ffff7a1c"/>
+      <ColorOption id="1" displayName="cor_brasa" colors="#ffffc8b4 #ffff3a1e"/>
+      <ColorOption id="2" displayName="cor_argonio" colors="#ffe8e0ff #ff9a68ff"/>
+      <ColorOption id="3" displayName="cor_gelo" colors="#ffe6f8ff #ff36b4ff"/>
+      <ColorOption id="4" displayName="cor_verde" colors="#ffe2ffd6 #ff3ee070"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <BitmapFonts>
+    <BitmapFont name="miolo">
+      <Character name="0" resource="m_0" width="68" height="110"/>
+      <Character name="1" resource="m_1" width="68" height="110"/>
+      <Character name="2" resource="m_2" width="68" height="110"/>
+      <Character name="3" resource="m_3" width="68" height="110"/>
+      <Character name="4" resource="m_4" width="68" height="110"/>
+      <Character name="5" resource="m_5" width="68" height="110"/>
+      <Character name="6" resource="m_6" width="68" height="110"/>
+      <Character name="7" resource="m_7" width="68" height="110"/>
+      <Character name="8" resource="m_8" width="68" height="110"/>
+      <Character name="9" resource="m_9" width="68" height="110"/>
+    </BitmapFont>
+    <BitmapFont name="brilho">
+      <Character name="0" resource="b_0" width="68" height="110"/>
+      <Character name="1" resource="b_1" width="68" height="110"/>
+      <Character name="2" resource="b_2" width="68" height="110"/>
+      <Character name="3" resource="b_3" width="68" height="110"/>
+      <Character name="4" resource="b_4" width="68" height="110"/>
+      <Character name="5" resource="b_5" width="68" height="110"/>
+      <Character name="6" resource="b_6" width="68" height="110"/>
+      <Character name="7" resource="b_7" width="68" height="110"/>
+      <Character name="8" resource="b_8" width="68" height="110"/>
+      <Character name="9" resource="b_9" width="68" height="110"/>
+    </BitmapFont>
+    <BitmapFont name="fina">
+      <Character name="0" resource="f_0" width="68" height="110"/>
+      <Character name="1" resource="f_1" width="68" height="110"/>
+      <Character name="2" resource="f_2" width="68" height="110"/>
+      <Character name="3" resource="f_3" width="68" height="110"/>
+      <Character name="4" resource="f_4" width="68" height="110"/>
+      <Character name="5" resource="f_5" width="68" height="110"/>
+      <Character name="6" resource="f_6" width="68" height="110"/>
+      <Character name="7" resource="f_7" width="68" height="110"/>
+      <Character name="8" resource="f_8" width="68" height="110"/>
+      <Character name="9" resource="f_9" width="68" height="110"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#ff000000">
+    <!-- Base de nogueira, latão, soquetes, vidro por dentro e os catodos apagados -->
+    <Group name="fundo" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="madeira"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="nichos"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]" alpha="120">
+        <Image resource="aura"/>
+      </PartImage>
+      <!-- A cada 20 s os outros catodos dão um brilho rápido (0,9 s) -->
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]" alpha="0">
+        <Transform target="alpha" value="150 * (clamp((0.9 - (([SECOND_MILLISECOND] + 6) % 20)) * 1000, 0, 1) * sin(clamp((([SECOND_MILLISECOND] + 6) % 20) / 0.9, 0, 1) * 3.14159))"/>
+        <Image resource="fantasmas"/>
+      </PartImage>
+    </Group>
+    <!-- O algarismo aceso: brilho na cor escolhida e o miolo claro do arame -->
+    <Group name="aceso" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="START" x="76" y="140" width="136" height="110" tintColor="[CONFIGURATION.accent.1]">
+        <BitmapFont family="brilho" size="110"/>
+      </TimeText>
+    </DigitalClock>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="mm" align="START" x="238" y="140" width="136" height="110" tintColor="[CONFIGURATION.accent.1]">
+        <BitmapFont family="brilho" size="110"/>
+      </TimeText>
+    </DigitalClock>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="START" x="76" y="140" width="136" height="110" tintColor="[CONFIGURATION.accent.0]">
+        <BitmapFont family="miolo" size="110"/>
+      </TimeText>
+    </DigitalClock>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="mm" align="START" x="238" y="140" width="136" height="110" tintColor="[CONFIGURATION.accent.0]">
+        <BitmapFont family="miolo" size="110"/>
+      </TimeText>
+    </DigitalClock>
+      <PartImage x="210" y="166" width="30" height="60" tintColor="[CONFIGURATION.accent.1]">
+        <Transform target="alpha" value="70 + 185 * clamp((0.55 - ([SECOND_MILLISECOND] % 1)) * 30, 0, 1)"/>
+        <Image resource="dp_brilho"/>
+      </PartImage>
+      <PartImage x="210" y="166" width="30" height="60" tintColor="[CONFIGURATION.accent.0]">
+        <Transform target="alpha" value="70 + 185 * clamp((0.55 - ([SECOND_MILLISECOND] % 1)) * 30, 0, 1)"/>
+        <Image resource="dp_miolo"/>
+      </PartImage>
+    </Group>
+    <!-- Vidro por fora: telinha de metal, aro, e o reflexo que anda com o Gyro -->
+    <Group name="vidro" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="malha"/>
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450" alpha="200">
+        <Transform target="x" value="clamp([ACCELEROMETER_ANGLE_X], -30, 30) * 0.15"/>
+        <Image resource="reflexo"/>
+      </PartImage>
+      <PartImage x="150" y="70" width="150" height="34">
+        <Image resource="placa"/>
+      </PartImage>
+      <PartText x="164" y="72" width="122" height="30">
+        <Text align="CENTER" ellipsis="TRUE">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="BOLD" color="#ff3a2410">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- Always On: contorno das ampolas, a hora em traço fino e a data -->
+    <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="contorno"/>
+      </PartImage>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="START" x="76" y="140" width="136" height="110" tintColor="[CONFIGURATION.accent.1]" alpha="215">
+        <BitmapFont family="fina" size="110"/>
+      </TimeText>
+    </DigitalClock>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="mm" align="START" x="238" y="140" width="136" height="110" tintColor="[CONFIGURATION.accent.1]" alpha="215">
+        <BitmapFont family="fina" size="110"/>
+      </TimeText>
+    </DigitalClock>
+      <PartImage x="210" y="166" width="30" height="60" tintColor="[CONFIGURATION.accent.1]" alpha="150">
+        <Image resource="dp_miolo"/>
+      </PartImage>
+      <PartText x="150" y="72" width="150" height="30">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="21" weight="BOLD" color="#ff8a8a8a">
+            <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <!-- complicacoes:inicio (gerado por tools/complicacoes.py) -->
+    <ComplicationSlot x="128" y="304" width="84" height="84" slotId="0" displayName="espaco_0" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="84" height="84" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <Complication type="SHORT_TEXT">
+        <PartImage x="31" y="10" width="22" height="22" tintColor="#ffb09a80">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="84" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff3e3c8">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="84" height="84">
+          <Arc centerX="42.0" centerY="42.0" width="68" height="68" startAngle="-135" endAngle="135">
+            <Stroke color="#40ffffff" thickness="7" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="42.0" centerY="42.0" width="68" height="68" startAngle="-135" endAngle="-135">
+            <Transform target="endAngle" value="-135 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000000)) * 270"/>
+            <Stroke color="[CONFIGURATION.accent.1]" thickness="7" cap="ROUND"/>
+          </Arc>
+        </PartDraw>
+        <PartImage x="32" y="17" width="20" height="20" tintColor="#ffb09a80">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+        <PartText x="0" y="32" width="84" height="29">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#fff3e3c8">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="21" y="21" width="42" height="42" tintColor="#fff3e3c8">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="21" y="21" width="42" height="42">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="254" y="318" width="56" height="56" slotId="1" displayName="espaco_1" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <BoundingOval x="0" y="0" width="56" height="56" outlinePadding="2"/>
+      <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SMALL_IMAGE"/>
+      <Complication type="SMALL_IMAGE">
+        <PartImage x="0" y="0" width="56" height="56">
+          <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <PartImage x="10" y="10" width="35" height="35" tintColor="#fff3e3c8">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+        </PartImage>
+      </Complication>
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="56" height="56">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="17" weight="BOLD" color="#fff3e3c8">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartDraw x="0" y="0" width="56" height="56">
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="0" endAngle="18">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="30" endAngle="48">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="60" endAngle="78">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="90" endAngle="108">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="120" endAngle="138">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="150" endAngle="168">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="180" endAngle="198">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="210" endAngle="228">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="240" endAngle="258">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="270" endAngle="288">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="300" endAngle="318">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Arc centerX="28.0" centerY="28.0" width="52" height="52" startAngle="330" endAngle="348">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Arc>
+          <Line startX="19.0" startY="28.0" endX="37.0" endY="28.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+          <Line startX="28.0" startY="19.0" endX="28.0" endY="37.0">
+            <Stroke color="#66ffffff" thickness="2" cap="ROUND"/>
+          </Line>
+        </PartDraw>
+      </Complication>
+    </ComplicationSlot>
+    <!-- complicacoes:fim -->
+  </Scene>
+</WatchFace>
