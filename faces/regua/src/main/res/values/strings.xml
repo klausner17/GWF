@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Régua</string>
+  <string name="cor_destaque">Cor</string>
+  <string name="cor_grafite">Grafite</string>
+  <string name="cor_marinho">Marinho</string>
+  <string name="cor_floresta">Floresta</string>
+  <string name="cor_vinho">Vinho</string>
+  <string name="cor_noite">Noite</string>
+  <string name="espaco_0">Embaixo</string>
+</resources>

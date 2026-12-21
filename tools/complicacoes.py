@@ -99,6 +99,10 @@ SLOTS = {
     "fio": dict(texto="#fff2e9d6", icone="#ff9c968a", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                 tam=22, peso="MEDIUM", ambient=True, slots=[
         dict(id=0, nome="Embaixo", x=180, y=268, w=90, h=90, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
+    # Régua (tools/regua.py): minimalista digital, régua de minutos, 1 widget embaixo.
+    "regua": dict(texto="[CONFIGURATION.accent.0]", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.2]", trilho="#40ffffff",
+                  tam=22, peso="MEDIUM", ambient=True, slots=[
+        dict(id=0, nome="Embaixo", x=175, y=318, w=100, h=76, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT"))]),
     # Salto (tools/salto.py): minimalista de hora saltante, 1 widget embaixo.
     "salto": dict(texto="#fff1ece2", icone="#ffa3a3aa", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
                   tam=22, peso="MEDIUM", ambient=True, slots=[
