@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Collection</string>
+  <string name="cor_destaque">Color</string>
+  <string name="cor_ouro">Gold</string>
+  <string name="cor_menta">Mint</string>
+  <string name="cor_coral">Coral</string>
+  <string name="cor_lilas">Lilac</string>
+  <string name="cor_gelo">Ice</string>
+  <string name="espaco_0">Bottom</string>
+</resources>

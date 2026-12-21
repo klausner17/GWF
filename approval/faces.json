@@ -1,5 +1,26 @@
 [
   {
+    "id": "acervo",
+    "name": "Acervo",
+    "style": "Digital divertida, a coleção inteira vira o ponteiro dos minutos",
+    "description": "A última face da série e a única feita das outras: as 64 faces do GWF viram ladrilhos redondos em três anéis, na ordem em que nasceram, do 12 no sentido horário. Elas são o ponteiro dos minutos: no começo de cada hora estão todas apagadas e, conforme a hora passa, uma fatia que cresce a partir do 12 acende cada face com a cor de verdade (cada uma dá um pulinho ao acender). A cada 20 s um brilho corre pelas acesas e para. Na virada da hora a coleção apaga e recomeça, como a rotina que criou uma face nova a cada hora. No miolo escuro ficam a data, a hora e 1 widget. São 5 cores para o aro, a data e o brilho (Ouro, Menta, Coral, Lilás e Gelo); as miniaturas mantêm as cores de cada face. No Always On ficam só a hora em traço fino, a data e um pontinho cinza por face já acesa.",
+    "categories": [
+      "Divertidas",
+      "Coloridas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cor",
+      "cor_ouro": "Ouro",
+      "cor_menta": "Menta",
+      "cor_coral": "Coral",
+      "cor_lilas": "Lilás",
+      "cor_gelo": "Gelo"
+    },
+    "slotNames": {
+      "espaco_0": "Embaixo"
+    }
+  },
+  {
     "id": "alien",
     "name": "Alien",
     "style": "Digital, criatura viva",

@@ -70,6 +70,7 @@ Os links abaixo são fixos: sempre baixam a versão mais nova que está na `main
 | Binário | [binario-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/binario-debug.apk) |
 | Cogumelo | [cogumelo-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/cogumelo-debug.apk) |
 | Boliche | [boliche-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/boliche-debug.apk) |
+| Acervo | [acervo-debug.apk](https://github.com/klausner17/GWF/releases/latest/download/acervo-debug.apk) |
 
 Todos juntos: [página da Release](https://github.com/klausner17/GWF/releases/latest).
 
@@ -161,7 +162,7 @@ A depuração por Wi‑Fi gasta bateria. Depois de testar, desative **Depuraçã
 ## Remover uma face
 
 ```sh
-adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar, .salto, .ponto, .mergulho, .cristal, .esmalte, .tecla, .alvo, .balao, .fliperama, .fio, .vitrola, .bolo, .lousa, .ampola, .regua, .pendulo, .tinta, .marmore, .chiclete, .ringue, .sombra, .buril, .vagalume, .binario, .cogumelo, .boliche
+adb uninstall io.github.gwf.orbita    # ou .mare, .pulso, .codigo, .costa, .bloco, .vidro, .pista, .bolhas, .tazo, .alien, .breu, .escalada, .embarque, .arcos, .prosa, .seixo, .couro, .leque, .delirio, .forma, .tacada, .aquario, .gnomon, .fatia, .lume, .recorte, .colmeia, .varal, .regata, .sorte, .luar, .salto, .ponto, .mergulho, .cristal, .esmalte, .tecla, .alvo, .balao, .fliperama, .fio, .vitrola, .bolo, .lousa, .ampola, .regua, .pendulo, .tinta, .marmore, .chiclete, .ringue, .sombra, .buril, .vagalume, .binario, .cogumelo, .boliche, .acervo
 ```
 
 ## Trocar a cor
