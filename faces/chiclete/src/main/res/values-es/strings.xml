@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Chicle</string>
+  <string name="cor_destaque">Color de la máquina</string>
+  <string name="cor_cereja">Cereza</string>
+  <string name="cor_hortela">Hierbabuena</string>
+  <string name="cor_banana">Plátano</string>
+  <string name="cor_tutti">Tutti-frutti</string>
+  <string name="cor_mirtilo">Arándano</string>
+  <string name="espaco_0">Izquierda</string>
+  <string name="espaco_1">Acceso directo</string>
+</resources>
