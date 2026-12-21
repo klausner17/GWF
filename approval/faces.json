@@ -733,6 +733,27 @@
     }
   },
   {
+    "id": "pendulo",
+    "name": "Pêndulo",
+    "style": "Analógico clássico, relógio de pêndulo",
+    "description": "Um relógio de parede antigo numa caixa de madeira com veios: mostrador de papel creme com algarismos romanos em pé, trilha de minutos e aro de latão, e ponteiros de espada em aço escuro. Embaixo, pela janelinha de vidro em arco, aparece o pêndulo de latão: a cada 20 segundos ele ganha um empurrão e balança até parar, e pende para o lado quando você inclina o braço. Dos lados da janela ficam 1 widget e 1 atalho de app. São 5 madeiras (nogueira, cerejeira, carvalho, ébano e verde inglês, cada uma com seu metal), e no Always On ficam só o anel, os algarismos apagados e os ponteiros em contorno.",
+    "categories": [
+      "Clássicas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Cores",
+      "cor_nogueira": "Nogueira",
+      "cor_cerejeira": "Cerejeira",
+      "cor_carvalho": "Carvalho",
+      "cor_ebano": "Ébano",
+      "cor_verde": "Verde inglês"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "pista",
     "name": "Pista",
     "style": "Digital, painel esportivo",
