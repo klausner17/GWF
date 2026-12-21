@@ -226,6 +226,11 @@ SLOTS = {
                   tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=124, y=304, w=100, h=72, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=258, y=312, w=56, h=56, forma="app")]),
+    # Ampola (tools/ampola.py): válvulas de algarismos, widget e atalho de app em nichos com aro de latão.
+    "ampola": dict(texto="#fff3e3c8", icone="#ffb09a80", arco="[CONFIGURATION.accent.1]", trilho="#40ffffff",
+                   tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=128, y=304, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=254, y=318, w=56, h=56, forma="app")]),
 }
 
 
