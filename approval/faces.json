@@ -126,6 +126,27 @@
     ]
   },
   {
+    "id": "bolo",
+    "name": "Bolo",
+    "style": "Analógico divertido, bolo de aniversário",
+    "description": "Um relógio de ponteiros em cima de um bolo de aniversário visto de cima, num prato de porcelana: cobertura no sabor escolhido, borda de chantili, granulado marcando as horas e confeitos coloridos espalhados. Os ponteiros são duas velinhas listradas com a chama acesa na ponta e uma cereja no meio. A cada 20 segundos alguém assopra: as chamas apagam, sobe uma fumacinha e elas acendem de novo. A data fica numa plaquinha de chocolate. 1 widget e 1 atalho de app em discos de chocolate e 5 sabores (morango, chocolate, menta, mirtilo e caramelo), que mudam a cobertura e as listras das velas. No Always On ficam só o granulado e as velinhas em traço fino.",
+    "categories": [
+      "Divertidas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Sabor",
+      "cor_morango": "Morango",
+      "cor_chocolate": "Chocolate",
+      "cor_menta": "Menta",
+      "cor_mirtilo": "Mirtilo",
+      "cor_caramelo": "Caramelo"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "breu",
     "name": "Breu",
     "style": "Digital, full dark",

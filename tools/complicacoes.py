@@ -216,6 +216,11 @@ SLOTS = {
                       tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=52, y=198, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=327, y=208, w=64, h=64, forma="app")]),
+    # Bolo (tools/bolo.py): bolo de aniversário, widget e atalho de app em discos de chocolate.
+    "bolo": dict(texto="#fffaf3e4", icone="#ffc9b8a6", arco="[CONFIGURATION.accent.1]", trilho="#40ffffff",
+                 tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=78, y=183, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=302, y=197, w=56, h=56, forma="app")]),
 }
 
 
