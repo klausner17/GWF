@@ -1134,6 +1134,27 @@
     }
   },
   {
+    "id": "vagalume",
+    "name": "Vagalume",
+    "style": "Analógico divertido, noite de vaga-lumes",
+    "description": "Uma noite de verão no pulso: céu escuro com estrelinhas e um campo de capim embaixo. As marcas das horas são 12 vaga-lumes acesos, e a cada 20 segundos eles piscam em onda, um depois do outro, em volta do mostrador. Alguns vaga-lumes soltos no céu e no capim acendem de vez em quando. Os ponteiros são duas folhas de capim cor de luar, com um vaga-lume pousado na ponta do ponteiro dos minutos. A data fica numa plaquinha de madeira fincada no capim. 1 widget e 1 atalho de app em potes de vidro e 5 cores de luz (verão, âmbar, menta, gelo e rosa), que mudam o brilho dos vaga-lumes e o tom do céu. No Always On ficam só as marcas em pontinhos e as folhas em traço fino.",
+    "categories": [
+      "Divertidas"
+    ],
+    "colorNames": {
+      "cor_destaque": "Luz",
+      "cor_verao": "Verão",
+      "cor_ambar": "Âmbar",
+      "cor_menta": "Menta",
+      "cor_gelo": "Gelo",
+      "cor_rosa": "Rosa"
+    },
+    "slotNames": {
+      "espaco_0": "Esquerda",
+      "espaco_1": "Atalho de app"
+    }
+  },
+  {
     "id": "varal",
     "name": "Varal",
     "style": "Analógico divertido, varal de roupas",

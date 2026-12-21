@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Firefly</string>
+  <string name="cor_destaque">Glow</string>
+  <string name="cor_verao">Summer</string>
+  <string name="cor_ambar">Amber</string>
+  <string name="cor_menta">Mint</string>
+  <string name="cor_gelo">Ice</string>
+  <string name="cor_rosa">Pink</string>
+  <string name="espaco_0">Left</string>
+  <string name="espaco_1">App shortcut</string>
+</resources>
