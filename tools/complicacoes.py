@@ -253,6 +253,11 @@ SLOTS = {
                     tam=20, peso="BOLD", ambient=True, slots=[
         dict(id=0, nome="Esquerda", x=70, y=290, w=84, h=84, forma="circulo", padrao=("STEP_COUNT", "SHORT_TEXT")),
         dict(id=1, nome="Atalho de app", x=310, y=304, w=56, h=56, forma="app")]),
+    # Ringue (tools/ringue.py): ringue de boxe visto de cima, widget e atalho de app no canto de baixo da lona.
+    "ringue": dict(texto="#fff6f0e2", icone="#ffb0aca4", arco="[CONFIGURATION.accent.0]", trilho="#40ffffff",
+                   tam=20, peso="BOLD", ambient=True, slots=[
+        dict(id=0, nome="Esquerda", x=118, y=272, w=100, h=70, forma="caixa", padrao=("STEP_COUNT", "SHORT_TEXT")),
+        dict(id=1, nome="Atalho de app", x=262, y=279, w=56, h=56, forma="app")]),
 }
 
 
