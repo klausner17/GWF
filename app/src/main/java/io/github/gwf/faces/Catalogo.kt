@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import java.io.File
+import java.io.IOException
 import org.json.JSONObject
 
 /** Uma face que vem dentro do app. */
@@ -28,11 +29,15 @@ data class Face(
 class Catalogo(private val context: Context) {
     private val assets = context.assets
 
-    fun carregar(): List<Face> =
+    fun carregar(): List<Face> = ids().mapNotNull { id -> carregarFace(id) }
+
+    /** Uma face só, ou null se este app não tem essa face. */
+    fun face(id: String): Face? = if (id in ids()) carregarFace(id) else null
+
+    private fun ids(): List<String> =
         assets.open("faces/catalogo.txt").bufferedReader().readLines()
             .map { it.trim() }
             .filter { it.isNotEmpty() }
-            .mapNotNull { id -> carregarFace(id) }
 
     private fun carregarFace(id: String): Face? {
         val apk = copiarApk(id)
@@ -64,13 +69,18 @@ class Catalogo(private val context: Context) {
         )
     }
 
-    /** O APK da face, copiado para o cache (o sistema lê de um arquivo). */
+    /**
+     * O APK da face, copiado para o cache (o sistema lê de um arquivo). Copia para um arquivo
+     * temporário e só então troca o nome: a tela e o pedido do celular podem copiar juntos.
+     */
     fun copiarApk(id: String): File {
         val destino = File(context.cacheDir, "faces/$id.apk")
         destino.parentFile?.mkdirs()
+        val temporario = File.createTempFile(id, ".tmp", destino.parentFile)
         assets.open("faces/$id.apk").use { entrada ->
-            destino.outputStream().use { saida -> entrada.copyTo(saida) }
+            temporario.outputStream().use { saida -> entrada.copyTo(saida) }
         }
+        if (!temporario.renameTo(destino)) throw IOException("Não consegui preparar a face $id")
         return destino
     }
 

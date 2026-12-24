@@ -28,6 +28,8 @@ jobs:
             build:
               - 'faces/**'
               - 'app/**'
+              - 'celular/**'
+              - 'comum/**'
               - 'buildSrc/**'
               - 'gradle/**'
               - 'keystore/**'
@@ -57,8 +59,8 @@ jobs:
         with:
           gradle-version: 9.4.1
 
-      - name: Compilar APKs (faces avulsas + app GWF Faces com todas as faces)
-        run: gradle assembleAvulsaDebug :app:assembleDebug --no-daemon
+      - name: Compilar APKs (faces avulsas + app GWF Faces do relógio e do celular)
+        run: gradle assembleAvulsaDebug :app:assembleDebug :celular:assembleDebug --no-daemon
 
       # Pacote para a Play Store (.aab), assinado com a chave de upload.
       # Só roda se os segredos GWF_UPLOAD_* existirem (veja docs/publicar-na-play-store.md).
@@ -75,9 +77,10 @@ jobs:
             exit 0
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          GWF_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks" gradle :app:bundleRelease --no-daemon
+          GWF_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks" gradle :app:bundleRelease :celular:bundleRelease --no-daemon
           mkdir -p aab
           cp app/build/outputs/bundle/release/app-release.aab aab/gwf-faces.aab
+          cp celular/build/outputs/bundle/release/celular-release.aab aab/gwf-faces-celular.aab
           echo "gerado=true" >> "$GITHUB_OUTPUT"
 
       - name: Juntar APKs
@@ -88,6 +91,7 @@ jobs:
             cp "$d/build/outputs/apk/avulsa/debug/$f-avulsa-debug.apk" "apks/$f-debug.apk"
           done
           cp app/build/outputs/apk/debug/app-debug.apk apks/gwf-faces-debug.apk
+          cp celular/build/outputs/apk/debug/celular-debug.apk apks/gwf-faces-celular-debug.apk
           echo "Faces dentro do app GWF Faces:"
           unzip -l apks/gwf-faces-debug.apk 'assets/*'
           ls -l apks
@@ -101,7 +105,7 @@ jobs:
         if: steps.aab.outputs.gerado == 'true'
         with:
           name: gwf-faces-aab
-          path: aab/gwf-faces.aab
+          path: aab/*.aab
 
       # Na main, publica os APKs numa Release fixa, com links que não mudam:
       # https://github.com/<dono>/<repo>/releases/latest/download/<face>-debug.apk

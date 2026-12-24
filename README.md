@@ -85,6 +85,8 @@ faces/<face>/                 uma face = um APK
   src/main/res/raw/watchface.xml   o desenho da face
   src/main/res/drawable-nodpi/     mostrador, ponteiros e prévia (PNG)
 app/                          app GWF Faces: todas as faces num só app, para a Play Store
+celular/                      app GWF Faces para celular: escolhe a face e ela muda no relógio
+comum/                        código usado pelos dois apps (a conversa entre celular e relógio)
 approval/                     renderizador local das prévias (preview.png, GIF animado)
 tools/                        scripts para gerar imagens, prévias e validar
 docs/testar-no-relogio.md     passo a passo para instalar no relógio
