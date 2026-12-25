@@ -13,7 +13,7 @@
       android:supportsRtl="true"
       android:theme="@android:style/Theme.DeviceDefault">
 
-    <!-- Funciona sozinho no relógio, sem app no celular. -->
+    <!-- Funciona sozinho no relógio; o app do celular (celular/) é opcional. -->
     <meta-data
         android:name="com.google.android.wearable.standalone"
         android:value="true" />
@@ -32,5 +32,18 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
+
+    <!-- Recebe a face escolhida no app do celular, mesmo com este app fechado. -->
+    <service
+        android:name=".OuvinteDoCelular"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+        <data
+            android:scheme="wear"
+            android:host="*"
+            android:pathPrefix="/gwf/" />
+      </intent-filter>
+    </service>
   </application>
 </manifest>

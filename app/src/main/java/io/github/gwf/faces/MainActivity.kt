@@ -48,7 +48,7 @@ import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 
-private const val PERMISSAO_ATIVAR = "com.google.wear.permission.SET_PUSHED_WATCH_FACE_AS_ACTIVE"
+internal const val PERMISSAO_ATIVAR = "com.google.wear.permission.SET_PUSHED_WATCH_FACE_AS_ACTIVE"
 
 /** Categoria especial com todas as faces. */
 private const val TODAS = -1

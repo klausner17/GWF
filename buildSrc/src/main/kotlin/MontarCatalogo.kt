@@ -49,6 +49,16 @@ private fun previaEmWebp(png: File, webp: File) {
     }
 }
 
+/** A ficha da face, igual no relógio e no celular: prévia, face.json e categorias automáticas. */
+private fun copiarFicha(face: String, pasta: File, destino: File) {
+    pasta.resolve("src/main/res/drawable-nodpi/preview.png").takeIf { it.exists() }
+        ?.let { previaEmWebp(it, File(destino, "$face.webp")) }
+    pasta.resolve("face.json").takeIf { it.exists() }?.copyTo(File(destino, "$face.json"))
+    val xml = pasta.resolve("src/main/res/raw/watchface.xml").takeIf { it.exists() }?.readText().orEmpty()
+    val auto = CATEGORIAS_AUTOMATICAS.filter { (marca, _) -> marca in xml }.map { it.second }.distinct()
+    File(destino, "${face}_auto.txt").writeText(auto.joinToString("\n", postfix = "\n"))
+}
+
 /** Categorias que toda face ganha sozinha, conforme o que aparece no watchface.xml dela. */
 private val CATEGORIAS_AUTOMATICAS = listOf(
     "<AnalogClock" to "Analógicas",
@@ -94,12 +104,7 @@ abstract class MontarCatalogo : DefaultTask() {
             val loja = pasta.resolve("build/loja")
             loja.resolve("$face.apk").copyTo(File(destino, "$face.apk"))
             loja.resolve("${face}_token.txt").copyTo(File(destino, "${face}_token.txt"))
-            pasta.resolve("src/main/res/drawable-nodpi/preview.png").takeIf { it.exists() }
-                ?.let { previaEmWebp(it, File(destino, "$face.webp")) }
-            pasta.resolve("face.json").takeIf { it.exists() }?.copyTo(File(destino, "$face.json"))
-            val xml = pasta.resolve("src/main/res/raw/watchface.xml").takeIf { it.exists() }?.readText().orEmpty()
-            val auto = CATEGORIAS_AUTOMATICAS.filter { (marca, _) -> marca in xml }.map { it.second }.distinct()
-            File(destino, "${face}_auto.txt").writeText(auto.joinToString("\n", postfix = "\n"))
+            copiarFicha(face, pasta, destino)
         }
         File(destino, "catalogo.txt").writeText(lista.joinToString("\n", postfix = "\n"))
 
@@ -115,5 +120,33 @@ abstract class MontarCatalogo : DefaultTask() {
             |</resources>
             |""".trimMargin()
         )
+    }
+}
+
+/**
+ * O catálogo do app do celular: só as fichas (prévia, nome, categorias). Os APKs das faces
+ * ficam no app do relógio, então aqui não precisa compilar nem validar nenhuma face.
+ */
+abstract class MontarCatalogoCelular : DefaultTask() {
+    @get:Input
+    abstract val faces: ListProperty<String>
+
+    /** Pasta faces/ do repositório (prévias e face.json). */
+    @get:Internal
+    abstract val pastaFaces: DirectoryProperty
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val entradas: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val assets: DirectoryProperty
+
+    @TaskAction
+    fun montar() {
+        val raiz = assets.get().asFile.apply { deleteRecursively() }
+        val destino = File(raiz, "faces").apply { mkdirs() }
+        for (face in faces.get()) copiarFicha(face, pastaFaces.get().asFile.resolve(face), destino)
+        File(destino, "catalogo.txt").writeText(faces.get().joinToString("\n", postfix = "\n"))
     }
 }

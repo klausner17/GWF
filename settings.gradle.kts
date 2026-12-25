@@ -22,6 +22,8 @@ rootProject.name = "GWF"
 
 // App da loja: junta todas as faces num só aplicativo (pasta app/).
 include(":app")
+// O mesmo app para o celular: escolhe a face e manda para o relógio.
+include(":celular")
 
 // Cada pasta em faces/ é uma face (um APK).
 file("faces").listFiles()

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">GWF Faces</string>
+  <string name="todas">Todas</string>
+  <string name="no_relogio">No relógio</string>
+  <string name="procurando">Procurando o relógio…</string>
+  <string name="relogio_conectado">Relógio conectado. Toque numa face para usar.</string>
+  <string name="em_uso_agora">%1$s está em uso</string>
+  <string name="instalada_agora">%1$s está no relógio, falta aplicar</string>
+  <string name="sem_relogio">Nenhum relógio conectado. Ligue o Bluetooth e confira no Galaxy Wearable.</string>
+  <string name="sem_app">O relógio está conectado, mas falta instalar o GWF Faces nele (ou atualizar para a versão nova). Precisa do Wear OS 6.</string>
+  <string name="tentar_de_novo">Tentar de novo</string>
+  <string name="usar_no_relogio">Usar no relógio</string>
+  <string name="trocando">Trocando no relógio…</string>
+  <string name="em_uso">Em uso no relógio</string>
+  <string name="ja_no_relogio">Já está no relógio</string>
+  <string name="como_aplicar">Falta um passo, só desta vez: no relógio, toque e segure o mostrador e escolha %1$s. Depois disso, as próximas trocas pelo celular entram direto.</string>
+  <string name="face_desconhecida">O app do relógio é mais antigo e ainda não tem esta face. Atualize o GWF Faces no relógio.</string>
+  <string name="sem_resposta">O relógio não respondeu. Deixe ele perto do celular e tente de novo.</string>
+  <string name="erro">Não deu certo: %1$s</string>
+</resources>

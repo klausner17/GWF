@@ -31,8 +31,11 @@ android {
         minSdk = 36
         targetSdk = 36
         // Cada build do GitHub Actions ganha um número maior, como a Play Store exige.
-        versionCode = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toInt() ?: 1
-        versionName = "1.0.${versionCode}"
+        // O app do celular (celular/) tem o mesmo pacote e usa o número sem o milhão: na loja,
+        // dois APKs do mesmo pacote não podem ter o mesmo versionCode.
+        val numeroDoBuild = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toInt() ?: 1
+        versionCode = 1_000_000 + numeroDoBuild
+        versionName = "1.0.$numeroDoBuild"
     }
 
     signingConfigs {
@@ -72,6 +75,9 @@ android {
         compose = true
     }
 
+    // Protocolo da conversa com o app do celular, igual nos dois lados.
+    sourceSets.getByName("main").kotlin.directories.add("../comum/src/main/java")
+
     androidResources {
         // Os APKs das faces vão dentro do app como estão, sem compressão extra.
         noCompress += "apk"
@@ -88,6 +94,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.watchface.push)
+    implementation(libs.play.services.wearable)
 }
 
 // Junta as faces (APK "loja" validado + token + prévia + nome) dentro dos assets do app.

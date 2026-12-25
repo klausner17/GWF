@@ -25,6 +25,20 @@ o app coloca essa face no relógio.
 - A cada build do GitHub Actions o número da versão sobe. Quando o app é atualizado
   e a face que está no relógio mudou, o app atualiza essa face ao ser aberto.
 
+## O app do celular
+
+A pasta `celular/` é o **GWF Faces para celular**: uma galeria com todas as faces, em que
+a pessoa toca numa face e ela muda no relógio.
+
+- **Precisa dos dois apps.** O do celular só tem as prévias; quem guarda e instala as faces
+  é o app do relógio. O celular manda uma mensagem pelo Bluetooth (Wearable Data Layer), o
+  relógio troca a face, mesmo com o app fechado, e responde se deu certo.
+- **Mesmo pacote e mesma chave.** Os dois usam `gwf.pacoteApp` e são assinados juntos. Se
+  um deles for assinado com outra chave, eles param de se enxergar.
+- **Faces novas** entram sozinhas nos dois. Se só o celular for atualizado, ele avisa que
+  o relógio ainda não tem a face.
+- A conversa entre os dois está em `comum/` (`Protocolo.kt`), que entra nos dois apps.
+
 ## Limites que vêm do Wear OS
 
 - **Precisa do Wear OS 6** (One UI 8 Watch). No Galaxy Watch, isso chega pela
@@ -61,6 +75,11 @@ Instale como as faces (veja [testar-no-relogio.md](testar-no-relogio.md)):
 adb install gwf-faces-debug.apk
 ```
 
+O app do celular está em `gwf-faces-celular-debug.apk`, na mesma Release. Baixe pelo navegador
+do próprio celular e toque para instalar (o Android pede para permitir a instalação):
+
+https://github.com/klausner17/GWF/releases/latest/download/gwf-faces-celular-debug.apk
+
 ## Publicar na Play Store
 
 ### 1. Crie a chave de upload (uma vez só)
@@ -88,7 +107,9 @@ Em *Settings → Secrets and variables → Actions → New repository secret*, c
 | `GWF_UPLOAD_KEY_PASSWORD` | a senha da chave |
 
 A partir daí, todo build gera também o pacote da loja, `gwf-faces.aab`, nos
-artefatos do GitHub Actions (artefato `gwf-faces-aab`).
+artefatos do GitHub Actions (artefato `gwf-faces-aab`), junto com o do celular,
+`gwf-faces-celular.aab`. Os dois vão para o mesmo app no Play Console: o do relógio na faixa
+do Wear OS e o do celular na faixa normal.
 
 ### 3. Crie o app no Play Console
 
